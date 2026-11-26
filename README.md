@@ -9,7 +9,7 @@ Crucible/Expanded Crucible und der Schmiede der Leuchtkraft (Erwartungswerte, Ma
 
 ```bash
 npm install
-npm run dev      # lokal starten
+npm run dev      # lokal starten: http://localhost:3000
 npm test         # Tests (inkl. Referenz-Szenarien in tests/fixtures)
 npm run build    # statische Seite nach dist/
 ```
