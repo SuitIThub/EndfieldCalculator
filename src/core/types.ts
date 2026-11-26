@@ -38,6 +38,17 @@ export interface Building {
   name: string;
   regions: Region[];
   crucible?: 'basic' | 'advanced';
+  icon?: string;
+  desc?: string;
+}
+
+/** Umwandlung durch ein Schmiedenfeld (aus der Quelle). */
+export interface ForgeConversion {
+  from: string;
+  to: string;
+  field: 'L' | 'T' | 'E';
+  /** Chancen in Prozent je Stufe. */
+  tiers: number[];
 }
 
 export interface EnvDef {
@@ -54,6 +65,7 @@ export interface GameDb {
   recipesByOutput: Record<string, string[]>;
   envs: Record<string, EnvDef>;
   defaultBoundary: string[];
+  forgeConversions?: ForgeConversion[];
 }
 
 export interface Target {

@@ -1,0 +1,9359 @@
+{
+ "source": "https://endfieldtools.dev/items/",
+ "generated": "2026-11-26",
+ "items": [
+  {
+   "id": "item_Ingredient_flour_1",
+   "name": "Flour",
+   "phase": "solid",
+   "icon": "item_Ingredient_flour_1",
+   "category": "products"
+  },
+  {
+   "id": "item_Ingredient_oil_1",
+   "name": "Seed Oil",
+   "phase": "solid",
+   "icon": "item_Ingredient_oil_1",
+   "category": "products"
+  },
+  {
+   "id": "item_Ingredient_paprika_1",
+   "name": "Ground Pepper",
+   "phase": "solid",
+   "icon": "item_Ingredient_paprika_1",
+   "category": "products"
+  },
+  {
+   "id": "item_Ingredient_starch_1",
+   "name": "Starch",
+   "phase": "solid",
+   "icon": "item_Ingredient_starch_1",
+   "category": "products"
+  },
+  {
+   "id": "item_Ingredient_sugar_1",
+   "name": "Sugar",
+   "phase": "solid",
+   "icon": "item_Ingredient_sugar_1",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_copper_poly",
+   "name": "Proto Xiran-Cuprium",
+   "phase": "solid",
+   "icon": "item_activity_copper_poly",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_copper_poly_cmpt",
+   "name": "Proto Xiran-Cuprium Part",
+   "phase": "solid",
+   "icon": "item_activity_copper_poly_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_copper_poly_gas",
+   "name": "Proto Xiran-Cuprium Gas",
+   "phase": "solid",
+   "icon": "item_activity_copper_poly_gas",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_copper_poly_tool",
+   "name": "Proto Xiran-Cuprium Frame",
+   "phase": "solid",
+   "icon": "item_activity_copper_poly_tool",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_copper_xiranite_tool",
+   "name": "Proto Cuprium Frame",
+   "phase": "solid",
+   "icon": "item_activity_copper_xiranite_tool",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_bottle",
+   "name": "Experimental Xiranite Bottle",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_bottle",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_box",
+   "name": "Proto Chubby Lung Shell",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_box",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_cmpt",
+   "name": "Experimental Xiranite Part",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_enr_bottle",
+   "name": "Experimental Heavy Xiranite Bottle",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_enr_bottle",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_enr_box",
+   "name": "Proto Chubby Lung Heavy Shell",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_enr_box",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_enr_cmpt",
+   "name": "Experimental Heavy Xiranite Part",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_enr_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_enr_hulu",
+   "name": "Xiranite Jade Gourd",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_enr_hulu",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_enr_lung",
+   "name": "Heavy Xiranite Chubby Lung",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_enr_lung",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_enr_nugget",
+   "name": "Proto Heavy Xiranite",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_enr_nugget",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_enr_tool",
+   "name": "Experimental Xiran-Hue Atomizer",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_enr_tool",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_hulu",
+   "name": "Xiranite Gourd",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_hulu",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_lung",
+   "name": "Xiranite Chubby Lung",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_lung",
+   "category": "products"
+  },
+  {
+   "id": "item_activity_xiranite_nugget",
+   "name": "Proto Xiranite",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_nugget",
+   "category": "products"
+  },
+  {
+   "id": "item_bottled_food_1",
+   "name": "Canned Citrome [C]",
+   "phase": "solid",
+   "icon": "item_bottled_food_1",
+   "category": "usables"
+  },
+  {
+   "id": "item_bottled_food_2",
+   "name": "Canned Citrome [B]",
+   "phase": "solid",
+   "icon": "item_bottled_food_2",
+   "category": "usables"
+  },
+  {
+   "id": "item_bottled_food_3",
+   "name": "Canned Citrome [A]",
+   "phase": "solid",
+   "icon": "item_bottled_food_3",
+   "category": "usables"
+  },
+  {
+   "id": "item_bottled_food_4",
+   "name": "Jincao Drink",
+   "phase": "solid",
+   "icon": "item_bottled_food_4",
+   "category": "usables"
+  },
+  {
+   "id": "item_bottled_food_5",
+   "name": "Jincao Tea",
+   "phase": "solid",
+   "icon": "item_bottled_food_5",
+   "category": "usables"
+  },
+  {
+   "id": "item_bottled_rec_hp_1",
+   "name": "Buck Capsule [C]",
+   "phase": "solid",
+   "icon": "item_bottled_rec_hp_1",
+   "category": "usables"
+  },
+  {
+   "id": "item_bottled_rec_hp_2",
+   "name": "Buck Capsule [B]",
+   "phase": "solid",
+   "icon": "item_bottled_rec_hp_2",
+   "category": "usables"
+  },
+  {
+   "id": "item_bottled_rec_hp_3",
+   "name": "Buck Capsule [A]",
+   "phase": "solid",
+   "icon": "item_bottled_rec_hp_3",
+   "category": "usables"
+  },
+  {
+   "id": "item_bottled_rec_hp_4",
+   "name": "Yazhen Syringe [C]",
+   "phase": "solid",
+   "icon": "item_bottled_rec_hp_4",
+   "category": "usables"
+  },
+  {
+   "id": "item_bottled_rec_hp_5",
+   "name": "Yazhen Syringe [A]",
+   "phase": "solid",
+   "icon": "item_bottled_rec_hp_5",
+   "category": "usables"
+  },
+  {
+   "id": "item_byproduct_bean_1",
+   "name": "Ballpea Pod",
+   "phase": "solid",
+   "icon": "item_byproduct_bean_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_byproduct_bean_moss_1",
+   "name": "Ballpea Pod Powder",
+   "phase": "solid",
+   "icon": "item_byproduct_bean_moss_1",
+   "category": "products"
+  },
+  {
+   "id": "item_byproduct_potato_1",
+   "name": "Pingtuber Leaf",
+   "phase": "solid",
+   "icon": "item_byproduct_potato_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_byproduct_potato_moss_1",
+   "name": "Pingtuber Leaf Powder",
+   "phase": "solid",
+   "icon": "item_byproduct_potato_moss_1",
+   "category": "products"
+  },
+  {
+   "id": "item_carbon_enr",
+   "name": "Stabilized Carbon",
+   "phase": "solid",
+   "icon": "item_carbon_enr",
+   "category": "products"
+  },
+  {
+   "id": "item_carbon_enr_powder",
+   "name": "Dense Carbon Powder",
+   "phase": "solid",
+   "icon": "item_carbon_enr_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_carbon_mtl",
+   "name": "Carbon",
+   "phase": "solid",
+   "icon": "item_carbon_mtl",
+   "category": "products"
+  },
+  {
+   "id": "item_carbon_powder",
+   "name": "Carbon Powder",
+   "phase": "solid",
+   "icon": "item_carbon_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_bottle",
+   "name": "Cuprium Bottle",
+   "phase": "solid",
+   "icon": "item_copper_bottle",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_bright",
+   "name": "Lucidolite",
+   "phase": "solid",
+   "icon": "item_copper_bright",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_bright_cmpt",
+   "name": "Lucidolite Part",
+   "phase": "solid",
+   "icon": "item_copper_bright_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_bright_cube",
+   "name": "Lucidolite Energy Brick",
+   "phase": "solid",
+   "icon": "item_copper_bright_cube",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_cmpt",
+   "name": "Cuprium Part",
+   "phase": "solid",
+   "icon": "item_copper_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_enr",
+   "name": "Hetonite",
+   "phase": "solid",
+   "icon": "item_copper_enr",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_enr2",
+   "name": "Pyrrolite",
+   "phase": "solid",
+   "icon": "item_copper_enr2",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_enr2_cmpt",
+   "name": "Pyrrolite Part",
+   "phase": "solid",
+   "icon": "item_copper_enr2_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_enr_bottle",
+   "name": "Hetonite Bottle",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_enr_cmpt",
+   "name": "Hetonite Part",
+   "phase": "solid",
+   "icon": "item_copper_enr_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_enr_heng",
+   "name": "Equprium",
+   "phase": "solid",
+   "icon": "item_copper_enr_heng",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_hui",
+   "name": "T-Cuprium",
+   "phase": "solid",
+   "icon": "item_copper_hui",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_hui_cmpt",
+   "name": "T-Cuprium Part",
+   "phase": "solid",
+   "icon": "item_copper_hui_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_jar",
+   "name": "Cuprium Canister",
+   "phase": "solid",
+   "icon": "item_copper_jar",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_ming",
+   "name": "L-Cuprium",
+   "phase": "solid",
+   "icon": "item_copper_ming",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_ming_cmpt",
+   "name": "L-Cuprium Part",
+   "phase": "solid",
+   "icon": "item_copper_ming_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_nugget",
+   "name": "Cuprium",
+   "phase": "solid",
+   "icon": "item_copper_nugget",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_ore",
+   "name": "Cuprium Ore",
+   "phase": "solid",
+   "icon": "item_copper_ore",
+   "category": "minerals"
+  },
+  {
+   "id": "item_copper_powder",
+   "name": "Cuprium Powder",
+   "phase": "solid",
+   "icon": "item_copper_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_xiranite_hui",
+   "name": "CuPKG Heavy IC",
+   "phase": "solid",
+   "icon": "item_copper_xiranite_hui",
+   "category": "products"
+  },
+  {
+   "id": "item_copper_xiranite_ming",
+   "name": "CuPKG Luminarite Component",
+   "phase": "solid",
+   "icon": "item_copper_xiranite_ming",
+   "category": "products"
+  },
+  {
+   "id": "item_corp_bean_1",
+   "name": "Ballpea",
+   "phase": "solid",
+   "icon": "item_corp_bean_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_bean_seed_1",
+   "name": "Ballpea Seeds",
+   "phase": "solid",
+   "icon": "item_corp_bean_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_cabbage_1",
+   "name": "Cabbage",
+   "phase": "solid",
+   "icon": "item_corp_cabbage_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_cabbage_seed_1",
+   "name": "Cabbage Seeds",
+   "phase": "solid",
+   "icon": "item_corp_cabbage_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_canolaflower_1",
+   "name": "Oilseed Bloom",
+   "phase": "solid",
+   "icon": "item_corp_canolaflower_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_canolaflower_seed_1",
+   "name": "Oilseeds",
+   "phase": "solid",
+   "icon": "item_corp_canolaflower_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_mushroom_1",
+   "name": "Relishroom",
+   "phase": "solid",
+   "icon": "item_corp_mushroom_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_mushroom_seed_1",
+   "name": "Relishroom Spores",
+   "phase": "solid",
+   "icon": "item_corp_mushroom_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_potato_1",
+   "name": "Pingtuber",
+   "phase": "solid",
+   "icon": "item_corp_potato_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_potato_seed_1",
+   "name": "Pingtuber Cutting",
+   "phase": "solid",
+   "icon": "item_corp_potato_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_strawberry_1",
+   "name": "Sourberry",
+   "phase": "solid",
+   "icon": "item_corp_strawberry_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_strawberry_seed_1",
+   "name": "Sourberry Seeds",
+   "phase": "solid",
+   "icon": "item_corp_strawberry_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_sugarcane_1",
+   "name": "Crunchcane",
+   "phase": "solid",
+   "icon": "item_corp_sugarcane_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_sugarcane_seed_1",
+   "name": "Crunchcane Cutting",
+   "phase": "solid",
+   "icon": "item_corp_sugarcane_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_tomato_1",
+   "name": "Matoberry",
+   "phase": "solid",
+   "icon": "item_corp_tomato_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_tomato_seed_1",
+   "name": "Matoberry Seeds",
+   "phase": "solid",
+   "icon": "item_corp_tomato_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_whitegourd_1",
+   "name": "Whitemelon",
+   "phase": "solid",
+   "icon": "item_corp_whitegourd_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_corp_whitegourd_seed_1",
+   "name": "Whitemelon Seeds",
+   "phase": "solid",
+   "icon": "item_corp_whitegourd_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_crystal_enr",
+   "name": "Packed Origocrust",
+   "phase": "solid",
+   "icon": "item_crystal_enr",
+   "category": "products"
+  },
+  {
+   "id": "item_crystal_enr_powder",
+   "name": "Dense Origocrust Powder",
+   "phase": "solid",
+   "icon": "item_crystal_enr_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_crystal_powder",
+   "name": "Origocrust Powder",
+   "phase": "solid",
+   "icon": "item_crystal_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_crystal_shell",
+   "name": "Origocrust",
+   "phase": "solid",
+   "icon": "item_crystal_shell",
+   "category": "products"
+  },
+  {
+   "id": "item_equip_script_1",
+   "name": "Amethyst Component",
+   "phase": "solid",
+   "icon": "item_equip_script_1",
+   "category": "products"
+  },
+  {
+   "id": "item_equip_script_2",
+   "name": "Ferrium Component",
+   "phase": "solid",
+   "icon": "item_equip_script_2",
+   "category": "products"
+  },
+  {
+   "id": "item_equip_script_3",
+   "name": "Cryston Component",
+   "phase": "solid",
+   "icon": "item_equip_script_3",
+   "category": "products"
+  },
+  {
+   "id": "item_equip_script_4",
+   "name": "Xiranite Component",
+   "phase": "solid",
+   "icon": "item_equip_script_4",
+   "category": "products"
+  },
+  {
+   "id": "item_equip_script_4_1",
+   "name": "Cuprium Component",
+   "phase": "solid",
+   "icon": "item_equip_script_4_1",
+   "category": "products"
+  },
+  {
+   "id": "item_equip_script_4_2",
+   "name": "Hetonite Component",
+   "phase": "solid",
+   "icon": "item_equip_script_4_2",
+   "category": "products"
+  },
+  {
+   "id": "item_equip_script_4_3",
+   "name": "Pyrrolite Component",
+   "phase": "solid",
+   "icon": "item_equip_script_4_3",
+   "category": "products"
+  },
+  {
+   "id": "item_fbottle_copper_acid",
+   "name": "Cuprium Bottle (Precipitation Acid)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copper_copper",
+   "name": "Cuprium Bottle (Cuprium Solution)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copper_copper_enr",
+   "name": "Cuprium Bottle (Hetonite Solution)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copper_grass_1",
+   "name": "Cuprium Bottle (Jincao Solution)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copper_grass_2",
+   "name": "Cuprium Bottle (Yazhen Solution)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copper_sewage",
+   "name": "Cuprium Bottle (Sewage)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copper_water",
+   "name": "Cuprium Bottle (Clean Water)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copper_xiranite",
+   "name": "Cuprium Bottle (Liquid Xiranite)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copper_xiranite_enr",
+   "name": "Cuprium Bottle (Liquid Heavy Xiranite)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copper_xiranite_lowpoly",
+   "name": "Cuprium Bottle (Inert Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copper_xiranite_poly",
+   "name": "Cuprium Bottle (Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_copper_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_acid",
+   "name": "Hetonite Bottle (Precipitation Acid)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_copper",
+   "name": "Hetonite Bottle (Cuprium Solution)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_copper_enr",
+   "name": "Hetonite Bottle (Hetonite Solution)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_grass_1",
+   "name": "Hetonite Bottle (Jincao Solution)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_grass_2",
+   "name": "Hetonite Bottle (Yazhen Solution)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_sewage",
+   "name": "Hetonite Bottle (Sewage)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_water",
+   "name": "Hetonite Bottle (Clean Water)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_xiranite",
+   "name": "Hetonite Bottle (Liquid Xiranite)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_xiranite_enr",
+   "name": "Hetonite Bottle (Liquid Heavy Xiranite)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_xiranite_lowpoly",
+   "name": "Hetonite Bottle (Inert Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_copperenr_xiranite_poly",
+   "name": "Hetonite Bottle (Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_copper_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_acid",
+   "name": "Amethyst Bottle (Precipitation Acid)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_copper",
+   "name": "Amethyst Bottle (Cuprium Solution)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_copper_enr",
+   "name": "Amethyst Bottle (Hetonite Solution)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_grass_1",
+   "name": "Amethyst Bottle (Jincao Solution)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_grass_2",
+   "name": "Amethyst Bottle (Yazhen Solution)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_sewage",
+   "name": "Amethyst Bottle (Sewage)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_water",
+   "name": "Amethyst Bottle (Clean Water)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_xiranite",
+   "name": "Amethyst Bottle (Liquid Xiranite)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_xiranite_enr",
+   "name": "Amethyst Bottle (Liquid Heavy Xiranite)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_xiranite_lowpoly",
+   "name": "Amethyst Bottle (Inert Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glass_xiranite_poly",
+   "name": "Amethyst Bottle (Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_glass_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_acid",
+   "name": "Cryston Bottle (Precipitation Acid)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_copper",
+   "name": "Cryston Bottle (Cuprium Solution)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_copper_enr",
+   "name": "Cryston Bottle (Hetonite Solution)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_grass_1",
+   "name": "Cryston Bottle (Jincao Solution)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_grass_2",
+   "name": "Cryston Bottle (Yazhen Solution)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_sewage",
+   "name": "Cryston Bottle (Sewage)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_water",
+   "name": "Cryston Bottle (Clean Water)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_xiranite",
+   "name": "Cryston Bottle (Liquid Xiranite)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_xiranite_enr",
+   "name": "Cryston Bottle (Liquid Heavy Xiranite)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_xiranite_lowpoly",
+   "name": "Cryston Bottle (Inert Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_glassenr_xiranite_poly",
+   "name": "Cryston Bottle (Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_galss_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_acid",
+   "name": "Ferrium Bottle (Precipitation Acid)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_copper",
+   "name": "Ferrium Bottle (Cuprium Solution)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_copper_enr",
+   "name": "Ferrium Bottle (Hetonite Solution)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_grass_1",
+   "name": "Ferrium Bottle (Jincao Solution)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_grass_2",
+   "name": "Ferrium Bottle (Yazhen Solution)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_sewage",
+   "name": "Ferrium Bottle (Sewage)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_water",
+   "name": "Ferrium Bottle (Clean Water)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_xiranite",
+   "name": "Ferrium Bottle (Liquid Xiranite)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_xiranite_enr",
+   "name": "Ferrium Bottle (Liquid Heavy Xiranite)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_xiranite_lowpoly",
+   "name": "Ferrium Bottle (Inert Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_iron_xiranite_poly",
+   "name": "Ferrium Bottle (Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_iron_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_acid",
+   "name": "Steel Bottle (Precipitation Acid)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_copper",
+   "name": "Steel Bottle (Cuprium Solution)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_copper_enr",
+   "name": "Steel Bottle (Hetonite Solution)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_grass_1",
+   "name": "Steel Bottle (Jincao Solution)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_grass_2",
+   "name": "Steel Bottle (Yazhen Solution)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_sewage",
+   "name": "Steel Bottle (Sewage)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_water",
+   "name": "Steel Bottle (Clean Water)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_xiranite",
+   "name": "Steel Bottle (Liquid Xiranite)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_xiranite_enr",
+   "name": "Steel Bottle (Liquid Heavy Xiranite)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_xiranite_lowpoly",
+   "name": "Steel Bottle (Inert Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_ironenr_xiranite_poly",
+   "name": "Steel Bottle (Xircon Effluent)",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle_liquid"
+  },
+  {
+   "id": "item_fbottle_xiranenr_grass_2",
+   "name": "Experimental Heavy Xiranite Bottle (Yazhen Solution)",
+   "phase": "solid",
+   "icon": "item_activity_xiranite_enr_bottle"
+  },
+  {
+   "id": "item_filter_core",
+   "name": "Separator Core",
+   "phase": "solid",
+   "icon": "item_filter_core",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_acid",
+   "name": "Acridgen",
+   "phase": "gas",
+   "icon": "item_gas_acid",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_copper",
+   "name": "Cuprium Gas",
+   "phase": "gas",
+   "icon": "item_gas_copper",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_copper_bright_clear",
+   "name": "Clean Lucidolite Gas",
+   "phase": "gas",
+   "icon": "item_gas_copper_bright_clear",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_copper_bright_turbid",
+   "name": "Turbid Lucidolite Gas",
+   "phase": "gas",
+   "icon": "item_gas_copper_bright_turbid",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_copper_enr",
+   "name": "Hetonite Gas",
+   "phase": "gas",
+   "icon": "item_gas_copper_enr",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_copper_enr2",
+   "name": "Pyrrolite Gas",
+   "phase": "gas",
+   "icon": "item_gas_copper_enr2",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_copper_enr_heng",
+   "name": "Equprium Gas",
+   "phase": "gas",
+   "icon": "item_gas_copper_enr_heng",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_inert",
+   "name": "Inergen",
+   "phase": "gas",
+   "icon": "item_gas_inert",
+   "category": "minerals"
+  },
+  {
+   "id": "item_gas_water",
+   "name": "Aquagen",
+   "phase": "gas",
+   "icon": "item_gas_water",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_xiranite",
+   "name": "Xiragen",
+   "phase": "gas",
+   "icon": "item_gas_xiranite",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_xiranite_enr",
+   "name": "Heavy Xiragen",
+   "phase": "gas",
+   "icon": "item_gas_xiranite_enr",
+   "category": "products"
+  },
+  {
+   "id": "item_gas_xiranite_enr_heng",
+   "name": "Equiragen",
+   "phase": "gas",
+   "icon": "item_gas_xiranite_enr_heng",
+   "category": "products"
+  },
+  {
+   "id": "item_gasjar_copper_gas_acid",
+   "name": "Cuprium Canister (Acridgen)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_copper",
+   "name": "Cuprium Canister (Cuprium Gas)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_copper_bright_clear",
+   "name": "Cuprium Canister (Clean Lucidolite Gas)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_copper_bright_turbid",
+   "name": "Cuprium Canister (Turbid Lucidolite Gas)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_copper_enr",
+   "name": "Cuprium Canister (Hetonite Gas)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_copper_enr2",
+   "name": "Cuprium Canister (Pyrrolite Gas)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_copper_enr_heng",
+   "name": "Cuprium Canister (Equprium Gas)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_inert",
+   "name": "Cuprium Canister (Inergen)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_water",
+   "name": "Cuprium Canister (Aquagen)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_xiranite",
+   "name": "Cuprium Canister (Xiragen)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_xiranite_enr",
+   "name": "Cuprium Canister (Heavy Xiragen)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_gasjar_copper_gas_xiranite_enr_heng",
+   "name": "Cuprium Canister (Equiragen)",
+   "phase": "solid",
+   "icon": "item_copper_jar_gas"
+  },
+  {
+   "id": "item_glass_bottle",
+   "name": "Amethyst Bottle",
+   "phase": "solid",
+   "icon": "item_glass_bottle",
+   "category": "products"
+  },
+  {
+   "id": "item_glass_cmpt",
+   "name": "Amethyst Part",
+   "phase": "solid",
+   "icon": "item_glass_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_glass_enr_bottle",
+   "name": "Cryston Bottle",
+   "phase": "solid",
+   "icon": "item_glass_enr_bottle",
+   "category": "products"
+  },
+  {
+   "id": "item_glass_enr_cmpt",
+   "name": "Cryston Part",
+   "phase": "solid",
+   "icon": "item_glass_enr_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_inn_drink_10",
+   "name": "Bottled Duskberry Juice",
+   "phase": "solid",
+   "icon": "item_inn_drink_10",
+   "category": "usables"
+  },
+  {
+   "id": "item_inn_drink_2",
+   "name": "Bottled Milk",
+   "phase": "solid",
+   "icon": "item_inn_drink_2",
+   "category": "usables"
+  },
+  {
+   "id": "item_inn_drink_4",
+   "name": "Bottled Canejuice",
+   "phase": "solid",
+   "icon": "item_inn_drink_4",
+   "category": "usables"
+  },
+  {
+   "id": "item_inn_drink_7",
+   "name": "Bottled Milk [A]",
+   "phase": "solid",
+   "icon": "item_inn_drink_7",
+   "category": "usables"
+  },
+  {
+   "id": "item_iron_bottle",
+   "name": "Ferrium Bottle",
+   "phase": "solid",
+   "icon": "item_iron_bottle",
+   "category": "products"
+  },
+  {
+   "id": "item_iron_cmpt",
+   "name": "Ferrium Part",
+   "phase": "solid",
+   "icon": "item_iron_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_iron_enr",
+   "name": "Steel",
+   "phase": "solid",
+   "icon": "item_iron_enr",
+   "category": "products"
+  },
+  {
+   "id": "item_iron_enr_bottle",
+   "name": "Steel Bottle",
+   "phase": "solid",
+   "icon": "item_iron_enr_bottle",
+   "category": "products"
+  },
+  {
+   "id": "item_iron_enr_cmpt",
+   "name": "Steel Part",
+   "phase": "solid",
+   "icon": "item_iron_enr_cmpt",
+   "category": "products"
+  },
+  {
+   "id": "item_iron_enr_powder",
+   "name": "Dense Ferrium Powder",
+   "phase": "solid",
+   "icon": "item_iron_enr_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_iron_nugget",
+   "name": "Ferrium",
+   "phase": "solid",
+   "icon": "item_iron_nugget",
+   "category": "products"
+  },
+  {
+   "id": "item_iron_ore",
+   "name": "Ferrium Ore",
+   "phase": "solid",
+   "icon": "item_iron_ore",
+   "category": "minerals"
+  },
+  {
+   "id": "item_iron_powder",
+   "name": "Ferrium Powder",
+   "phase": "solid",
+   "icon": "item_iron_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_liquid_acid",
+   "name": "Precipitation Acid",
+   "phase": "liquid",
+   "icon": "item_liquid_acid",
+   "category": "minerals"
+  },
+  {
+   "id": "item_liquid_copper",
+   "name": "Cuprium Solution",
+   "phase": "liquid",
+   "icon": "item_liquid_copper",
+   "category": "products"
+  },
+  {
+   "id": "item_liquid_copper_enr",
+   "name": "Hetonite Solution",
+   "phase": "liquid",
+   "icon": "item_liquid_copper_enr",
+   "category": "products"
+  },
+  {
+   "id": "item_liquid_plant_grass_1",
+   "name": "Jincao Solution",
+   "phase": "liquid",
+   "icon": "item_liquid_plant_grass_1",
+   "category": "products"
+  },
+  {
+   "id": "item_liquid_plant_grass_2",
+   "name": "Yazhen Solution",
+   "phase": "liquid",
+   "icon": "item_liquid_plant_grass_2",
+   "category": "products"
+  },
+  {
+   "id": "item_liquid_sewage",
+   "name": "Sewage",
+   "phase": "liquid",
+   "icon": "item_liquid_sewage",
+   "category": "products"
+  },
+  {
+   "id": "item_liquid_water",
+   "name": "Clean Water",
+   "phase": "liquid",
+   "icon": "item_liquid_water",
+   "category": "minerals"
+  },
+  {
+   "id": "item_liquid_xiranite",
+   "name": "Liquid Xiranite",
+   "phase": "liquid",
+   "icon": "item_liquid_xiranite",
+   "category": "products"
+  },
+  {
+   "id": "item_liquid_xiranite_enr",
+   "name": "Liquid Heavy Xiranite",
+   "phase": "liquid",
+   "icon": "item_liquid_xiranite_enr",
+   "category": "products"
+  },
+  {
+   "id": "item_liquid_xiranite_lowpoly",
+   "name": "Inert Xircon Effluent",
+   "phase": "liquid",
+   "icon": "item_liquid_xiranite_lowpoly",
+   "category": "products"
+  },
+  {
+   "id": "item_liquid_xiranite_poly",
+   "name": "Xircon Effluent",
+   "phase": "liquid",
+   "icon": "item_liquid_xiranite_poly",
+   "category": "products"
+  },
+  {
+   "id": "item_muck_feces_1",
+   "name": "Burdo-Muck",
+   "phase": "solid",
+   "icon": "item_muck_feces_1",
+   "category": "gatherables"
+  },
+  {
+   "id": "item_muck_xiranite_1",
+   "name": "Bumper-Rich",
+   "phase": "solid",
+   "icon": "item_muck_xiranite_1",
+   "category": "products"
+  },
+  {
+   "id": "item_originium_enr_powder",
+   "name": "Dense Originium Powder",
+   "phase": "solid",
+   "icon": "item_originium_enr_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_originium_ore",
+   "name": "Originium Ore",
+   "phase": "solid",
+   "icon": "item_originium_ore",
+   "category": "minerals"
+  },
+  {
+   "id": "item_originium_powder",
+   "name": "Originium Powder",
+   "phase": "solid",
+   "icon": "item_originium_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_plant_bbflower_1",
+   "name": "Aketine",
+   "phase": "solid",
+   "icon": "item_plant_bbflower_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_bbflower_powder_1",
+   "name": "Aketine Powder",
+   "phase": "solid",
+   "icon": "item_plant_bbflower_powder_1",
+   "category": "products"
+  },
+  {
+   "id": "item_plant_bbflower_seed_1",
+   "name": "Aketine Seed",
+   "phase": "solid",
+   "icon": "item_plant_bbflower_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_grass_1",
+   "name": "Jincao",
+   "phase": "solid",
+   "icon": "item_plant_grass_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_grass_2",
+   "name": "Yazhen",
+   "phase": "solid",
+   "icon": "item_plant_grass_2",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_grass_powder_1",
+   "name": "Jincao Powder",
+   "phase": "solid",
+   "icon": "item_plant_grass_powder_1",
+   "category": "usables"
+  },
+  {
+   "id": "item_plant_grass_powder_2",
+   "name": "Yazhen Powder",
+   "phase": "solid",
+   "icon": "item_plant_grass_powder_2",
+   "category": "usables"
+  },
+  {
+   "id": "item_plant_grass_seed_1",
+   "name": "Jincao Seed",
+   "phase": "solid",
+   "icon": "item_plant_grass_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_grass_seed_2",
+   "name": "Yazhen Seeds",
+   "phase": "solid",
+   "icon": "item_plant_grass_seed_2",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_moss_1",
+   "name": "Buckflower",
+   "phase": "solid",
+   "icon": "item_plant_moss_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_moss_2",
+   "name": "Citrome",
+   "phase": "solid",
+   "icon": "item_plant_moss_2",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_moss_3",
+   "name": "Sandleaf",
+   "phase": "solid",
+   "icon": "item_plant_moss_3",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_moss_enr_powder_1",
+   "name": "Ground Buckflower Powder",
+   "phase": "solid",
+   "icon": "item_plant_moss_enr_powder_1",
+   "category": "products"
+  },
+  {
+   "id": "item_plant_moss_enr_powder_2",
+   "name": "Ground Citrome Powder",
+   "phase": "solid",
+   "icon": "item_plant_moss_enr_powder_2",
+   "category": "products"
+  },
+  {
+   "id": "item_plant_moss_powder_1",
+   "name": "Buckflower Powder",
+   "phase": "solid",
+   "icon": "item_plant_moss_powder_1",
+   "category": "usables"
+  },
+  {
+   "id": "item_plant_moss_powder_2",
+   "name": "Citrome Powder",
+   "phase": "solid",
+   "icon": "item_plant_moss_powder_2",
+   "category": "usables"
+  },
+  {
+   "id": "item_plant_moss_powder_3",
+   "name": "Sandleaf Powder",
+   "phase": "solid",
+   "icon": "item_plant_moss_powder_3",
+   "category": "products"
+  },
+  {
+   "id": "item_plant_moss_seed_1",
+   "name": "Buckflower Seed",
+   "phase": "solid",
+   "icon": "item_plant_moss_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_moss_seed_2",
+   "name": "Citrome Seed",
+   "phase": "solid",
+   "icon": "item_plant_moss_seed_2",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_moss_seed_3",
+   "name": "Sandleaf Seed",
+   "phase": "solid",
+   "icon": "item_plant_moss_seed_3",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_sp_1",
+   "name": "Reed Rye",
+   "phase": "solid",
+   "icon": "item_plant_sp_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_sp_2",
+   "name": "Tartpepper",
+   "phase": "solid",
+   "icon": "item_plant_sp_2",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_sp_3",
+   "name": "Redjade Ginseng",
+   "phase": "solid",
+   "icon": "item_plant_sp_3",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_sp_4",
+   "name": "Amber Rice",
+   "phase": "solid",
+   "icon": "item_plant_sp_4",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_sp_seed_1",
+   "name": "Reed Rye Seeds",
+   "phase": "solid",
+   "icon": "item_plant_sp_seed_1",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_sp_seed_2",
+   "name": "Tartpepper Seeds",
+   "phase": "solid",
+   "icon": "item_plant_sp_seed_2",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_sp_seed_3",
+   "name": "Redjade Ginseng Seeds",
+   "phase": "solid",
+   "icon": "item_plant_sp_seed_3",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_sp_seed_4",
+   "name": "Amber Rice Seeds",
+   "phase": "solid",
+   "icon": "item_plant_sp_seed_4",
+   "category": "plants"
+  },
+  {
+   "id": "item_plant_tundra_wood",
+   "name": "Wood",
+   "phase": "solid",
+   "icon": "item_plant_tundra_wood",
+   "category": "plants"
+  },
+  {
+   "id": "item_proc_battery_1",
+   "name": "LC Valley Battery",
+   "phase": "solid",
+   "icon": "item_proc_battery_1",
+   "category": "products"
+  },
+  {
+   "id": "item_proc_battery_2",
+   "name": "SC Valley Battery",
+   "phase": "solid",
+   "icon": "item_proc_battery_2",
+   "category": "products"
+  },
+  {
+   "id": "item_proc_battery_3",
+   "name": "HC Valley Battery",
+   "phase": "solid",
+   "icon": "item_proc_battery_3",
+   "category": "products"
+  },
+  {
+   "id": "item_proc_battery_4",
+   "name": "LC Wuling Battery",
+   "phase": "solid",
+   "icon": "item_proc_battery_4",
+   "category": "products"
+  },
+  {
+   "id": "item_proc_battery_5",
+   "name": "SC Wuling Battery",
+   "phase": "solid",
+   "icon": "item_proc_battery_5",
+   "category": "products"
+  },
+  {
+   "id": "item_proc_battery_6",
+   "name": "HC Wuling Battery",
+   "phase": "solid",
+   "icon": "item_proc_battery_6",
+   "category": "products"
+  },
+  {
+   "id": "item_proc_bomb_1",
+   "name": "Industrial Explosive",
+   "phase": "solid",
+   "icon": "item_proc_bomb_1",
+   "category": "usables"
+  },
+  {
+   "id": "item_quartz_enr",
+   "name": "Cryston Fiber",
+   "phase": "solid",
+   "icon": "item_quartz_enr",
+   "category": "products"
+  },
+  {
+   "id": "item_quartz_enr_powder",
+   "name": "Cryston Powder",
+   "phase": "solid",
+   "icon": "item_quartz_enr_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_quartz_glass",
+   "name": "Amethyst Fiber",
+   "phase": "solid",
+   "icon": "item_quartz_glass",
+   "category": "products"
+  },
+  {
+   "id": "item_quartz_powder",
+   "name": "Amethyst Powder",
+   "phase": "solid",
+   "icon": "item_quartz_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_quartz_sand",
+   "name": "Amethyst Ore",
+   "phase": "solid",
+   "icon": "item_quartz_sand",
+   "category": "minerals"
+  },
+  {
+   "id": "item_ranch_fodder_1",
+   "name": "Yummy Feed",
+   "phase": "solid",
+   "icon": "item_ranch_fodder_1",
+   "category": "products"
+  },
+  {
+   "id": "item_ranch_fodder_2",
+   "name": "Double-Yummy Feed",
+   "phase": "solid",
+   "icon": "item_ranch_fodder_2",
+   "category": "products"
+  },
+  {
+   "id": "item_ranch_milk_1",
+   "name": "Milk",
+   "phase": "solid",
+   "icon": "item_ranch_milk_1",
+   "category": "products"
+  },
+  {
+   "id": "item_ranch_milk_2",
+   "name": "Milk [A]",
+   "phase": "solid",
+   "icon": "item_ranch_milk_2",
+   "category": "products"
+  },
+  {
+   "id": "item_xiranite_enr_heng",
+   "name": "Equiranite",
+   "phase": "solid",
+   "icon": "item_xiranite_enr_heng",
+   "category": "products"
+  },
+  {
+   "id": "item_xiranite_enr_powder",
+   "name": "Heavy Xiranite",
+   "phase": "solid",
+   "icon": "item_xiranite_enr_powder",
+   "category": "products"
+  },
+  {
+   "id": "item_xiranite_hui",
+   "name": "Turbidarite",
+   "phase": "solid",
+   "icon": "item_xiranite_hui",
+   "category": "products"
+  },
+  {
+   "id": "item_xiranite_ming",
+   "name": "Luminarite",
+   "phase": "solid",
+   "icon": "item_xiranite_ming",
+   "category": "products"
+  },
+  {
+   "id": "item_xiranite_poly",
+   "name": "Xircon",
+   "phase": "solid",
+   "icon": "item_xiranite_poly",
+   "category": "products"
+  },
+  {
+   "id": "item_xiranite_powder",
+   "name": "Xiranite",
+   "phase": "solid",
+   "icon": "item_xiranite_powder",
+   "category": "products"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "item_port_cmpt_mc_1",
+   "name": "Fitting Unit",
+   "icon": "item_port_cmpt_mc_1",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "A facility capable of processing various parts."
+  },
+  {
+   "id": "item_port_dismantler_1",
+   "name": "Separating Unit",
+   "icon": "item_port_dismantler_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility that physically disassembles various items."
+  },
+  {
+   "id": "item_port_filling_pd_mc_1",
+   "name": "Filling Unit",
+   "icon": "item_port_filling_pd_mc_1",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "A facility capable of filling containers with various materials."
+  },
+  {
+   "id": "item_port_furnance_1",
+   "name": "Refining Unit",
+   "icon": "item_port_furnance_1",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "A facility that performs high temperature refining of various materials."
+  },
+  {
+   "id": "item_port_gas_reactor_1",
+   "name": "Gas Reactor Globe",
+   "icon": "item_port_gas_reactor_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility for performing gas-phase reactions."
+  },
+  {
+   "id": "item_port_grinder_1",
+   "name": "Shredding Unit",
+   "icon": "item_port_grinder_1",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "A heavy facility that shreds and pulverizes various materials."
+  },
+  {
+   "id": "item_port_liquid_purifier_1",
+   "name": "Purification Unit",
+   "icon": "item_port_liquid_purifier_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility for raising the purity of various solutions or gases."
+  },
+  {
+   "id": "item_port_magic_balancer_1",
+   "name": "Forge of Equilibrium",
+   "icon": "item_port_magic_balancer_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility that can combine Luminous and Turbid forms of a material to create a novel, equilibrated form."
+  },
+  {
+   "id": "item_port_magic_spawner_1",
+   "name": "Forge of Luminance",
+   "icon": "item_port_magic_spawner_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility that can be activated with Xiragen to project 1 specified array in front of it."
+  },
+  {
+   "id": "item_port_magic_spawner_2",
+   "name": "Bipolar Forge of Luminance",
+   "icon": "item_port_magic_spawner_2",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility that can be activated with Xiragen to project 2 specified arrays to its front and side."
+  },
+  {
+   "id": "item_port_mix_pool_1",
+   "name": "Reactor Crucible",
+   "icon": "item_port_mix_pool_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility for running solid or liquid-state chemical reactions."
+  },
+  {
+   "id": "item_port_mix_pool_2",
+   "name": "Expanded Crucible",
+   "icon": "item_port_mix_pool_2",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility for running solid or liquid-state chemical reactions. It also comes with additional input and output ports and the ability to run multiple reactions simultaneously."
+  },
+  {
+   "id": "item_port_phase_trans_1",
+   "name": "Fluid-Gas Transmuting Unit",
+   "icon": "item_port_phase_trans_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "When activated by a steady input of Liquid Xiranite, this facility can transmute fluid materials into gas, and vice versa."
+  },
+  {
+   "id": "item_port_phase_trans_2",
+   "name": "Solid-Gas Transmuting Unit",
+   "icon": "item_port_phase_trans_2",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "When activated by a steady input of Xiragen, this facility can transmute solid materials into gas, and vice versa."
+  },
+  {
+   "id": "item_port_planter_1",
+   "name": "Planting Unit",
+   "icon": "item_port_planter_1",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "A cultivating silo for growing various common plants and crops."
+  },
+  {
+   "id": "item_port_seedcol_1",
+   "name": "Seed-Picking Unit",
+   "icon": "item_port_seedcol_1",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "A facility that extracts seeds from common crops."
+  },
+  {
+   "id": "item_port_shaper_1",
+   "name": "Moulding Unit",
+   "icon": "item_port_shaper_1",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "A facility that produces various containers via stamp moulding."
+  },
+  {
+   "id": "item_port_thickener_1",
+   "name": "Grinding Unit",
+   "icon": "item_port_thickener_1",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "A facility that performs fine grinding of powdered materials."
+  },
+  {
+   "id": "item_port_tools_asm_mc_1",
+   "name": "Packaging Unit",
+   "icon": "item_port_tools_asm_mc_1",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "A facility for packaging certain power components."
+  },
+  {
+   "id": "item_port_vaporizer_1",
+   "name": "Gas Dispersing Unit",
+   "icon": "item_port_vaporizer_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility that can disperse a steady input of gas into the surroundings and change the gaseous environment around itself. It only alters the surroundings while active and is absolutely harmless to the environment."
+  },
+  {
+   "id": "item_port_winder_1",
+   "name": "Gearing Unit",
+   "icon": "item_port_winder_1",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "A facility that laminates different materials together to create gear components."
+  },
+  {
+   "id": "item_port_xiranite_oven_1",
+   "name": "Forge of the Sky",
+   "icon": "item_port_xiranite_oven_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility for making Xiranite-based products."
+  }
+ ],
+ "recipes": [
+  {
+   "id": "cmpt_mc_1:activity_copper_poly_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_activity_copper_poly",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_copper_poly_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:activity_xiranite_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:activity_xiranite_enr_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 20,
+   "inputs": [
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_enr_cmpt",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:copper_bright_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bright",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bright_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:copper_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_nugget",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:copper_enr_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_enr",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:copper_enr2_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_enr2",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr2_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:copper_hui_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_hui",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_hui_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:copper_ming_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_ming",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_ming_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:glass_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_quartz_glass",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:glass_enr_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_quartz_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:iron_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_nugget",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "cmpt_mc_1:iron_enr_cmpt",
+   "building": "item_port_cmpt_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_cmpt",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:activity_xiranite_enr_bottle+liquid_plant_grass_2",
+   "building": "item_port_dismantler_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_fbottle_xiranenr_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_acid",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_copper",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_copper_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_plant_grass_1",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_plant_grass_2",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_sewage",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_water",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_xiranite",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_xiranite_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_xiranite_lowpoly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_bottle+liquid_xiranite_poly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copper_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_acid",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_copper",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_copper_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_plant_grass_1",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_plant_grass_2",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_sewage",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_water",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_xiranite",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_xiranite_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_xiranite_lowpoly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_enr_bottle+liquid_xiranite_poly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_copperenr_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_acid",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_copper",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_copper_bright_clear",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper_bright_clear",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper_bright_clear",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_copper_bright_turbid",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper_bright_turbid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper_bright_turbid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_copper_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_copper_enr_heng",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper_enr_heng",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper_enr_heng",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_copper_enr2",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper_enr2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper_enr2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_inert",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_inert",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_inert",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_water",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_xiranite",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_xiranite_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:copper_jar+gas_xiranite_enr_heng",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gasjar_copper_gas_xiranite_enr_heng",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_xiranite_enr_heng",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_acid",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_copper",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_copper_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_plant_grass_1",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_plant_grass_2",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_sewage",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_water",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_xiranite",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_xiranite_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_xiranite_lowpoly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_bottle+liquid_xiranite_poly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glass_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_acid",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_copper",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_copper_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_plant_grass_1",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_plant_grass_2",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_sewage",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_water",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_xiranite",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_xiranite_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_xiranite_lowpoly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:glass_enr_bottle+liquid_xiranite_poly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_glassenr_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_acid",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_copper",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_copper_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_plant_grass_1",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_plant_grass_2",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_sewage",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_water",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_xiranite",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_xiranite_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_xiranite_lowpoly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_bottle+liquid_xiranite_poly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_iron_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_acid",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_copper",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_copper_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_plant_grass_1",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_plant_grass_2",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_sewage",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_water",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_xiranite",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_xiranite_enr",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_xiranite_lowpoly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "dismantler_1:iron_enr_bottle+liquid_xiranite_poly",
+   "building": "item_port_dismantler_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_fbottle_ironenr_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:bottled_food_1",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 5
+    },
+    {
+     "item": "item_plant_moss_powder_2",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_bottled_food_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:bottled_food_2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 10
+    },
+    {
+     "item": "item_plant_moss_powder_2",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_bottled_food_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:bottled_food_3",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 10
+    },
+    {
+     "item": "item_plant_moss_enr_powder_2",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_bottled_food_3",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:bottled_rec_hp_1",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 5
+    },
+    {
+     "item": "item_plant_moss_powder_1",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_bottled_rec_hp_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:bottled_rec_hp_2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 10
+    },
+    {
+     "item": "item_plant_moss_powder_1",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_bottled_rec_hp_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:bottled_rec_hp_3",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 10
+    },
+    {
+     "item": "item_plant_moss_enr_powder_1",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_bottled_rec_hp_3",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_water",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copper_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copper_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_water",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_copperenr_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_copperenr_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_water",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glass_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glass_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_water",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_glassenr_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_glassenr_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_water",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_iron_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_iron_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_grass_1",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_sewage",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_water",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_xiranite_lowpoly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_ironenr_xiranite_poly",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_ironenr_xiranite_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:fbottle_xiranenr_grass_2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_activity_xiranite_enr_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_fbottle_xiranenr_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_acid",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_copper",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_copper_bright_clear",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper_bright_clear",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper_bright_clear",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_copper_bright_turbid",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper_bright_turbid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper_bright_turbid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_copper_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_copper_enr_heng",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper_enr_heng",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper_enr_heng",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_copper_enr2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_copper_enr2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_copper_enr2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_inert",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_inert",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_inert",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_water",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_xiranite",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_xiranite_enr",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_xiranite_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:gasjar_copper_gas_xiranite_enr_heng",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_gas_xiranite_enr_heng",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gasjar_copper_gas_xiranite_enr_heng",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:inn_drink_10",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_corp_strawberry_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_inn_drink_10",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:inn_drink_2",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_ranch_milk_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_inn_drink_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:inn_drink_4",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_corp_sugarcane_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_inn_drink_4",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "filling_pd_mc_1:inn_drink_7",
+   "building": "item_port_filling_pd_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    },
+    {
+     "item": "item_ranch_milk_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_inn_drink_7",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:activity_xiranite_enr_nugget",
+   "building": "item_port_furnance_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_enr_nugget",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:activity_xiranite_nugget",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_nugget",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_enr",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_carbon_enr_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_enr_powder",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_enr_powder_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_enr_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_enr_powder#2",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_enr_powder_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_enr_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_mtl",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_mtl",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_mtl#2",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_mtl",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_mtl#3",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_mtl",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_mtl#4",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_tundra_wood",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_mtl",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_mtl#5",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_mtl",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_mtl#6",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_mtl",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_powder",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_powder_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_powder",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_powder#2",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_powder_3",
+     "count": 3
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_powder",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_powder#3",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_powder_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_powder#4",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_powder_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:carbon_powder#5",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_powder_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_powder",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:copper_nugget+liquid_sewage",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_ore",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_nugget",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:crystal_enr",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_crystal_enr_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_crystal_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:crystal_enr_powder",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_originium_enr_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_crystal_enr_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:crystal_powder",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_originium_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_crystal_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:crystal_shell",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_crystal_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_crystal_shell",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:crystal_shell#2",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_originium_ore",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_crystal_shell",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:iron_enr",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:iron_nugget",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_ore",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_nugget",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:iron_nugget#2",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_nugget",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:quartz_enr",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_quartz_enr_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_quartz_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:quartz_glass",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_quartz_sand",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_quartz_glass",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "furnance_1:quartz_glass#2",
+   "building": "item_port_furnance_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_quartz_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_quartz_glass",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "gas_reactor_1:activity_copper_poly_gas",
+   "building": "item_port_gas_reactor_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper",
+     "count": 2
+    },
+    {
+     "item": "item_gas_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_copper_poly_gas",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "gas_reactor_1:gas_copper_bright_clear",
+   "building": "item_port_gas_reactor_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper_enr_heng",
+     "count": 1
+    },
+    {
+     "item": "item_gas_xiranite_enr_heng",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper_bright_clear",
+     "count": 2
+    },
+    {
+     "item": "item_gas_copper_bright_turbid",
+     "count": 1
+    }
+   ],
+   "assumption": "Nebenprodukt Turbid Lucidolite Gas mit 50 % Chance (Erwartungswert)"
+  },
+  {
+   "id": "gas_reactor_1:gas_copper_enr2",
+   "building": "item_port_gas_reactor_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper_enr",
+     "count": 2
+    },
+    {
+     "item": "item_gas_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper_enr2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:byproduct_bean_moss_1",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_byproduct_bean_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_byproduct_bean_moss_1",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:byproduct_potato_moss_1",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_byproduct_potato_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_byproduct_potato_moss_1",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:carbon_powder",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_carbon_mtl",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_powder",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:copper_powder",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_nugget",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:crystal_powder",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_crystal_shell",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_crystal_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:Ingredient_flour_1",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_sp_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_Ingredient_flour_1",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:Ingredient_paprika_1",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_sp_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_Ingredient_paprika_1",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:Ingredient_starch_1",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_potato_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_Ingredient_starch_1",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:Ingredient_sugar_1",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_sugarcane_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_Ingredient_sugar_1",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:iron_powder",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_nugget",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:originium_powder",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_originium_ore",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_originium_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:plant_bbflower_powder_1",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_bbflower_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_bbflower_powder_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:plant_grass_powder_1",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_grass_powder_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:plant_grass_powder_2",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_grass_powder_2",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:plant_moss_powder_1",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_powder_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:plant_moss_powder_2",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_powder_2",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:plant_moss_powder_3",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_powder_3",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "id": "grinder_1:quartz_powder",
+   "building": "item_port_grinder_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_quartz_glass",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_quartz_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "liquid_purifier_1:gas_copper_bright_clear",
+   "building": "item_port_liquid_purifier_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper_bright_turbid",
+     "count": 2
+    },
+    {
+     "item": "item_filter_core",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper_bright_clear",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "liquid_purifier_1:gas_copper_enr",
+   "building": "item_port_liquid_purifier_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper",
+     "count": 2
+    },
+    {
+     "item": "item_filter_core",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper_enr",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "liquid_purifier_1:gas_copper_enr#2",
+   "building": "item_port_liquid_purifier_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper",
+     "count": 2
+    },
+    {
+     "item": "item_filter_core",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper_enr",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "liquid_purifier_1:gas_xiranite_enr",
+   "building": "item_port_liquid_purifier_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_xiranite",
+     "count": 2
+    },
+    {
+     "item": "item_filter_core",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "liquid_purifier_1:gas_xiranite_enr#2",
+   "building": "item_port_liquid_purifier_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_xiranite",
+     "count": 2
+    },
+    {
+     "item": "item_filter_core",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "liquid_purifier_1:liquid_copper_enr+liquid_acid",
+   "building": "item_port_liquid_purifier_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_copper",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "liquid_purifier_1:liquid_xiranite_poly+liquid_water",
+   "building": "item_port_liquid_purifier_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 4
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "magic_balancer_1:copper_bright",
+   "building": "item_port_magic_balancer_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_xiranite_enr_heng",
+     "count": 10
+    },
+    {
+     "item": "item_copper_enr_heng",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bright",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "magic_balancer_1:copper_enr",
+   "building": "item_port_magic_balancer_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_ming",
+     "count": 10
+    },
+    {
+     "item": "item_copper_hui",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "magic_balancer_1:xiranite_enr_powder",
+   "building": "item_port_magic_balancer_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_xiranite_ming",
+     "count": 5
+    },
+    {
+     "item": "item_xiranite_hui",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:copper_enr+liquid_sewage",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 2
+    },
+    {
+     "item": "item_iron_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:Ingredient_oil_1",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_canolaflower_1",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_Ingredient_oil_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:liquid_copper",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_powder",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:liquid_plant_grass_1",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_powder_1",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:liquid_plant_grass_2",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_powder_2",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:liquid_xiranite",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:liquid_xiranite_enr",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:liquid_xiranite_poly+liquid_xiranite_lowpoly",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:ranch_fodder_1",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_byproduct_potato_moss_1",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_ranch_fodder_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:ranch_fodder_2",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_byproduct_bean_moss_1",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_ranch_fodder_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_1:xiranite_poly+liquid_sewage",
+   "building": "item_port_mix_pool_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 2
+    },
+    {
+     "item": "item_iron_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_xiranite_poly",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:copper_enr+liquid_sewage",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 2
+    },
+    {
+     "item": "item_iron_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:Ingredient_oil_1",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_canolaflower_1",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_Ingredient_oil_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:liquid_copper",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_powder",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:liquid_plant_grass_1",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_powder_1",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_plant_grass_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:liquid_plant_grass_2",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_powder_2",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_plant_grass_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:liquid_xiranite",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:liquid_xiranite_enr",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:liquid_xiranite_poly+liquid_xiranite_lowpoly",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite_lowpoly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:ranch_fodder_1",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_byproduct_potato_moss_1",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_ranch_fodder_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:ranch_fodder_2",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_byproduct_bean_moss_1",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_ranch_fodder_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "mix_pool_2:xiranite_poly+liquid_sewage",
+   "building": "item_port_mix_pool_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 2
+    },
+    {
+     "item": "item_iron_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_xiranite_poly",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_sewage",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:gas_acid",
+   "building": "item_port_phase_trans_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:gas_copper",
+   "building": "item_port_phase_trans_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_copper",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:gas_copper_enr",
+   "building": "item_port_phase_trans_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:gas_water",
+   "building": "item_port_phase_trans_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:gas_xiranite",
+   "building": "item_port_phase_trans_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:gas_xiranite_enr",
+   "building": "item_port_phase_trans_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_xiranite_enr",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:liquid_acid",
+   "building": "item_port_phase_trans_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_acid",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_acid",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:liquid_copper",
+   "building": "item_port_phase_trans_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_copper",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:liquid_copper_enr",
+   "building": "item_port_phase_trans_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:liquid_water",
+   "building": "item_port_phase_trans_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:liquid_xiranite",
+   "building": "item_port_phase_trans_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_1:liquid_xiranite_enr",
+   "building": "item_port_phase_trans_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_gas_xiranite_enr",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_liquid_xiranite_enr",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:activity_copper_poly",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_activity_copper_poly_gas",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_copper_poly",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:activity_copper_poly_gas",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_activity_copper_poly",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_copper_poly_gas",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:copper_bright",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper_bright_clear",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bright",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:copper_enr",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper_enr",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:copper_enr_heng",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper_enr_heng",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_heng",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:copper_enr2",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper_enr2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:copper_nugget",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_copper",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_nugget",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:gas_copper",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_nugget",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:gas_copper_bright_clear",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_bright",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper_bright_clear",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:gas_copper_enr",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper_enr",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:gas_copper_enr_heng",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr_heng",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper_enr_heng",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:gas_copper_enr2",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_copper_enr2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:gas_xiranite",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_xiranite",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:gas_xiranite_enr",
+   "building": "item_port_phase_trans_2",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_xiranite_enr",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:gas_xiranite_enr_heng",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_xiranite_enr_heng",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_gas_xiranite_enr_heng",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:xiranite_enr_heng",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_xiranite_enr_heng",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_xiranite_enr_heng",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:xiranite_enr_powder",
+   "building": "item_port_phase_trans_2",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_gas_xiranite_enr",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "phase_trans_2:xiranite_powder",
+   "building": "item_port_phase_trans_2",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_gas_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "planter_1:plant_bbflower_1",
+   "building": "item_port_planter_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_bbflower_seed_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_bbflower_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "planter_1:plant_grass_1",
+   "building": "item_port_planter_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_seed_1",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_grass_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "planter_1:plant_grass_2",
+   "building": "item_port_planter_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_seed_2",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_grass_2",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "planter_1:plant_moss_1",
+   "building": "item_port_planter_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_seed_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "planter_1:plant_moss_2",
+   "building": "item_port_planter_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_seed_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "planter_1:plant_moss_3",
+   "building": "item_port_planter_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_seed_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_3",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:corp_bean_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_bean_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_corp_bean_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:corp_cabbage_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_cabbage_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_corp_cabbage_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:corp_canolaflower_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_canolaflower_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_corp_canolaflower_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:corp_mushroom_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_mushroom_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_corp_mushroom_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:corp_potato_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_potato_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_corp_potato_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:corp_strawberry_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_strawberry_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_corp_strawberry_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:corp_sugarcane_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_sugarcane_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_corp_sugarcane_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:corp_tomato_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_tomato_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_corp_tomato_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:corp_whitegourd_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_corp_whitegourd_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_corp_whitegourd_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:plant_bbflower_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_bbflower_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_bbflower_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:plant_grass_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_grass_seed_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:plant_grass_seed_2",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_grass_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_grass_seed_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:plant_moss_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:plant_moss_seed_2",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_seed_2",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:plant_moss_seed_3",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_seed_3",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:plant_sp_seed_1",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_sp_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_sp_seed_1",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:plant_sp_seed_2",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_sp_2",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_sp_seed_2",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:plant_sp_seed_3",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_sp_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_sp_seed_3",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "seedcol_1:plant_sp_seed_4",
+   "building": "item_port_seedcol_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_sp_4",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_sp_seed_4",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:activity_xiranite_bottle",
+   "building": "item_port_shaper_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_bottle",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:activity_xiranite_box",
+   "building": "item_port_shaper_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_activity_xiranite_nugget",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_box",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:activity_xiranite_enr_bottle",
+   "building": "item_port_shaper_1",
+   "seconds": 20,
+   "inputs": [
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_enr_bottle",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:activity_xiranite_enr_box",
+   "building": "item_port_shaper_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_activity_xiranite_enr_nugget",
+     "count": 1
+    },
+    {
+     "item": "item_gas_inert",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_enr_box",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:copper_bottle",
+   "building": "item_port_shaper_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_nugget",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bottle",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:copper_enr_bottle",
+   "building": "item_port_shaper_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_enr",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_enr_bottle",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:copper_jar",
+   "building": "item_port_shaper_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_nugget",
+     "count": 2
+    },
+    {
+     "item": "item_gas_inert",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:glass_bottle",
+   "building": "item_port_shaper_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_quartz_glass",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_bottle",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:glass_enr_bottle",
+   "building": "item_port_shaper_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_quartz_enr",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_glass_enr_bottle",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:iron_bottle",
+   "building": "item_port_shaper_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_nugget",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_bottle",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "shaper_1:iron_enr_bottle",
+   "building": "item_port_shaper_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_enr",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_bottle",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "thickener_1:carbon_enr_powder",
+   "building": "item_port_thickener_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_carbon_powder",
+     "count": 2
+    },
+    {
+     "item": "item_plant_moss_powder_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_carbon_enr_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "thickener_1:crystal_enr_powder",
+   "building": "item_port_thickener_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_crystal_powder",
+     "count": 2
+    },
+    {
+     "item": "item_plant_moss_powder_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_crystal_enr_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "thickener_1:iron_enr_powder",
+   "building": "item_port_thickener_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_iron_powder",
+     "count": 2
+    },
+    {
+     "item": "item_plant_moss_powder_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_iron_enr_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "thickener_1:originium_enr_powder",
+   "building": "item_port_thickener_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_originium_powder",
+     "count": 2
+    },
+    {
+     "item": "item_plant_moss_powder_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_originium_enr_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "thickener_1:plant_moss_enr_powder_1",
+   "building": "item_port_thickener_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_powder_1",
+     "count": 2
+    },
+    {
+     "item": "item_plant_moss_powder_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_enr_powder_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "thickener_1:plant_moss_enr_powder_2",
+   "building": "item_port_thickener_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_plant_moss_powder_2",
+     "count": 2
+    },
+    {
+     "item": "item_plant_moss_powder_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_plant_moss_enr_powder_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "thickener_1:quartz_enr_powder",
+   "building": "item_port_thickener_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_quartz_powder",
+     "count": 2
+    },
+    {
+     "item": "item_plant_moss_powder_3",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_quartz_enr_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:activity_copper_poly_tool",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_activity_copper_poly_cmpt",
+     "count": 1
+    },
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_copper_poly_tool",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:activity_copper_xiranite_tool",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_cmpt",
+     "count": 4
+    },
+    {
+     "item": "item_xiranite_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_copper_xiranite_tool",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:activity_xiranite_enr_hulu",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_fbottle_xiranenr_grass_2",
+     "count": 1
+    },
+    {
+     "item": "item_activity_xiranite_enr_tool",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_enr_hulu",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:activity_xiranite_enr_lung",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_activity_xiranite_enr_box",
+     "count": 1
+    },
+    {
+     "item": "item_activity_copper_poly_tool",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_enr_lung",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:activity_xiranite_enr_tool",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_activity_xiranite_enr_cmpt",
+     "count": 1
+    },
+    {
+     "item": "item_copper_enr",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_enr_tool",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:activity_xiranite_hulu",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_activity_xiranite_bottle",
+     "count": 5
+    },
+    {
+     "item": "item_activity_xiranite_cmpt",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_hulu",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:activity_xiranite_lung",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_activity_xiranite_box",
+     "count": 5
+    },
+    {
+     "item": "item_activity_copper_xiranite_tool",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_activity_xiranite_lung",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:bottled_food_4",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_cmpt",
+     "count": 10
+    },
+    {
+     "item": "item_fbottle_iron_grass_1",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_bottled_food_4",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:bottled_food_5",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_cmpt",
+     "count": 10
+    },
+    {
+     "item": "item_fbottle_copper_grass_1",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_bottled_food_5",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:bottled_rec_hp_4",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_cmpt",
+     "count": 10
+    },
+    {
+     "item": "item_fbottle_iron_grass_2",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_bottled_rec_hp_4",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:bottled_rec_hp_5",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_cmpt",
+     "count": 10
+    },
+    {
+     "item": "item_fbottle_copper_grass_2",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_bottled_rec_hp_5",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:copper_bright_cube",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_bright_cmpt",
+     "count": 5
+    },
+    {
+     "item": "item_originium_enr_powder",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_bright_cube",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:copper_xiranite_hui",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_hui_cmpt",
+     "count": 15
+    },
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_xiranite_hui",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:copper_xiranite_ming",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_ming_cmpt",
+     "count": 10
+    },
+    {
+     "item": "item_xiranite_ming",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_copper_xiranite_ming",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:filter_core",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_copper_jar",
+     "count": 1
+    },
+    {
+     "item": "item_xiranite_powder",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_filter_core",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:proc_battery_1",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_glass_cmpt",
+     "count": 5
+    },
+    {
+     "item": "item_originium_powder",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_proc_battery_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:proc_battery_2",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_cmpt",
+     "count": 10
+    },
+    {
+     "item": "item_originium_powder",
+     "count": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_proc_battery_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:proc_battery_3",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_iron_enr_cmpt",
+     "count": 10
+    },
+    {
+     "item": "item_originium_enr_powder",
+     "count": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_proc_battery_3",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:proc_battery_4",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 5
+    },
+    {
+     "item": "item_originium_enr_powder",
+     "count": 15
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_proc_battery_4",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:proc_battery_5",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_xiranite_poly",
+     "count": 5
+    },
+    {
+     "item": "item_originium_enr_powder",
+     "count": 20
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_proc_battery_5",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:proc_battery_6",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_xiranite_enr_heng",
+     "count": 5
+    },
+    {
+     "item": "item_originium_enr_powder",
+     "count": 20
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_proc_battery_6",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "tools_asm_mc_1:proc_bomb_1",
+   "building": "item_port_tools_asm_mc_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_glass_cmpt",
+     "count": 5
+    },
+    {
+     "item": "item_plant_bbflower_powder_1",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_proc_bomb_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "winder_1:equip_script_1",
+   "building": "item_port_winder_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_crystal_shell",
+     "count": 5
+    },
+    {
+     "item": "item_quartz_glass",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_equip_script_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "winder_1:equip_script_2",
+   "building": "item_port_winder_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_crystal_shell",
+     "count": 10
+    },
+    {
+     "item": "item_iron_nugget",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_equip_script_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "winder_1:equip_script_3",
+   "building": "item_port_winder_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_crystal_enr",
+     "count": 10
+    },
+    {
+     "item": "item_quartz_enr",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_equip_script_3",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "winder_1:equip_script_4",
+   "building": "item_port_winder_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_crystal_enr",
+     "count": 10
+    },
+    {
+     "item": "item_xiranite_powder",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_equip_script_4",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "winder_1:equip_script_4_1",
+   "building": "item_port_winder_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_cmpt",
+     "count": 10
+    },
+    {
+     "item": "item_xiranite_powder",
+     "count": 10
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_equip_script_4_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "winder_1:equip_script_4_2",
+   "building": "item_port_winder_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_enr_cmpt",
+     "count": 2
+    },
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_equip_script_4_2",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "winder_1:equip_script_4_3",
+   "building": "item_port_winder_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_copper_enr2_cmpt",
+     "count": 1
+    },
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 2
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_equip_script_4_3",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "xiranite_oven_1:muck_xiranite_1",
+   "building": "item_port_xiranite_oven_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_muck_feces_1",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_xiranite",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_muck_xiranite_1",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "xiranite_oven_1:xiranite_enr_powder",
+   "building": "item_port_xiranite_oven_1",
+   "seconds": 10,
+   "inputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 10
+    },
+    {
+     "item": "item_liquid_xiranite_poly",
+     "count": 5
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_xiranite_enr_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "xiranite_oven_1:xiranite_powder",
+   "building": "item_port_xiranite_oven_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_carbon_enr",
+     "count": 2
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "id": "xiranite_oven_1:xiranite_powder#2",
+   "building": "item_port_xiranite_oven_1",
+   "seconds": 2,
+   "inputs": [
+    {
+     "item": "item_carbon_mtl",
+     "count": 1
+    },
+    {
+     "item": "item_liquid_water",
+     "count": 1
+    }
+   ],
+   "outputs": [
+    {
+     "item": "item_xiranite_powder",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "forge": [
+  {
+   "from": "item_copper_nugget",
+   "to": "item_copper_enr_heng",
+   "iconId": "item_magic_heng",
+   "tiers": [
+    40,
+    80
+   ],
+   "seconds": 10
+  },
+  {
+   "from": "item_copper_nugget",
+   "to": "item_copper_hui",
+   "iconId": "item_magic_hui",
+   "tiers": [
+    20,
+    40,
+    60,
+    100
+   ],
+   "seconds": 10
+  },
+  {
+   "from": "item_copper_nugget",
+   "to": "item_copper_ming",
+   "iconId": "item_magic_ming",
+   "tiers": [
+    20,
+    40,
+    60,
+    100
+   ],
+   "seconds": 10
+  },
+  {
+   "from": "item_xiranite_powder",
+   "to": "item_xiranite_enr_heng",
+   "iconId": "item_magic_heng",
+   "tiers": [
+    40,
+    80
+   ],
+   "seconds": 10
+  },
+  {
+   "from": "item_xiranite_powder",
+   "to": "item_xiranite_hui",
+   "iconId": "item_magic_hui",
+   "tiers": [
+    20,
+    40,
+    60,
+    100
+   ],
+   "seconds": 10
+  },
+  {
+   "from": "item_xiranite_powder",
+   "to": "item_xiranite_ming",
+   "iconId": "item_magic_ming",
+   "tiers": [
+    20,
+    40,
+    60,
+    100
+   ],
+   "seconds": 10
+  }
+ ]
+}

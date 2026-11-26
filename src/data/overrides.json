@@ -1,0 +1,34 @@
+{
+  "_comment": "Von Hand gepflegte Spielregeln, die endfieldtools.dev nicht als Daten liefert. Hat Vorrang vor Scraper-Daten.",
+  "activation": [
+    { "building": "item_port_phase_trans_2", "item": "item_gas_xiranite", "perMinute": 6, "source": "Gebäudebeschreibung (steady input of Xiragen); Menge: Nutzerangabe" },
+    { "building": "item_port_phase_trans_1", "item": "item_liquid_xiranite", "perMinute": 6, "source": "Gebäudebeschreibung (steady input of Liquid Xiranite); Menge: Nutzerangabe" }
+  ],
+  "envs": [
+    { "id": "stable", "name": "Stable ENV", "gas": "item_gas_inert", "perUnitPerMin": 6 },
+    { "id": "acrid", "name": "Acrid ENV", "gas": "item_gas_acid", "perUnitPerMin": 6 },
+    { "id": "humid", "name": "Humid ENV", "gas": "item_gas_water", "perUnitPerMin": 6 },
+    { "id": "xiranite", "name": "Xiranite ENV", "gas": "item_gas_xiranite", "perUnitPerMin": 6 }
+  ],
+  "envRecipes": [
+    { "env": "stable", "building": "item_port_xiranite_oven_1", "inputs": { "item_carbon_mtl": 1 }, "source": "endfield.wiki.gg Environment + Testfall" },
+    { "env": "stable", "building": "item_port_liquid_purifier_1", "inputs": { "item_filter_core": 1 }, "source": "endfield.wiki.gg Environment + Testfall" },
+    { "env": "acrid", "building": "item_port_gas_reactor_1", "outputs": { "item_gas_copper_enr2": 1 }, "source": "endfield.wiki.gg Environment + Testfall" }
+  ],
+  "crucibles": {
+    "item_port_mix_pool_1": "basic",
+    "item_port_mix_pool_2": "advanced"
+  },
+  "defaultPenalty": {
+    "item_port_dismantler_1": 10,
+    "item_port_mix_pool_2": 1
+  },
+  "defaultBoundaryCategories": ["minerals", "plants"],
+  "defaultBoundary": ["item_gas_inert", "item_gas_xiranite"],
+  "forge": {
+    "fieldBuilding": "item_port_magic_spawner_1",
+    "fieldByIcon": { "item_magic_ming": "L", "item_magic_hui": "T", "item_magic_heng": "E" },
+    "xiragenPerForgePerMin": 6
+  },
+  "customRecipes": []
+}

@@ -8,7 +8,8 @@
     "build": "tsc -p . && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "scrape": "tsx scripts/scrape.ts"
+    "scrape": "tsx scripts/scrape.ts",
+    "build-data": "tsx scripts/build-data.ts"
   },
   "dependencies": {
     "highs": "^1.16.0",
