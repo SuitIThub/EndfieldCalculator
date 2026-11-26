@@ -274,31 +274,6 @@ input.rate {
   color: var(--bad);
 }
 
-.tree details {
-  margin-left: 18px;
-  border-left: 1px dashed var(--line);
-  padding-left: 8px;
-}
-.tree > details {
-  margin-left: 0;
-  border-left: none;
-}
-.tree summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 3px 0;
-  cursor: pointer;
-  flex-wrap: wrap;
-}
-.tree .rate-val {
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-}
-.tree .machines {
-  color: var(--muted);
-  font-size: 12px;
-}
 .node-controls {
   display: flex;
   gap: 6px;
@@ -377,4 +352,163 @@ label.check {
   gap: 8px;
   align-items: flex-start;
   margin: 8px 0;
+}
+
+/* Aufklappbare Panels */
+details.collapsible > summary {
+  cursor: pointer;
+  list-style: none;
+}
+details.collapsible > summary::-webkit-details-marker {
+  display: none;
+}
+details.collapsible > summary h2 {
+  display: inline;
+}
+details.collapsible > summary::before {
+  content: '▸ ';
+  color: var(--muted);
+}
+details.collapsible[open] > summary::before {
+  content: '▾ ';
+}
+
+/* Baum */
+.tree .children {
+  margin-left: 14px;
+  padding-left: 10px;
+  border-left: 1px dashed var(--line);
+}
+.node-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 4px;
+  border-radius: 4px;
+  flex-wrap: wrap;
+}
+.node-head:hover {
+  background: var(--panel-2);
+}
+.node-name {
+  font-weight: 500;
+}
+.caret {
+  width: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+}
+.caret:disabled {
+  cursor: default;
+}
+.machine-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 6px 1px 2px;
+  font-variant-numeric: tabular-nums;
+}
+.lane-chip {
+  font-size: 12px;
+  color: var(--muted);
+}
+.cfg-btn {
+  margin-left: auto;
+  padding: 0 6px;
+  background: transparent;
+  color: var(--muted);
+}
+.cfg-btn.active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.node-panel {
+  margin: 2px 0 8px 30px;
+  padding: 8px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+.panel-sec + .panel-sec {
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+  padding-top: 4px;
+}
+.node-panel h4 {
+  margin: 4px 0 6px;
+}
+.recipe-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.recipe-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  background: var(--panel);
+  padding: 4px 8px;
+}
+.recipe-card.selected {
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.stacks {
+  display: inline-flex;
+  gap: 6px;
+}
+.stack {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+}
+.stack small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.arrow {
+  color: var(--muted);
+}
+.recipe-card .cycle {
+  font-size: 11px;
+  color: var(--muted);
+  margin-left: auto;
+}
+.icon {
+  object-fit: contain;
+  flex: none;
+}
+.icon-missing {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  background: var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+}
+.env-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  border: 1px solid #c49bff;
+  color: #c49bff;
+}
+.env-badge.env-acrid {
+  border-color: var(--warn);
+  color: var(--warn);
+}
+.env-badge.env-stable {
+  border-color: #6bb8ff;
+  color: #6bb8ff;
 }

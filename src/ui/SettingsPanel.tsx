@@ -19,8 +19,10 @@ const REGIONS: { id: Region; name: string }[] = [
 export function SettingsPanel({ db, plan, result, update, reset }: Props) {
   const envIds = [...new Set([...Object.keys(result?.envs ?? {}), ...Object.keys(plan.envUnits)])];
   return (
-    <section className="panel">
-      <h2>Einstellungen</h2>
+    <details className="panel collapsible" open>
+      <summary>
+        <h2>Einstellungen</h2>
+      </summary>
       <label className="row">
         <span>Region</span>
         <select value={plan.region} onChange={(e) => update((p) => ((p.region = e.target.value as Region), p))}>
@@ -80,6 +82,6 @@ export function SettingsPanel({ db, plan, result, update, reset }: Props) {
           Plan zurücksetzen
         </button>
       </div>
-    </section>
+    </details>
   );
 }

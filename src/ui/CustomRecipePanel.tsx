@@ -43,8 +43,10 @@ export function CustomRecipePanel({ db, plan, update }: Props) {
   const valid = draft.building.trim() && draft.seconds > 0 && draft.outputs.length > 0;
 
   return (
-    <section className="panel">
-      <h2>Eigene Rezepte</h2>
+    <details className="panel collapsible">
+      <summary>
+        <h2>Eigene Rezepte</h2>
+      </summary>
       {plan.customRecipes.map((r, i) => (
         <div className="row" key={r.id}>
           <span className="recipe">{recipeLabel(db, r)}</span>
@@ -98,6 +100,6 @@ export function CustomRecipePanel({ db, plan, update }: Props) {
           </div>
         </div>
       )}
-    </section>
+    </details>
   );
 }
