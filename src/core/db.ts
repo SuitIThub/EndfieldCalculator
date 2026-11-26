@@ -31,6 +31,7 @@ export function loadDb(): GameDb {
     defaultBoundary: string[];
     forge: { fieldByIcon: Record<string, 'L' | 'T' | 'E'> };
     customRecipes: Recipe[];
+    defaultPenalty: Record<string, number>;
   };
 
   const items: Record<string, Item> = {};
@@ -63,5 +64,5 @@ export function loadDb(): GameDb {
 
   const forgeConversions: ForgeConversion[] = g.forge.map((f) => ({ from: f.from, to: f.to, field: ov.forge.fieldByIcon[f.iconId], tiers: f.tiers }));
 
-  return { items, buildings, recipes, recipesByOutput, envs, defaultBoundary, forgeConversions };
+  return { items, buildings, recipes, recipesByOutput, envs, defaultBoundary, forgeConversions, recipePenalty: ov.defaultPenalty };
 }

@@ -75,3 +75,19 @@ test('scenario B with the scraped database: 32 machines', async () => {
   expect(r.side.item_gas_xiranite).toBeCloseTo(108, 6);
   expect(r.side.item_liquid_xiranite).toBeCloseTo(6, 6);
 });
+
+test('default recipes avoid container-unpacking loops', async () => {
+  const p = basePlan(db.defaultBoundary);
+  p.targets = [{ item: 'item_copper_enr2_cmpt', rate: 18, mode: 'eq' }];
+  const r = await solvePlan(db, p);
+  expect(Object.keys(r.shortage)).toEqual([]);
+  expect(Object.values(r.recipes).some((x) => x.building === 'item_port_dismantler_1')).toBe(false);
+});
+
+test('items only producible in another region are flagged', async () => {
+  const p = basePlan(db.defaultBoundary);
+  p.region = 'valley4';
+  p.targets = [{ item: 'item_copper_enr2_cmpt', rate: 18, mode: 'eq' }];
+  const r = await solvePlan(db, p);
+  expect(r.notes.some((n) => n.includes('Pyrrolite') && n.includes('Region'))).toBe(true);
+});

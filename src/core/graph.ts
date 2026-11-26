@@ -9,6 +9,8 @@ export interface PlanGraph {
   boundary: Set<string>;
   /** Umgebungs-IDs, die von aktiven Rezepten verlangt werden. */
   envsUsed: string[];
+  /** Hinweise (z. B. Items, die nur in einer anderen Region herstellbar sind). */
+  notes: string[];
 }
 
 /** Rate pro Maschine und Minute: Outputs positiv, Inputs negativ. */
@@ -37,9 +39,20 @@ export function recipesProducing(pool: Record<string, Recipe>, item: string): Re
   return Object.values(pool).filter((r) => r.outputs.some((o) => o.item === item));
 }
 
-/** Standardrezept: bevorzugt eins, das das Item nicht selbst verbraucht. */
-export function defaultRecipe(candidates: Recipe[], item: string): Recipe {
-  return candidates.find((r) => !r.inputs.some((i) => i.item === item)) ?? candidates[0];
+/**
+ * Standardrezept: vermeidet Rezepte, die das Item selbst oder ein Item weiter oben im Ast
+ * verbrauchen (Kreislauf), Gebäude mit Malus (z. B. Behälter entleeren) und Umgebungsrezepte;
+ * bei Gleichstand das erste.
+ */
+export function defaultRecipe(
+  candidates: Recipe[],
+  item: string,
+  penalty: Record<string, number> = {},
+  ancestors: Set<string> = new Set(),
+): Recipe {
+  const loops = (r: Recipe) => r.inputs.some((i) => i.item === item || ancestors.has(i.item));
+  const score = (r: Recipe) => (loops(r) ? 100 : 0) + (penalty[r.building] ?? 0) + (r.env ? 2 : 0);
+  return candidates.reduce((best, r) => (score(r) < score(best) ? r : best), candidates[0]);
 }
 
 /**
@@ -58,9 +71,18 @@ export function collectGraph(
   const active = new Map<string, Recipe>();
   const items = new Set<string>();
   const visited = new Set<string>();
+  const notes: string[] = [];
   const queue = plan.targets.map((t) => t.item);
+  /** Items, die im Ast über einem Item liegen (für die Kreislauf-Vermeidung). */
+  const ancestors = new Map<string, Set<string>>();
 
-  const enqueueRecipe = (r: Recipe) => {
+  const enqueueRecipe = (r: Recipe, forItem: string) => {
+    const up = new Set(ancestors.get(forItem) ?? []).add(forItem);
+    for (const s of [...r.inputs, ...(r.side ?? [])]) {
+      const a = ancestors.get(s.item) ?? new Set<string>();
+      for (const x of up) a.add(x);
+      ancestors.set(s.item, a);
+    }
     if (active.has(r.id)) return;
     active.set(r.id, r);
     for (const s of [...r.inputs, ...(r.side ?? [])]) queue.push(s.item);
@@ -79,17 +101,20 @@ export function collectGraph(
     }
     const forced = forcedProducers[item];
     if (forced) {
-      enqueueRecipe(forced);
+      enqueueRecipe(forced, item);
       continue;
     }
     const candidates = recipesProducing(pool, item);
     if (candidates.length === 0) {
       boundary.add(item);
+      if (recipesProducing(db.recipes, item).length > 0) {
+        notes.push(`${db.items[item]?.name ?? item} ist in dieser Region nicht herstellbar und wird als Rohinput gerechnet.`);
+      }
       continue;
     }
     const chosenId = plan.recipeChoice[item];
-    const chosen = candidates.find((r) => r.id === chosenId) ?? defaultRecipe(candidates, item);
-    enqueueRecipe(chosen);
+    const chosen = candidates.find((r) => r.id === chosenId) ?? defaultRecipe(candidates, item, db.recipePenalty, ancestors.get(item));
+    enqueueRecipe(chosen, item);
   }
   for (const r of extraRecipes) {
     if (r.inputs.every((i) => items.has(i.item))) {
@@ -98,5 +123,5 @@ export function collectGraph(
     }
   }
   const envsUsed = [...new Set([...active.values()].map((r) => r.env).filter((e): e is string => !!e && !!db.envs[e]))];
-  return { recipes: [...active.values()], items: [...items], boundary, envsUsed };
+  return { recipes: [...active.values()], items: [...items], boundary, envsUsed, notes };
 }

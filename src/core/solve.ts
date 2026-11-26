@@ -158,7 +158,7 @@ function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default')
 
 type Cols = Record<string, { Primal?: number }>;
 
-function emptyResult(status: Result['status'], message?: string): Result {
+export function emptyResult(status: Result['status'], message?: string): Result {
   return {
     status,
     message,
@@ -190,7 +190,7 @@ export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<
   const hasT = plan.targets.some((t) => t.rate === undefined);
   const hasBoundedInput = plan.inputs.some((i) => i.rate !== undefined);
   let tMode: 'max' | 'default' = hasT && hasBoundedInput ? 'max' : 'default';
-  const notes: string[] = [];
+  const notes: string[] = [...g.notes];
 
   let built = buildLp(db, plan, g, tMode);
   let sol = highs.solve(built.lp, SOLVER_OPTS);
@@ -231,8 +231,9 @@ export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<
     res.flows[r.id] = flow;
     for (const i of r.inputs) if (g.boundary.has(i.item)) addTo(res.raw, i.item, i.count * (60 / r.seconds) * x);
     for (const s of r.side ?? []) addTo(res.side, s.item, s.count * build);
-    if (r.sideNote) res.notes.push(`${r.id}: ${r.sideNote}`);
-    if (r.assumption) res.notes.push(`${r.id}: Annahme – ${r.assumption}`);
+    const label = r.kind === 'forge-field' ? `Schmiedenfeld ${r.id.replace('forge:', '')}` : (db.buildings[r.building]?.name ?? r.building);
+    if (r.sideNote) res.notes.push(`${label}: ${r.sideNote}`);
+    if (r.assumption) res.notes.push(`${label}: Annahme – ${r.assumption}`);
   });
 
   for (const e of g.envsUsed) {

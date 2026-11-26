@@ -59,3 +59,17 @@ test('cyclic recipes produce a finite tree with a cycle marker', async () => {
   expect(b.children.find((c) => c.item === 'A')!.kind).toBe('cycle');
   expect(find(tree, 'X')!.kind).toBe('raw');
 });
+
+test('shortage share appears as missing node, producers are not over-allocated', async () => {
+  const p = structuredClone(fx.plans.B_schmieden);
+  p.fixedMachines = { l_field_s3: 1 };
+  const r = await solvePlan(fx.db, p);
+  const tree = buildTree(r, ['pyrrolite_part']);
+  const eq = find(tree, 'hetonite')!;
+  const lNodes = eq.children.filter((c) => c.item === 'l_cuprium');
+  const produced = lNodes.find((n) => n.kind === 'produced')!;
+  const missing = lNodes.find((n) => n.kind === 'missing')!;
+  expect(produced.machines!).toBeLessThanOrEqual(1 + 1e-9);
+  expect(produced.rate + missing.rate).toBeCloseTo(180, 6);
+  expect(missing.rate).toBeCloseTo(r.shortage.l_cuprium, 6);
+});

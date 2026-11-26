@@ -66,6 +66,8 @@ export interface GameDb {
   envs: Record<string, EnvDef>;
   defaultBoundary: string[];
   forgeConversions?: ForgeConversion[];
+  /** Malus je Gebäude bei der automatischen Rezeptwahl (höher = seltener gewählt). */
+  recipePenalty?: Record<string, number>;
 }
 
 export interface Target {
