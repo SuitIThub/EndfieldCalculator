@@ -1834,6 +1834,15 @@
    "desc": "A facility that performs high temperature refining of various materials."
   },
   {
+   "id": "item_port_gas_pump_1",
+   "name": "Gas Extractor",
+   "icon": "item_port_gas_pump_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A facility that can extract Inergen and other gases. It does not require power to work."
+  },
+  {
    "id": "item_port_gas_reactor_1",
    "name": "Gas Reactor Globe",
    "icon": "item_port_gas_reactor_1",
@@ -1889,6 +1898,35 @@
    "desc": "A facility that can be activated with Xiragen to project 2 specified arrays to its front and side."
   },
   {
+   "id": "item_port_miner_2",
+   "name": "Electric Mining Rig",
+   "icon": "item_port_miner_2",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "Requires power. This mining rig can mine Originium Ore and Amethyst Ore."
+  },
+  {
+   "id": "item_port_miner_3",
+   "name": "Electric Mining Rig Mk II",
+   "icon": "item_port_miner_3",
+   "regions": [
+    "valley4",
+    "wuling"
+   ],
+   "desc": "Must be connected to the power grid with adequate power to work. This mining rig can mine Ferrium Ore and other minerals."
+  },
+  {
+   "id": "item_port_miner_4",
+   "name": "Hydro Mining Rig",
+   "icon": "item_port_miner_4",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "A mining rig for digging up various types of ore such as Cuprium Ore. This rig does not need power as it can be driven with Clean Water."
+  },
+  {
    "id": "item_port_mix_pool_1",
    "name": "Reactor Crucible",
    "icon": "item_port_mix_pool_1",
@@ -1933,6 +1971,24 @@
     "wuling"
    ],
    "desc": "A cultivating silo for growing various common plants and crops."
+  },
+  {
+   "id": "item_port_pump_1",
+   "name": "Fluid Pump",
+   "icon": "item_port_pump_1",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "Requires power. A facility for pumping fluids."
+  },
+  {
+   "id": "item_port_pump_2",
+   "name": "Acid Resistant Pump Mk II",
+   "icon": "item_port_pump_2",
+   "regions": [
+    "wuling"
+   ],
+   "desc": "Requires power. A facility for pumping fluids. It is also capable of pumping corrosive liquids."
   },
   {
    "id": "item_port_seedcol_1",

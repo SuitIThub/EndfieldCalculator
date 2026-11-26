@@ -30,8 +30,9 @@ test('acid by-product of purification offsets acid import', async () => {
   p.targets = [{ item: 'item_liquid_copper_enr', rate: 30, mode: 'eq' }];
   p.recipeChoice = { item_liquid_copper_enr: 'liquid_purifier_1:liquid_copper_enr+liquid_acid', item_liquid_copper: 'mix_pool_1:liquid_copper' };
   const r = await solvePlan(db, p);
-  expect(r.raw.item_liquid_acid).toBeCloseTo(120, 6);
-  expect(r.rawTotal.item_liquid_acid).toBeCloseTo(90, 6);
+  const consumed = Object.values(r.flows).reduce((a, f) => a + Math.max(0, -(f.item_liquid_acid ?? 0)), 0);
+  expect(consumed).toBeCloseTo(120, 6);
+  expect(r.extracted.item_liquid_acid).toBeCloseTo(90, 6);
   expect(r.surplus.item_liquid_acid ?? 0).toBeCloseTo(0, 6);
 });
 

@@ -1,19 +1,70 @@
 {
   "_comment": "Von Hand gepflegte Spielregeln, die endfieldtools.dev nicht als Daten liefert. Hat Vorrang vor Scraper-Daten.",
   "activation": [
-    { "building": "item_port_phase_trans_2", "item": "item_gas_xiranite", "perMinute": 6, "source": "Gebäudebeschreibung (steady input of Xiragen); Menge: Nutzerangabe" },
-    { "building": "item_port_phase_trans_1", "item": "item_liquid_xiranite", "perMinute": 6, "source": "Gebäudebeschreibung (steady input of Liquid Xiranite); Menge: Nutzerangabe" }
+    {
+      "building": "item_port_phase_trans_2",
+      "item": "item_gas_xiranite",
+      "perMinute": 6,
+      "source": "Gebäudebeschreibung (steady input of Xiragen); Menge: Nutzerangabe"
+    },
+    {
+      "building": "item_port_phase_trans_1",
+      "item": "item_liquid_xiranite",
+      "perMinute": 6,
+      "source": "Gebäudebeschreibung (steady input of Liquid Xiranite); Menge: Nutzerangabe"
+    }
   ],
   "envs": [
-    { "id": "stable", "name": "Stable ENV", "gas": "item_gas_inert", "perUnitPerMin": 6 },
-    { "id": "acrid", "name": "Acrid ENV", "gas": "item_gas_acid", "perUnitPerMin": 6 },
-    { "id": "humid", "name": "Humid ENV", "gas": "item_gas_water", "perUnitPerMin": 6 },
-    { "id": "xiranite", "name": "Xiranite ENV", "gas": "item_gas_xiranite", "perUnitPerMin": 6 }
+    {
+      "id": "stable",
+      "name": "Stable ENV",
+      "gas": "item_gas_inert",
+      "perUnitPerMin": 6
+    },
+    {
+      "id": "acrid",
+      "name": "Acrid ENV",
+      "gas": "item_gas_acid",
+      "perUnitPerMin": 6
+    },
+    {
+      "id": "humid",
+      "name": "Humid ENV",
+      "gas": "item_gas_water",
+      "perUnitPerMin": 6
+    },
+    {
+      "id": "xiranite",
+      "name": "Xiranite ENV",
+      "gas": "item_gas_xiranite",
+      "perUnitPerMin": 6
+    }
   ],
   "envRecipes": [
-    { "env": "stable", "building": "item_port_xiranite_oven_1", "inputs": { "item_carbon_mtl": 1 }, "source": "endfield.wiki.gg Environment + Testfall" },
-    { "env": "stable", "building": "item_port_liquid_purifier_1", "inputs": { "item_filter_core": 1 }, "source": "endfield.wiki.gg Environment + Testfall" },
-    { "env": "acrid", "building": "item_port_gas_reactor_1", "outputs": { "item_gas_copper_enr2": 1 }, "source": "endfield.wiki.gg Environment + Testfall" }
+    {
+      "env": "stable",
+      "building": "item_port_xiranite_oven_1",
+      "inputs": {
+        "item_carbon_mtl": 1
+      },
+      "source": "endfield.wiki.gg Environment + Testfall"
+    },
+    {
+      "env": "stable",
+      "building": "item_port_liquid_purifier_1",
+      "inputs": {
+        "item_filter_core": 1
+      },
+      "source": "endfield.wiki.gg Environment + Testfall"
+    },
+    {
+      "env": "acrid",
+      "building": "item_port_gas_reactor_1",
+      "outputs": {
+        "item_gas_copper_enr2": 1
+      },
+      "source": "endfield.wiki.gg Environment + Testfall"
+    }
   ],
   "crucibles": {
     "item_port_mix_pool_1": "basic",
@@ -23,12 +74,72 @@
     "item_port_dismantler_1": 10,
     "item_port_mix_pool_2": 1
   },
-  "defaultBoundaryCategories": ["minerals"],
-  "defaultBoundary": ["item_gas_inert", "item_gas_xiranite"],
+  "defaultBoundaryCategories": [],
+  "defaultBoundary": [],
   "forge": {
     "fieldBuilding": "item_port_magic_spawner_1",
-    "fieldByIcon": { "item_magic_ming": "L", "item_magic_hui": "T", "item_magic_heng": "E" },
+    "fieldByIcon": {
+      "item_magic_ming": "L",
+      "item_magic_hui": "T",
+      "item_magic_heng": "E"
+    },
     "xiragenPerForgePerMin": 6
   },
-  "customRecipes": []
+  "customRecipes": [],
+  "extraction": [
+    {
+      "item": "item_liquid_water",
+      "building": "item_port_pump_1",
+      "perMinute": 60,
+      "source": "Fextralife/Talos Wiki: 60 Einheiten/min"
+    },
+    {
+      "item": "item_liquid_acid",
+      "building": "item_port_pump_2",
+      "perMinute": 60,
+      "source": "Talos Wiki: Acid Resistant Pump 60/min"
+    },
+    {
+      "item": "item_gas_inert",
+      "building": "item_port_gas_pump_1",
+      "perMinute": 20,
+      "assumption": "Gas Extractor: 20/min bei hoher, 10/min bei niedriger Reinheit der Quelle – hohe angenommen"
+    },
+    {
+      "item": "item_gas_xiranite",
+      "building": "item_port_gas_pump_1",
+      "perMinute": 20,
+      "assumption": "Gas Extractor: 20/min bei hoher, 10/min bei niedriger Reinheit der Quelle – hohe angenommen"
+    },
+    {
+      "item": "item_copper_ore",
+      "building": "item_port_miner_4",
+      "perMinute": 30,
+      "side": [
+        {
+          "item": "item_liquid_water",
+          "count": 20
+        }
+      ],
+      "assumption": "Abbaurate Mining Rig ungeprüft (30/min angenommen); Hydro Mining Rig verbraucht ~20 Wasser/min (3 Rigs je Pumpe, ungeprüft)"
+    },
+    {
+      "item": "item_iron_ore",
+      "building": "item_port_miner_3",
+      "perMinute": 30,
+      "assumption": "Abbaurate Mining Rig ungeprüft (30/min angenommen)"
+    },
+    {
+      "item": "item_originium_ore",
+      "building": "item_port_miner_2",
+      "perMinute": 30,
+      "assumption": "Abbaurate Mining Rig ungeprüft (30/min angenommen)"
+    },
+    {
+      "item": "item_quartz_sand",
+      "building": "item_port_miner_2",
+      "perMinute": 30,
+      "assumption": "Abbaurate Mining Rig ungeprüft (30/min angenommen)"
+    }
+  ]
 }

@@ -187,6 +187,8 @@ export function emptyResult(status: Result['status'], message?: string): Result 
     shortage: {},
     envs: {},
     machinesTotalBuild: 0,
+    extractorsBuild: 0,
+    extracted: {},
     flows: {},
     recipes: {},
     boundary: [],
@@ -260,7 +262,10 @@ export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<
       utilizationLast: build > 0 ? Math.min(1, Math.max(0, x - (build - 1))) : 0,
     };
     res.machines[r.id] = m;
-    res.machinesTotalBuild += build;
+    if (r.kind === 'extraction') {
+      res.extractorsBuild += build;
+      for (const o of r.outputs) addTo(res.extracted, o.item, o.count * (60 / r.seconds) * x);
+    } else res.machinesTotalBuild += build;
     const flow: Record<string, number> = {};
     for (const [item, rate] of recipeRatesPerMin(r)) flow[item] = rate * x;
     res.flows[r.id] = flow;

@@ -32,6 +32,7 @@ export function loadDb(): GameDb {
     forge: { fieldByIcon: Record<string, 'L' | 'T' | 'E'> };
     customRecipes: Recipe[];
     defaultPenalty: Record<string, number>;
+    extraction: { item: string; building: string; perMinute: number; side?: Stack[]; assumption?: string }[];
   };
 
   const items: Record<string, Item> = {};
@@ -54,6 +55,22 @@ export function loadDb(): GameDb {
     if (env) r.env = env.env;
     recipes[r.id] = r;
     for (const o of r.outputs) (recipesByOutput[o.item] ??= []).push(r.id);
+  }
+
+  // Abbau: Rezepte ohne Input (Pumpen, Mining Rigs, Gas Extractor), 1 Zyklus = 1 Minute.
+  for (const e of ov.extraction ?? []) {
+    const r: Recipe = {
+      id: `extract:${e.item}`,
+      building: e.building,
+      seconds: 60,
+      inputs: [],
+      outputs: [{ item: e.item, count: e.perMinute }],
+      kind: 'extraction',
+      ...(e.side?.length ? { side: e.side } : {}),
+      ...(e.assumption ? { assumption: e.assumption } : {}),
+    };
+    recipes[r.id] = r;
+    (recipesByOutput[e.item] ??= []).push(r.id);
   }
 
   const envs: Record<string, EnvDef> = {};

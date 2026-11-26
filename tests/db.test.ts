@@ -37,12 +37,6 @@ test('crucibles and regions', () => {
   expect(Object.values(v4).some((r) => r.building === 'item_port_furnance_1')).toBe(true);
 });
 
-test('default boundary includes pumped liquids and ores (plants are farmed)', () => {
-  for (const id of ['item_liquid_water', 'item_liquid_acid', 'item_copper_ore', 'item_gas_inert', 'item_gas_xiranite']) {
-    expect(db.defaultBoundary).toContain(id);
-  }
-});
-
 test('forge conversions come from source tiers', () => {
   expect(db.forgeConversions).toContainEqual({ from: 'item_copper_nugget', to: 'item_copper_ming', field: 'L', tiers: [20, 40, 60, 100] });
   expect(db.forgeConversions).toContainEqual({ from: 'item_copper_nugget', to: 'item_copper_enr_heng', field: 'E', tiers: [40, 80] });
@@ -69,8 +63,8 @@ test('scenario B with the scraped database: 32 machines', async () => {
   ];
   const r = await solvePlan(db, p);
   expect(r.machinesTotalBuild).toBe(32);
-  expect(r.rawTotal.item_copper_ore).toBeCloseTo(360, 6);
-  expect(r.rawTotal.item_liquid_acid).toBeCloseTo(6, 6);
+  expect(r.extracted.item_copper_ore).toBeCloseTo(360, 6);
+  expect(r.extracted.item_liquid_acid).toBeCloseTo(6, 6);
   // Xiragen: 90 Rezept + 108 Aktivierung (Fluid-Gas-Wandler: Liquid Xiranite statt Xiragen)
   expect(r.side.item_gas_xiranite).toBeCloseTo(108, 6);
   expect(r.side.item_liquid_xiranite).toBeCloseTo(6, 6);

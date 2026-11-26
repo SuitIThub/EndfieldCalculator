@@ -71,42 +71,47 @@ export function SummaryPanel({ db, result }: Props) {
         <ItemTable db={db} rows={Object.entries(result.surplus)} />
       </section>
       <section className="panel">
-        <h2>Benötigte Inputs</h2>
+        <h2>Rohstoffe</h2>
         <table>
           <thead>
             <tr>
               <th>Item</th>
               <th className="num">gesamt</th>
-              <th className="num">Rezepte</th>
-              <th className="num">Aktivierung</th>
-              <th className="num">Umgebung</th>
+              <th className="num">Abbau</th>
+              <th className="num">selbst liefern</th>
             </tr>
           </thead>
           <tbody>
-            {Object.entries(result.rawTotal)
+            {[...new Set([...Object.keys(result.extracted), ...Object.keys(result.rawTotal)])]
+              .map((id) => [id, (result.extracted[id] ?? 0) + (result.rawTotal[id] ?? 0)] as const)
               .sort((a, b) => b[1] - a[1])
-              .map(([id, v]) => (
-                <tr key={id}>
-                  <td>
-                    <ItemLabel db={db} id={id} />
-                  </td>
-                  <td className="num">{fmt(v)}</td>
-                  <td className="num">{fmt(result.raw[id] ?? 0)}</td>
-                  <td className="num">{fmt(result.side[id] ?? 0)}</td>
-                  <td className="num">{fmt(result.envGas[id] ?? 0)}</td>
-                </tr>
-              ))}
+              .map(([id, v]) => {
+                const ex = result.machines[`extract:${id}`];
+                return (
+                  <tr key={id}>
+                    <td>
+                      <ItemLabel db={db} id={id} />
+                    </td>
+                    <td className="num">{fmt(v)}</td>
+                    <td className="num">
+                      {result.extracted[id] ? `${fmt(result.extracted[id])} (${ex?.build ?? 0}× ${buildingName(db, result.recipes[`extract:${id}`]?.building ?? '')})` : ''}
+                    </td>
+                    <td className={`num ${result.rawTotal[id] ? 'warn' : ''}`}>{result.rawTotal[id] ? fmt(result.rawTotal[id]) : ''}</td>
+                  </tr>
+                );
+              })}
           </tbody>
         </table>
-        <p className="hint">pro Minute. Aktivierung = Dauerverbrauch je gebauter Maschine (unabhängig von der Auslastung).</p>
-        {Object.keys(result.side).some((k) => !result.rawTotal[k]) && (
-          <p className="hint">
-            In der Kette produziert: {Object.keys(result.side).filter((k) => !result.rawTotal[k]).map((k) => `${itemName(db, k)} ${fmt(result.side[k])}/min Aktivierung`).join(', ')}
-          </p>
+        <p className="hint">pro Minute. Enthält Rezeptverbrauch, Aktivierung (je gebauter Maschine) und Gas für Umgebungen.</p>
+        {Object.keys(result.side).length > 0 && (
+          <p className="hint">Aktivierung gesamt: {Object.entries(result.side).map(([k, v]) => `${itemName(db, k)} ${fmt(v)}/min`).join(', ')}</p>
         )}
       </section>
       <section className="panel">
-        <h2>Maschinen: {result.machinesTotalBuild}</h2>
+        <h2>
+          Maschinen: {result.machinesTotalBuild}
+          {result.extractorsBuild > 0 && <span className="unit"> + {result.extractorsBuild} Abbaugeräte</span>}
+        </h2>
         <table>
           <tbody>
             {[...byBuilding].map(([name, n]) => (

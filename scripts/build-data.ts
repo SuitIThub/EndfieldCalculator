@@ -93,7 +93,8 @@ async function main() {
       }
     }
   }
-  for (const b of ['item_port_magic_spawner_1', 'item_port_magic_spawner_2', 'item_port_vaporizer_1']) buildingIds.add(b);
+  const overrides = JSON.parse(await readFile('src/data/overrides.json', 'utf8')) as { extraction?: { building: string }[] };
+  for (const b of ['item_port_magic_spawner_1', 'item_port_magic_spawner_2', 'item_port_vaporizer_1', ...(overrides.extraction ?? []).map((e) => e.building)]) buildingIds.add(b);
 
   const buildings: OutBuilding[] = [...buildingIds].sort().map((id) => {
     const d = byId.get(id);

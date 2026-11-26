@@ -3,7 +3,7 @@ import { basePlan } from '../core/plan';
 import type { Plan } from '../core/types';
 import { decodePlan, encodePlan } from './planCodec';
 
-const STORAGE_KEY = 'efp.plan.v1';
+const STORAGE_KEY = 'efp.plan.v2';
 const HASH_PREFIX = '#p=';
 
 function initialPlan(defaultBoundary: string[]): Plan {

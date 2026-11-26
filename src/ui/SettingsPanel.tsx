@@ -1,5 +1,4 @@
 import type { GameDb, Plan, Region, Result } from '../core/types';
-import { ItemLabel, ItemSearch } from './ItemSearch';
 import { itemName } from './format';
 
 interface Props {
@@ -15,7 +14,7 @@ const REGIONS: { id: Region; name: string }[] = [
   { id: 'wuling', name: 'Wuling' },
 ];
 
-/** Region, Crucible, Gasumgebungen, Rohstoffgrenze. */
+/** Region, Crucible, Gasumgebungen. */
 export function SettingsPanel({ db, plan, result, update, reset }: Props) {
   const envIds = [...new Set([...Object.keys(result?.envs ?? {}), ...Object.keys(plan.envUnits)])];
   return (
@@ -63,21 +62,12 @@ export function SettingsPanel({ db, plan, result, update, reset }: Props) {
       ))}
       <p className="hint">Je Unit 6 Gas/min, Bereich 13×13; Gebäude müssen komplett im Bereich stehen.</p>
 
-      <h3>Rohstoffgrenze</h3>
-      <p className="hint">Diese Items gelten als Rohinput und werden nicht weiter aufgelöst.</p>
-      <div className="chips">
-        {plan.boundary.map((id) => (
-          <span className="chip" key={id}>
-            <ItemLabel db={db} id={id} />
-            <button className="icon-btn" onClick={() => update((p) => ((p.boundary = p.boundary.filter((b) => b !== id)), p))}>
-              ✕
-            </button>
-          </span>
-        ))}
-      </div>
-      <ItemSearch db={db} placeholder="Zur Rohstoffgrenze hinzufügen …" onPick={(id) => update((p) => (p.boundary.includes(id) || p.boundary.push(id), p))} />
+      <h3>Rohstoffe</h3>
+      <p className="hint">
+        Erze, Wasser, Säure und Gase werden über Abbaugeräte/Pumpen eingeplant; Items ganz ohne Rezept (z. B. Wood, Milk) musst du selbst liefern.
+        Was du bereits hast, trägst du oben unter „Verfügbare Inputs“ ein.
+      </p>
       <div className="row">
-        <button onClick={() => update((p) => ((p.boundary = [...db.defaultBoundary]), p))}>Standardgrenze</button>
         <button className="danger" onClick={() => confirm('Plan komplett zurücksetzen?') && reset()}>
           Plan zurücksetzen
         </button>

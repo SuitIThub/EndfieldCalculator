@@ -153,10 +153,11 @@ Maschinenzahlen wählt die Rezepte, Stufe 2 rechnet nur mit diesen exakt. Pflanz
 Standard-Rohstoffgrenze (sie werden angebaut). Gasumgebungen kosten nur Gas, wenn ein Umgebungsrezept läuft.
 Ein als Input deklariertes Item wird nicht weiter aufgelöst, sondern per Import-Variable versorgt. Rohressourcen ebenso.
 
-**Rohstoffgrenze:** Welche Items als Rohinput gelten, ist pro Plan einstellbar. Standard: Items ohne
-Maschinenrezept (Erze, Wasser, Pflanzen …) plus eine Standardliste von Items, die man im Spiel typischerweise
-zuführt, obwohl sie herstellbar sind (z. B. Xiragen, Inergen). Der Nutzer kann jedes Item zur Grenze hinzufügen
-oder davon entfernen (identisch mit „als Input behandeln“).
+**Rohstoffe (keine manuelle Grenze mehr):** Rohstoffe ergeben sich automatisch. Items ganz ohne Rezept
+(Wood, Milk …) muss der Spieler liefern; Erze, Wasser, Säure und Gase werden über **Abbau-Rezepte ohne Input**
+eingeplant (Fluid Pump 60/min, Acid Resistant Pump 60/min, Gas Extractor 20/min [Annahme: hohe Reinheit],
+Mining Rigs 30/min [Annahme], Hydro Mining Rig zusätzlich ~20 Wasser/min [Annahme]). Abbaugeräte werden
+separat gezählt. Was der Spieler schon hat, trägt er als „Verfügbaren Input“ ein (beendet den Ast).
 
 **Aktivierungsverbrauch** (`side_per_min`) hängt an jeder **gebauten** Maschine, unabhängig von ihrer Auslastung.
 Ist eine Aktivierung bekannt, aber die Menge unbekannt (z. B. Liquid Xiranite der Fluid-Gas Transmuting Unit),

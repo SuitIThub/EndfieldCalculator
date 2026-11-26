@@ -26,7 +26,8 @@ export interface Recipe {
   sideNote?: string;
   /** Umgebungs-ID (z. B. 'stable', 'acrid'). */
   env?: string;
-  kind?: 'machine' | 'forge-field' | 'crucible-combo';
+  /** 'extraction' = Abbaugerät/Pumpe ohne Input (zählt nicht zu den Produktionsmaschinen). */
+  kind?: 'machine' | 'forge-field' | 'crucible-combo' | 'extraction';
   /** Bei crucible-combo: beteiligte Rezept-IDs. */
   parts?: string[];
   /** Text einer ungeprüften Annahme. */
@@ -138,7 +139,12 @@ export interface Result {
   surplus: Record<string, number>;
   shortage: Record<string, number>;
   envs: Record<string, EnvResult>;
+  /** Produktionsmaschinen gesamt (ohne Abbaugeräte und Gas Dispersing Units). */
   machinesTotalBuild: number;
+  /** Abbaugeräte/Pumpen gesamt. */
+  extractorsBuild: number;
+  /** Abgebaute Rohstoffe pro Minute. */
+  extracted: Record<string, number>;
   /** recipe → item → ±Rate/min (exakt, Output positiv). */
   flows: Record<string, Record<string, number>>;
   /** Die im Modell verwendeten Rezepte (inkl. Felder/Kombis). */
