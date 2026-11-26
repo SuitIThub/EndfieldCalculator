@@ -1,11 +1,14 @@
 import { getHighs } from './highs';
 import { collectGraph, recipeRatesPerMin, type PlanGraph } from './graph';
+import { forgeFieldRecipe } from './forge';
+import { crucibleCombos } from './crucible';
 import type { EnvResult, GameDb, MachineResult, Plan, Recipe, Result } from './types';
 
 const EPS = 1e-6;
 const DEFAULT_RATE = 30;
 const T_CAP = 1e6;
 const W_SHORT = 1e6;
+const W_SHORT_FALLBACK = 1e9;
 const W_T = 1e4;
 const SOLVER_OPTS = { mip_feasibility_tolerance: 1e-9, primal_feasibility_tolerance: 1e-9 } as const;
 
@@ -101,6 +104,10 @@ function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default')
     rhs.set(env.gas, (rhs.get(env.gas) ?? 0) + units * env.perUnitPerMin);
   }
 
+  // Mangel entsteht bevorzugt am Engpass: begrenzte Inputs und Outputs fest gezählter Maschinen.
+  const bottleneck = new Set<string>(plan.inputs.filter((i) => i.rate !== undefined).map((i) => i.item));
+  for (const r of g.recipes) if (plan.fixedMachines[r.id] !== undefined) for (const o of r.outputs) bottleneck.add(o.item);
+
   for (const it of g.items) {
     const i = itemIdx.get(it)!;
     const b = balance.get(it)!;
@@ -113,7 +120,7 @@ function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default')
     const s = `short${i}`;
     vars.short.set(it, s);
     addTerm(b, s, 1);
-    lp.addObj(s, W_SHORT);
+    lp.addObj(s, bottleneck.has(it) ? W_SHORT : W_SHORT_FALLBACK);
     const su = `sur${i}`;
     vars.sur.set(it, su);
     addTerm(b, su, -1);
@@ -248,9 +255,27 @@ export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<
   return res;
 }
 
+/** Rezept-ID des Xiragen-Items in dieser Datenbank (für den Schmieden-Dauerverbrauch). */
+function xiragenId(db: GameDb): string {
+  if (db.items.xiragen) return 'xiragen';
+  return Object.values(db.items).find((i) => i.name.toLowerCase() === 'xiragen')?.id ?? 'xiragen';
+}
+
 /** Plan → Ergebnis (Maschinen, Inputs, Mangel/Überschuss …). */
-export async function solvePlan(db: GameDb, plan: Plan, extra?: { recipes?: Recipe[]; forced?: Record<string, Recipe> }): Promise<Result> {
+export async function solvePlan(db: GameDb, plan: Plan): Promise<Result> {
   if (plan.targets.length === 0) return emptyResult('ok');
-  const g = collectGraph(db, plan, extra?.recipes, extra?.forced);
-  return solveGraph(db, plan, g);
+  const forced: Record<string, Recipe> = {};
+  const fixedMachines = { ...plan.fixedMachines };
+  for (const cfg of plan.forgeFields) {
+    const r = forgeFieldRecipe(cfg, xiragenId(db));
+    forced[cfg.to] = r;
+    if (cfg.fixedFields !== undefined) fixedMachines[r.id] = cfg.fixedFields;
+  }
+  const effPlan: Plan = { ...plan, fixedMachines };
+  let g = collectGraph(db, effPlan, [], forced);
+  if (plan.useAdvancedCrucible) {
+    const combos = crucibleCombos(db, g.recipes);
+    if (combos.length) g = collectGraph(db, effPlan, combos, forced);
+  }
+  return solveGraph(db, effPlan, g);
 }
