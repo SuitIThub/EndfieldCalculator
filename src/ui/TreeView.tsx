@@ -90,6 +90,7 @@ function NodeView({ n, depth, ctx }: { n: TreeNode; depth: number; ctx: Ctx }) {
         <span className="node-name">{itemName(db, n.item)}</span>
         <span className="rate-val">{fmt(n.rate)}/min</span>
         {r?.env && <EnvBadge db={db} env={r.env} />}
+        {n.label && <span className="badge badge-label">für {n.label}</span>}
         {KIND_LABEL[n.kind] && <span className={`badge badge-${n.kind}`}>{KIND_LABEL[n.kind]}</span>}
         {(inLanes || outLanes) && (
           <span className="lane-chip" title="Bänder/Rohre der ganzen Maschinengruppe (rein ⇢ / raus ⇠)">
@@ -171,12 +172,22 @@ function NodePanel({ n, ctx }: { n: TreeNode; ctx: Ctx }) {
               <RecipeCard key={c.id} db={db} recipe={c} selected={r?.id === c.id && forgeIdx < 0} onClick={() => chooseRecipe(c.id)} />
             ))}
             {canForge && (
-              <button type="button" className={`recipe-card ${forgeIdx >= 0 ? 'selected' : ''}`} onClick={chooseForge}>
+              <button type="button" className={`recipe-card ${forgeIdx >= 0 || r?.kind === 'forge-field' ? 'selected' : ''}`} onClick={chooseForge}>
                 <Icon db={db} id="item_port_magic_spawner_1" size={30} />
                 <span>Schmiede der Leuchtkraft (Feld)</span>
               </button>
             )}
           </div>
+        </div>
+      )}
+
+      {forgeIdx < 0 && r?.kind === 'forge-field' && (
+        <div className="panel-sec">
+          <h4>Schmiedenfeld</h4>
+          <p className="hint">
+            Automatisch gewählt, weil {itemName(db, n.item)} sonst nur über einen Kreislauf herstellbar ist: Standardfeld mit 4 Schmieden und vollem Feld.
+          </p>
+          <button onClick={chooseForge}>Feld anpassen</button>
         </div>
       )}
 
@@ -262,7 +273,7 @@ function NodePanel({ n, ctx }: { n: TreeNode; ctx: Ctx }) {
             <tbody>
               {g.lanes.map((l) => (
                 <tr key={l.item + l.dir}>
-                  <td>{l.dir === 'in' ? '⇢ rein' : '⇠ raus'}</td>
+                  <td>{l.dir === 'in' ? '⇢ rein' : l.dir === 'out' ? '⇠ raus' : '↻ Rücklauf'}</td>
                   <td>
                     <span className="item-label">
                       <Icon db={db} id={l.item} size={18} /> {itemName(db, l.item)}

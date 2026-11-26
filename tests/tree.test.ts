@@ -17,7 +17,10 @@ function find(nodes: TreeNode[], item: string): TreeNode | undefined {
 
 test('scenario B tree root and first level', async () => {
   const r = await solvePlan(fx.db, fx.plans.B_schmieden);
-  const tree = buildTree(r, ['pyrrolite_part']);
+  const all = buildTree(r, ['pyrrolite_part']);
+  // Zusatzwurzel: Acridgen-Kette für die Umgebung.
+  expect(all.filter((n) => n.label === 'Umgebung').map((n) => n.item)).toEqual(['acridgen']);
+  const tree = all.filter((n) => !n.label);
   expect(tree).toHaveLength(1);
   expect(tree[0]).toMatchObject({ item: 'pyrrolite_part', recipe: 'pyrrolite_part', kind: 'produced' });
   expect(tree[0].rate).toBeCloseTo(18, 6);

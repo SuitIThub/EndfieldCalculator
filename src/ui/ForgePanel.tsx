@@ -1,5 +1,5 @@
 import type { ForgeFieldCfg, GameDb, Plan, Result } from '../core/types';
-import { FIELD_MAX_ITEMS, FORGE_CYCLE_S, FORGE_XIRAGEN_PER_MIN, forgeProbability } from '../core/forge';
+import { FIELD_MAX_ITEMS, FORGE_CYCLE_S, FORGE_XIRAGEN_PER_MIN, defaultForgeCfg, forgeProbability } from '../core/forge';
 import { ItemLabel } from './ItemSearch';
 import { fmt, itemName } from './format';
 
@@ -10,11 +10,8 @@ interface Props {
   update: (fn: (p: Plan) => Plan) => void;
 }
 
-export function defaultForgeField(db: GameDb, to: string): ForgeFieldCfg | null {
-  const conv = db.forgeConversions?.find((c) => c.to === to);
-  if (!conv) return null;
-  return { id: to, from: conv.from, to, field: conv.field, forgesPerField: 4, itemsInField: FIELD_MAX_ITEMS };
-}
+/** Standardfeld für ein Item (siehe core/forge). */
+export const defaultForgeField = defaultForgeCfg;
 
 const forgeOptions = (field: 'L' | 'T' | 'E') => (field === 'E' ? [2, 4] : [1, 2, 3, 4]);
 

@@ -1,3 +1,4 @@
+import { defaultForgeCfg, forgeFieldRecipe, xiragenId } from './forge';
 import type { GameDb, Plan, Recipe } from './types';
 
 export interface PlanGraph {
@@ -40,19 +41,50 @@ export function recipesProducing(pool: Record<string, Recipe>, item: string): Re
 }
 
 /**
- * Standardrezept: vermeidet Rezepte, die das Item selbst oder ein Item weiter oben im Ast
- * verbrauchen (Kreislauf), Gebäude mit Malus (z. B. Behälter entleeren) und Umgebungsrezepte;
- * bei Gleichstand das erste.
+ * Items, die sich aus der Rohstoffgrenze herstellen lassen, ohne eines der `forbidden`-Items
+ * zu benutzen (Fixpunkt über alle Rezepte). Items ohne Rezept gelten als Rohstoff.
+ */
+export function groundedItems(pool: Recipe[], declared: Set<string>, forbidden: Set<string>): Set<string> {
+  const producible = new Set(pool.flatMap((r) => r.outputs.map((o) => o.item)));
+  const grounded = new Set<string>();
+  for (const d of declared) if (!forbidden.has(d)) grounded.add(d);
+  for (const r of pool) for (const i of r.inputs) if (!producible.has(i.item) && !forbidden.has(i.item)) grounded.add(i.item);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const r of pool) {
+      if (!r.inputs.every((i) => grounded.has(i.item))) continue;
+      for (const o of r.outputs) {
+        if (!forbidden.has(o.item) && !grounded.has(o.item)) {
+          grounded.add(o.item);
+          changed = true;
+        }
+      }
+    }
+  }
+  return grounded;
+}
+
+/**
+ * Standardrezept: meidet Rezepte, deren Zutaten sich nur über das Item selbst oder ein Item weiter
+ * oben im Ast herstellen lassen (geschlossener Kreislauf), Gebäude mit Malus (z. B. Behälter entleeren)
+ * und Umgebungsrezepte; bei Gleichstand das erste.
  */
 export function defaultRecipe(
   candidates: Recipe[],
   item: string,
   penalty: Record<string, number> = {},
   ancestors: Set<string> = new Set(),
+  grounded?: Set<string>,
 ): Recipe {
-  const loops = (r: Recipe) => r.inputs.some((i) => i.item === item || ancestors.has(i.item));
-  const score = (r: Recipe) => (loops(r) ? 100 : 0) + (penalty[r.building] ?? 0) + (r.env ? 2 : 0);
-  return candidates.reduce((best, r) => (score(r) < score(best) ? r : best), candidates[0]);
+  return candidates.reduce((best, r) => (recipeScore(r, item, penalty, ancestors, grounded) < recipeScore(best, item, penalty, ancestors, grounded) ? r : best), candidates[0]);
+}
+
+/** Bewertung für die automatische Rezeptwahl (niedriger = besser); ≥ 1000 = geschlossener Kreislauf. */
+export function recipeScore(r: Recipe, item: string, penalty: Record<string, number>, ancestors: Set<string>, grounded?: Set<string>): number {
+  const loops = r.inputs.some((i) => i.item === item || ancestors.has(i.item));
+  const ungrounded = !!grounded && r.inputs.some((i) => !grounded.has(i.item));
+  return (ungrounded ? 1000 : 0) + (loops ? 100 : 0) + (penalty[r.building] ?? 0) + (r.env ? 2 : 0);
 }
 
 /**
@@ -75,6 +107,15 @@ export function collectGraph(
   const queue = plan.targets.map((t) => t.item);
   /** Items, die im Ast über einem Item liegen (für die Kreislauf-Vermeidung). */
   const ancestors = new Map<string, Set<string>>();
+  // Schmiedenfelder zählen für die Kreislauf-Prüfung als Quelle.
+  const forgePseudo: Recipe[] = (db.forgeConversions ?? []).map((c) => ({
+    id: `forge?${c.to}`,
+    building: 'forge',
+    seconds: 10,
+    inputs: [{ item: c.from, count: 1 }],
+    outputs: [{ item: c.to, count: 1 }],
+  }));
+  const groundingPool = [...Object.values(pool), ...Object.values(forcedProducers), ...forgePseudo];
 
   const enqueueRecipe = (r: Recipe, forItem: string) => {
     const up = new Set(ancestors.get(forItem) ?? []).add(forItem);
@@ -113,8 +154,21 @@ export function collectGraph(
       continue;
     }
     const chosenId = plan.recipeChoice[item];
-    const chosen = candidates.find((r) => r.id === chosenId) ?? defaultRecipe(candidates, item, db.recipePenalty, ancestors.get(item));
-    enqueueRecipe(chosen, item);
+    const picked = candidates.find((r) => r.id === chosenId);
+    if (picked) {
+      enqueueRecipe(picked, item);
+      continue;
+    }
+    const up = ancestors.get(item) ?? new Set<string>();
+    const forgeCfg = defaultForgeCfg(db, item);
+    const grounded = candidates.length > 1 || forgeCfg ? groundedItems(groundingPool, declared, new Set(up).add(item)) : undefined;
+    const best = defaultRecipe(candidates, item, db.recipePenalty, up, grounded);
+    // Nur über einen Kreislauf herstellbar, aber per Schmiedenfeld erzeugbar → Standardfeld.
+    if (forgeCfg && recipeScore(best, item, db.recipePenalty ?? {}, up, grounded) >= 1000 && grounded?.has(forgeCfg.from)) {
+      enqueueRecipe(forgeFieldRecipe(forgeCfg, xiragenId(db)), item);
+      continue;
+    }
+    enqueueRecipe(best, item);
   }
   for (const r of extraRecipes) {
     if (r.inputs.every((i) => items.has(i.item))) {

@@ -512,3 +512,7 @@ details.collapsible[open] > summary::before {
   border-color: #6bb8ff;
   color: #6bb8ff;
 }
+
+.badge-label {
+  color: #c49bff;
+}

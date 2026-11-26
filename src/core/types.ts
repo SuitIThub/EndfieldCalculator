@@ -31,6 +31,8 @@ export interface Recipe {
   parts?: string[];
   /** Text einer ungeprüften Annahme. */
   assumption?: string;
+  /** Bei forge-field: physischer Durchsatz je Feld (Erwartungswerte, pro Minute). */
+  forge?: { throughputPerMin: number; convertedPerMin: number; returnPerMin: number };
 }
 
 export interface Building {

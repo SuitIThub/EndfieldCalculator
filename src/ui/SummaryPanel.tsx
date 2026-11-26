@@ -167,7 +167,7 @@ export function SummaryPanel({ db, result }: Props) {
                 <tr key={g.recipe + l.item + l.dir}>
                   <td>{i === 0 ? `${g.machines}× ${result.recipes[g.recipe].kind === 'forge-field' ? 'Feld' : buildingName(db, result.recipes[g.recipe].building)}` : ''}</td>
                   <td>
-                    {l.dir === 'in' ? '⇢ ' : '⇠ '}
+                    {l.dir === 'in' ? '⇢ ' : l.dir === 'out' ? '⇠ ' : '↻ '}
                     {itemName(db, l.item)}
                   </td>
                   <td className="num">{fmt(l.rate)}</td>

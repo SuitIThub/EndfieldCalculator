@@ -1,6 +1,6 @@
 import { getHighs } from './highs';
 import { collectGraph, recipeRatesPerMin, type PlanGraph } from './graph';
-import { forgeFieldRecipe } from './forge';
+import { forgeFieldRecipe, xiragenId } from './forge';
 import { crucibleCombos } from './crucible';
 import type { EnvResult, GameDb, MachineResult, Plan, Recipe, Result } from './types';
 
@@ -9,6 +9,8 @@ const DEFAULT_RATE = 30;
 const T_CAP = 1e6;
 const W_SHORT = 1e6;
 const W_SHORT_FALLBACK = 1e9;
+/** Mangel direkt am Ziel ist am teuersten: lieber die Kette bauen und den Mangel am Engpass zeigen. */
+const W_SHORT_TARGET = 1e10;
 const W_T = 1e4;
 const SOLVER_OPTS = { mip_feasibility_tolerance: 1e-9, primal_feasibility_tolerance: 1e-9 } as const;
 
@@ -107,6 +109,7 @@ function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default')
   // Mangel entsteht bevorzugt am Engpass: begrenzte Inputs und Outputs fest gezählter Maschinen.
   const bottleneck = new Set<string>(plan.inputs.filter((i) => i.rate !== undefined).map((i) => i.item));
   for (const r of g.recipes) if (plan.fixedMachines[r.id] !== undefined) for (const o of r.outputs) bottleneck.add(o.item);
+  const targetItems = new Set(plan.targets.map((t) => t.item));
 
   for (const it of g.items) {
     const i = itemIdx.get(it)!;
@@ -120,7 +123,7 @@ function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default')
     const s = `short${i}`;
     vars.short.set(it, s);
     addTerm(b, s, 1);
-    lp.addObj(s, bottleneck.has(it) ? W_SHORT : W_SHORT_FALLBACK);
+    lp.addObj(s, bottleneck.has(it) ? W_SHORT : targetItems.has(it) ? W_SHORT_TARGET : W_SHORT_FALLBACK);
     const su = `sur${i}`;
     vars.sur.set(it, su);
     addTerm(b, su, -1);
@@ -188,7 +191,8 @@ function addTo(o: Record<string, number>, k: string, v: number) {
 export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<Result> {
   const highs = await getHighs();
   const hasT = plan.targets.some((t) => t.rate === undefined);
-  const hasBoundedInput = plan.inputs.some((i) => i.rate !== undefined);
+  // Begrenzt sind Inputs mit Menge und fest gezählte Maschinen/Felder.
+  const hasBoundedInput = plan.inputs.some((i) => i.rate !== undefined) || Object.keys(plan.fixedMachines).length > 0;
   let tMode: 'max' | 'default' = hasT && hasBoundedInput ? 'max' : 'default';
   const notes: string[] = [...g.notes];
 
@@ -231,7 +235,7 @@ export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<
     res.flows[r.id] = flow;
     for (const i of r.inputs) if (g.boundary.has(i.item)) addTo(res.raw, i.item, i.count * (60 / r.seconds) * x);
     for (const s of r.side ?? []) addTo(res.side, s.item, s.count * build);
-    const label = r.kind === 'forge-field' ? `Schmiedenfeld ${r.id.replace('forge:', '')}` : (db.buildings[r.building]?.name ?? r.building);
+    const label = r.kind === 'forge-field' ? `Schmiedenfeld ${db.items[r.outputs[0].item]?.name ?? r.outputs[0].item}` : (db.buildings[r.building]?.name ?? r.building);
     if (r.sideNote) res.notes.push(`${label}: ${r.sideNote}`);
     if (r.assumption) res.notes.push(`${label}: Annahme – ${r.assumption}`);
   });
@@ -254,12 +258,6 @@ export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<
   for (const [it, v] of built.vars.sur) addTo(res.surplus, it, val(v));
   for (const [it, v] of built.vars.short) addTo(res.shortage, it, val(v));
   return res;
-}
-
-/** Rezept-ID des Xiragen-Items in dieser Datenbank (für den Schmieden-Dauerverbrauch). */
-function xiragenId(db: GameDb): string {
-  if (db.items.xiragen) return 'xiragen';
-  return Object.values(db.items).find((i) => i.name.toLowerCase() === 'xiragen')?.id ?? 'xiragen';
 }
 
 /** Plan → Ergebnis (Maschinen, Inputs, Mangel/Überschuss …). */

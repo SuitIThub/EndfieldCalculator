@@ -3,7 +3,8 @@ import { guessPhase } from './fixture';
 
 export interface LaneInfo {
   item: string;
-  dir: 'in' | 'out';
+  /** 'return' = Rücklauf unumgewandelter Items am Schmiedenfeld. */
+  dir: 'in' | 'out' | 'return';
   rate: number;
   phase: Phase;
   lanes: number;
@@ -79,7 +80,7 @@ export function groupLogistics(db: GameDb, result: Result): GroupLogistics[] {
         const rate = Math.abs(v);
         const cap = laneCapacity(phase);
         const n = Math.max(1, Math.ceil(rate / cap - EPS));
-        const dir = v < 0 ? 'in' : 'out';
+        const dir: LaneInfo['dir'] = v < 0 ? 'in' : 'out';
         return {
           item,
           dir,
@@ -91,6 +92,13 @@ export function groupLogistics(db: GameDb, result: Result): GroupLogistics[] {
           mergers: dir === 'out' && phase === 'solid' ? mergersFor(machines, n) : 0,
         };
       });
+    const r = result.recipes[rid];
+    if (r?.forge && r.forge.returnPerMin > EPS) {
+      const from = r.inputs[0].item;
+      const rate = r.forge.returnPerMin * result.machines[rid].exact;
+      const n = Math.max(1, Math.ceil(rate / BELT_PER_MIN - EPS));
+      lanes.push({ item: from, dir: 'return', rate, phase: 'solid', lanes: n, utilization: rate / (n * BELT_PER_MIN), splitters: 0, mergers: 0 });
+    }
     return { recipe: rid, machines, lanes, controllers: [] };
   });
 
