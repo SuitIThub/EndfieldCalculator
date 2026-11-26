@@ -155,8 +155,9 @@ Ein als Input deklariertes Item wird nicht weiter aufgelöst, sondern per Import
 
 **Rohstoffe (keine manuelle Grenze mehr):** Rohstoffe ergeben sich automatisch. Items ganz ohne Rezept
 (Wood, Milk …) muss der Spieler liefern; Erze, Wasser, Säure und Gase werden über **Abbau-Rezepte ohne Input**
-eingeplant (Fluid Pump 60/min, Acid Resistant Pump 60/min, Gas Extractor 20/min [Annahme: hohe Reinheit],
-Mining Rigs 30/min [Annahme], Hydro Mining Rig zusätzlich ~20 Wasser/min [Annahme]). Abbaugeräte werden
+eingeplant (Fluid Pump / Acid Resistant Pump 60/min; Mining Rigs und Gas Extractor je nach Reinheit des
+Vorkommens 10/min (niedrig) oder 20/min (hoch), pro Rohstoff im Plan wählbar, Standard niedrig – Quelle:
+Talos Wiki; Hydro Mining Rig zusätzlich 6 Wasser/min [Annahme: Mindestzufluss]). Abbaugeräte werden
 separat gezählt. Was der Spieler schon hat, trägt er als „Verfügbaren Input“ ein (beendet den Ast).
 
 **Aktivierungsverbrauch** (`side_per_min`) hängt an jeder **gebauten** Maschine, unabhängig von ihrer Auslastung.

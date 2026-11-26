@@ -29,7 +29,8 @@ export function availableRecipes(db: GameDb, plan: Plan): Record<string, Recipe>
   for (const r of Object.values(db.recipes)) {
     const b = db.buildings[r.building];
     if (b && b.regions.length > 0 && !b.regions.includes(plan.region)) continue;
-    pool[r.id] = r;
+    // Abbau mit Reinheit: Rate nach der im Plan gewählten Stufe (Standard: niedrig).
+    pool[r.id] = r.purity ? { ...r, outputs: [{ item: r.outputs[0].item, count: r.purity[plan.purity?.[r.outputs[0].item] ?? 'low'] }] } : r;
   }
   for (const r of plan.customRecipes) pool[r.id] = r;
   return pool;

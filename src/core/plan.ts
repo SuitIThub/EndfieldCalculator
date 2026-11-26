@@ -13,5 +13,6 @@ export function basePlan(boundary: string[] = []): Plan {
     forgeFields: [],
     customRecipes: [],
     useAdvancedCrucible: false,
+    purity: {},
   };
 }

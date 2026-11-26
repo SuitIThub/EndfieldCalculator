@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { availableRecipes, recipesProducing } from '../core/graph';
 import { groupLogistics, type GroupLogistics } from '../core/logistics';
 import { buildTree, type TreeNode } from '../core/tree';
-import type { GameDb, Plan, Recipe, Result } from '../core/types';
+import type { GameDb, Plan, Purity, Recipe, Result } from '../core/types';
 import { ForgeFieldEditor, defaultForgeField } from './ForgePanel';
 import { EnvBadge, Icon, RecipeCard, recipeBuildingId } from './RecipeCard';
 import { buildingName, fmt, itemName } from './format';
@@ -219,6 +219,24 @@ function NodePanel({ n, ctx }: { n: TreeNode; ctx: Ctx }) {
         <div className="panel-sec">
           <h4>Schmiedenfeld</h4>
           <ForgeFieldEditor db={db} plan={plan} result={result} update={update} index={forgeIdx} showTitle={false} />
+        </div>
+      )}
+
+      {r?.kind === 'extraction' && r.purity && (
+        <div className="panel-sec">
+          <h4>Vorkommen</h4>
+          <div className="row">
+            <label>
+              Reinheit{' '}
+              <select
+                value={plan.purity?.[n.item] ?? 'low'}
+                onChange={(e) => update((p) => ((p.purity = { ...(p.purity ?? {}), [n.item]: e.target.value as Purity }), p))}
+              >
+                <option value="low">niedrig ({r.purity.low}/min je Gerät)</option>
+                <option value="high">hoch ({r.purity.high}/min je Gerät)</option>
+              </select>
+            </label>
+          </div>
         </div>
       )}
 

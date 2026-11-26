@@ -91,55 +91,74 @@
       "item": "item_liquid_water",
       "building": "item_port_pump_1",
       "perMinute": 60,
-      "source": "Fextralife/Talos Wiki: 60 Einheiten/min"
+      "source": "Talos Wiki: 60/min"
     },
     {
       "item": "item_liquid_acid",
       "building": "item_port_pump_2",
       "perMinute": 60,
-      "source": "Talos Wiki: Acid Resistant Pump 60/min"
+      "source": "Talos Wiki: 60/min"
     },
     {
       "item": "item_gas_inert",
       "building": "item_port_gas_pump_1",
-      "perMinute": 20,
-      "assumption": "Gas Extractor: 20/min bei hoher, 10/min bei niedriger Reinheit der Quelle – hohe angenommen"
+      "purity": {
+        "low": 10,
+        "high": 20
+      },
+      "source": "Talos Wiki Natural Resources: niedrige Reinheit 10/min, hohe 20/min"
     },
     {
       "item": "item_gas_xiranite",
       "building": "item_port_gas_pump_1",
-      "perMinute": 20,
-      "assumption": "Gas Extractor: 20/min bei hoher, 10/min bei niedriger Reinheit der Quelle – hohe angenommen"
+      "purity": {
+        "low": 10,
+        "high": 20
+      },
+      "source": "Talos Wiki Natural Resources: niedrige Reinheit 10/min, hohe 20/min"
     },
     {
       "item": "item_copper_ore",
       "building": "item_port_miner_4",
-      "perMinute": 30,
+      "purity": {
+        "low": 10,
+        "high": 20
+      },
       "side": [
         {
           "item": "item_liquid_water",
-          "count": 20
+          "count": 6
         }
       ],
-      "assumption": "Abbaurate Mining Rig ungeprüft (30/min angenommen); Hydro Mining Rig verbraucht ~20 Wasser/min (3 Rigs je Pumpe, ungeprüft)"
+      "assumption": "Hydro Mining Rig: Wasserverbrauch nicht belegt, 6/min angenommen (Mindestzufluss für Flüssigkeits-Anlagen)",
+      "source": "Talos Wiki Natural Resources: niedrige Reinheit 10/min, hohe 20/min"
     },
     {
       "item": "item_iron_ore",
       "building": "item_port_miner_3",
-      "perMinute": 30,
-      "assumption": "Abbaurate Mining Rig ungeprüft (30/min angenommen)"
+      "purity": {
+        "low": 10,
+        "high": 20
+      },
+      "source": "Talos Wiki Natural Resources: niedrige Reinheit 10/min, hohe 20/min"
     },
     {
       "item": "item_originium_ore",
       "building": "item_port_miner_2",
-      "perMinute": 30,
-      "assumption": "Abbaurate Mining Rig ungeprüft (30/min angenommen)"
+      "purity": {
+        "low": 10,
+        "high": 20
+      },
+      "source": "Talos Wiki Natural Resources: niedrige Reinheit 10/min, hohe 20/min"
     },
     {
       "item": "item_quartz_sand",
       "building": "item_port_miner_2",
-      "perMinute": 30,
-      "assumption": "Abbaurate Mining Rig ungeprüft (30/min angenommen)"
+      "purity": {
+        "low": 10,
+        "high": 20
+      },
+      "source": "Talos Wiki Natural Resources: niedrige Reinheit 10/min, hohe 20/min"
     }
   ]
 }

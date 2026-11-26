@@ -34,7 +34,11 @@ export interface Recipe {
   assumption?: string;
   /** Bei forge-field: physischer Durchsatz je Feld (Erwartungswerte, pro Minute). */
   forge?: { throughputPerMin: number; convertedPerMin: number; returnPerMin: number };
+  /** Bei extraction mit Vorkommen-Reinheit: Rate pro Minute je Stufe. */
+  purity?: { low: number; high: number };
 }
+
+export type Purity = 'low' | 'high';
 
 export interface Building {
   id: string;
@@ -109,6 +113,8 @@ export interface Plan {
   forgeFields: ForgeFieldCfg[];
   customRecipes: Recipe[];
   useAdvancedCrucible: boolean;
+  /** Reinheit des Vorkommens je Rohstoff (Standard: niedrig). */
+  purity?: Record<string, Purity>;
 }
 
 export interface MachineResult {

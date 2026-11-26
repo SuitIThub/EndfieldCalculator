@@ -32,7 +32,7 @@ export function loadDb(): GameDb {
     forge: { fieldByIcon: Record<string, 'L' | 'T' | 'E'> };
     customRecipes: Recipe[];
     defaultPenalty: Record<string, number>;
-    extraction: { item: string; building: string; perMinute: number; side?: Stack[]; assumption?: string }[];
+    extraction: { item: string; building: string; perMinute?: number; purity?: { low: number; high: number }; side?: Stack[]; assumption?: string }[];
   };
 
   const items: Record<string, Item> = {};
@@ -64,8 +64,9 @@ export function loadDb(): GameDb {
       building: e.building,
       seconds: 60,
       inputs: [],
-      outputs: [{ item: e.item, count: e.perMinute }],
+      outputs: [{ item: e.item, count: e.perMinute ?? e.purity?.low ?? 0 }],
       kind: 'extraction',
+      ...(e.purity ? { purity: e.purity } : {}),
       ...(e.side?.length ? { side: e.side } : {}),
       ...(e.assumption ? { assumption: e.assumption } : {}),
     };
