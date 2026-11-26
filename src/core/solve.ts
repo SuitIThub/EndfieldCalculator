@@ -96,6 +96,7 @@ function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default',
     vars.x.push(x);
     // Kosten je Maschine; Gebäude mit Malus (z. B. Behälter entleeren) nur, wenn nötig.
     lp.addObj(x, 1 + (db.recipePenalty?.[r.building] ?? 0));
+    if (r.maxMachines !== undefined) lp.bound(x, 0, r.maxMachines);
     const y = r.env ? vars.env.get(r.env) : undefined;
     if (y) lp.addRow(`envlink${ri}`, new Map([[x, 1], [y, -ENV_BIG]]), '<=', 0);
     const needsInt = (r.side?.length ?? 0) > 0 || !!r.env;
@@ -120,7 +121,9 @@ function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default',
 
   // Mangel entsteht bevorzugt am Engpass: begrenzte Inputs und Outputs fest gezählter Maschinen.
   const bottleneck = new Set<string>(plan.inputs.filter((i) => i.rate !== undefined).map((i) => i.item));
-  for (const r of g.recipes) if (plan.fixedMachines[r.id] !== undefined) for (const o of r.outputs) bottleneck.add(o.item);
+  for (const r of g.recipes) {
+    if (plan.fixedMachines[r.id] !== undefined || r.maxMachines !== undefined) for (const o of r.outputs) bottleneck.add(o.item);
+  }
   const targetItems = new Set(plan.targets.map((t) => t.item));
 
   for (const it of g.items) {
@@ -206,7 +209,8 @@ export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<
   const highs = await getHighs();
   const hasT = plan.targets.some((t) => t.rate === undefined);
   // Begrenzt sind Inputs mit Menge und fest gezählte Maschinen/Felder.
-  const hasBoundedInput = plan.inputs.some((i) => i.rate !== undefined) || Object.keys(plan.fixedMachines).length > 0;
+  const hasBoundedInput =
+    plan.inputs.some((i) => i.rate !== undefined) || Object.keys(plan.fixedMachines).length > 0 || g.recipes.some((r) => r.maxMachines !== undefined);
   let tMode: 'max' | 'default' = hasT && hasBoundedInput ? 'max' : 'default';
   const notes: string[] = [...g.notes];
 

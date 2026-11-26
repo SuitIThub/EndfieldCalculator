@@ -86,7 +86,11 @@ export function SummaryPanel({ db, result }: Props) {
               .map((id) => [id, (result.extracted[id] ?? 0) + (result.rawTotal[id] ?? 0)] as const)
               .sort((a, b) => b[1] - a[1])
               .map(([id, v]) => {
-                const ex = result.machines[`extract:${id}`];
+                const exMachines = Object.values(result.machines).filter(
+                  (m) => result.recipes[m.recipe]?.kind === 'extraction' && result.recipes[m.recipe].outputs[0].item === id,
+                );
+                const exCount = exMachines.reduce((a, m) => a + m.build, 0);
+                const exBuilding = exMachines[0] ? result.recipes[exMachines[0].recipe].building : '';
                 return (
                   <tr key={id}>
                     <td>
@@ -94,7 +98,7 @@ export function SummaryPanel({ db, result }: Props) {
                     </td>
                     <td className="num">{fmt(v)}</td>
                     <td className="num">
-                      {result.extracted[id] ? `${fmt(result.extracted[id])} (${ex?.build ?? 0}× ${buildingName(db, result.recipes[`extract:${id}`]?.building ?? '')})` : ''}
+                      {result.extracted[id] ? `${fmt(result.extracted[id])} (${exCount}× ${buildingName(db, exBuilding)})` : ''}
                     </td>
                     <td className={`num ${result.rawTotal[id] ? 'warn' : ''}`}>{result.rawTotal[id] ? fmt(result.rawTotal[id]) : ''}</td>
                   </tr>

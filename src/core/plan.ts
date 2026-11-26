@@ -14,5 +14,6 @@ export function basePlan(boundary: string[] = []): Plan {
     customRecipes: [],
     useAdvancedCrucible: false,
     purity: {},
+    deposits: {},
   };
 }

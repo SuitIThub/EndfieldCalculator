@@ -29,8 +29,21 @@ export function availableRecipes(db: GameDb, plan: Plan): Record<string, Recipe>
   for (const r of Object.values(db.recipes)) {
     const b = db.buildings[r.building];
     if (b && b.regions.length > 0 && !b.regions.includes(plan.region)) continue;
-    // Abbau mit Reinheit: Rate nach der im Plan gewählten Stufe (Standard: niedrig).
-    pool[r.id] = r.purity ? { ...r, outputs: [{ item: r.outputs[0].item, count: r.purity[plan.purity?.[r.outputs[0].item] ?? 'low'] }] } : r;
+    if (!r.purity) {
+      pool[r.id] = r;
+      continue;
+    }
+    const item = r.outputs[0].item;
+    const dep = plan.deposits?.[item];
+    if (dep) {
+      // Begrenzte Vorkommen: je Reinheit ein Rezept mit Obergrenze = Anzahl Vorkommen.
+      for (const level of ['high', 'low'] as const) {
+        pool[`${r.id}:${level}`] = { ...r, id: `${r.id}:${level}`, outputs: [{ item, count: r.purity[level] }], maxMachines: dep[level] ?? 0 };
+      }
+    } else {
+      // Unbegrenzt: Rate nach der im Plan gewählten Reinheit (Standard: niedrig).
+      pool[r.id] = { ...r, outputs: [{ item, count: r.purity[plan.purity?.[item] ?? 'low'] }] };
+    }
   }
   for (const r of plan.customRecipes) pool[r.id] = r;
   return pool;

@@ -36,6 +36,8 @@ export interface Recipe {
   forge?: { throughputPerMin: number; convertedPerMin: number; returnPerMin: number };
   /** Bei extraction mit Vorkommen-Reinheit: Rate pro Minute je Stufe. */
   purity?: { low: number; high: number };
+  /** Obergrenze an Maschinen (z. B. Anzahl verfügbarer Vorkommen). */
+  maxMachines?: number;
 }
 
 export type Purity = 'low' | 'high';
@@ -115,6 +117,8 @@ export interface Plan {
   useAdvancedCrucible: boolean;
   /** Reinheit des Vorkommens je Rohstoff (Standard: niedrig). */
   purity?: Record<string, Purity>;
+  /** Verfügbare Vorkommen je Rohstoff und Reinheit (je Vorkommen ein Abbaugerät). Nicht gesetzt = unbegrenzt. */
+  deposits?: Record<string, { high?: number; low?: number }>;
 }
 
 export interface MachineResult {

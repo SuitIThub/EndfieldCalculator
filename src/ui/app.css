@@ -530,3 +530,8 @@ details.collapsible[open] > summary::before {
   font-size: 18px;
   color: var(--accent);
 }
+
+.deposit {
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+}

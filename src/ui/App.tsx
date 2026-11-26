@@ -4,6 +4,7 @@ import { emptyResult, solvePlan } from '../core/solve';
 import type { Result } from '../core/types';
 import { usePlan } from '../state/planStore';
 import { CustomRecipePanel } from './CustomRecipePanel';
+import { DepositPanel } from './DepositPanel';
 import { ForgePanel } from './ForgePanel';
 import { GoalsPanel } from './GoalsPanel';
 import { SettingsPanel } from './SettingsPanel';
@@ -44,6 +45,7 @@ export function App() {
       <main>
         <aside className="col left">
           <GoalsPanel db={db} plan={plan} result={result} update={update} />
+          <DepositPanel db={db} plan={plan} result={result} update={update} />
           <SettingsPanel db={db} plan={plan} result={result} update={update} reset={reset} />
           <ForgePanel db={db} plan={plan} result={result} update={update} />
           <CustomRecipePanel db={db} plan={plan} update={update} />
