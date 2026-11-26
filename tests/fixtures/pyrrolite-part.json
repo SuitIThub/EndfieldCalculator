@@ -1,0 +1,261 @@
+{
+  "meta": {
+    "game": "Arknights: Endfield",
+    "version": "1.7",
+    "target": {
+      "item": "pyrrolite_part",
+      "rate_per_min": 18
+    },
+    "conventions": [
+      "Raten in Items pro Minute",
+      "Maschinenanzahl exakt = benoetigte Laeufe / (60 / cycle_s)",
+      "side_per_min = Aktivierungsverbrauch pro gebauter Maschine (unabhaengig von Auslastung)",
+      "Umgebungen (ENV): pro Gas Dispersing Unit 6 Gas/min, 13x13 Kacheln; Gebaeude muessen komplett im Bereich stehen; Anzahl Units ist Layout-Parameter (env_units)",
+      "Rohstoffgrenze: cuprium_ore, clean_water, inergen, xiragen, buckflower",
+      "Feld-Rezepte: 1 'Lauf' = 1 Umwandlungsphase (10 s) eines S3-Feldes mit 5 Baendern; Ruecklauf ins Hauptlager (~1/96) vernachlaessigt"
+    ],
+    "assumptions_to_verify": [
+      "env_units = 1 je Umgebung: alle betroffenen Gebaeude passen in einen 13x13-Bereich (sonst +6 Gas/min je weiterer Unit)",
+      "Fluid-Gas Transmuting Unit (Acridgen) braucht Liquid Xiranite zur Aktivierung, Menge unbekannt",
+      "Fest-Gas-Wandler verbrauchen immer 6 Xiragen/min (fuer hetonite_to_gas und pyrrolite_from_gas angenommen)",
+      "Fitting Unit, Moulding Unit, Separatorkern-Maschine, Forge of Equilibrium: kein Aktivierungsverbrauch",
+      "Feld: 3 Schmieden x 6 Xiragen/min, dauerhaft",
+      "Sewage muss abgefuehrt werden (Rate der Waste Treatment Unit unbekannt)"
+    ]
+  },
+  "recipes": {
+    "refine_cuprium": {
+      "facility": "Refining Unit",
+      "cycle_s": 2,
+      "inputs": { "cuprium_ore": 1, "clean_water": 1 },
+      "outputs": { "cuprium": 1, "sewage": 1 },
+      "side_per_min": {},
+      "source": "endfieldtools.dev"
+    },
+    "cuprium_to_gas": {
+      "facility": "Solid-Gas Transmuting Unit",
+      "cycle_s": 2,
+      "inputs": { "cuprium": 2 },
+      "outputs": { "cuprium_gas": 1 },
+      "side_per_min": { "xiragen": 6 },
+      "source": "endfieldtools.dev; Nebenverbrauch: Spieler-Angabe"
+    },
+    "cuprium_canister": {
+      "facility": "Moulding Unit",
+      "cycle_s": 2,
+      "inputs": { "cuprium": 2, "inergen": 1 },
+      "outputs": { "cuprium_canister": 1 },
+      "side_per_min": {},
+      "source": "endfieldtools.dev"
+    },
+    "separator_core": {
+      "facility": "? (Spieler-Rezept, online nicht gefunden)",
+      "cycle_s": 2,
+      "inputs": { "cuprium_canister": 1, "xiranite": 1 },
+      "outputs": { "separator_core": 2 },
+      "side_per_min": {},
+      "source": "Spieler-Angabe"
+    },
+    "hetonite_gas_purify": {
+      "facility": "Purification Unit",
+      "cycle_s": 2,
+      "inputs": { "cuprium_gas": 2, "separator_core": 1 },
+      "outputs": { "hetonite_gas": 2 },
+      "side_per_min": {},
+      "requires_env": "stable",
+      "source": "endfieldtools.dev / endfield.wiki.gg Environment"
+    },
+    "l_field_s3": {
+      "facility": "Feld: 3x Schmiede der Leuchtkraft (L), 5 Baender, Ruecklauf",
+      "cycle_s": 10,
+      "inputs": { "cuprium": 15 },
+      "outputs": { "l_cuprium": 15 },
+      "side_per_min": { "xiragen": 18 },
+      "source": "Spieler-Mechanik: 25 Items im Feld x 60% pro 10 s = 90/min Kapazitaet"
+    },
+    "t_field_s3": {
+      "facility": "Feld: 3x Schmiede der Leuchtkraft (T), 5 Baender, Ruecklauf",
+      "cycle_s": 10,
+      "inputs": { "cuprium": 15 },
+      "outputs": { "t_cuprium": 15 },
+      "side_per_min": { "xiragen": 18 },
+      "source": "Spieler-Mechanik"
+    },
+    "equilibrium_hetonite": {
+      "facility": "Forge of Equilibrium",
+      "cycle_s": 10,
+      "inputs": { "l_cuprium": 10, "t_cuprium": 10 },
+      "outputs": { "hetonite": 5 },
+      "side_per_min": {},
+      "source": "endfieldtools.dev (1.7)"
+    },
+    "hetonite_to_gas": {
+      "facility": "Solid-Gas Transmuting Unit",
+      "cycle_s": 2,
+      "inputs": { "hetonite": 1 },
+      "outputs": { "hetonite_gas": 2 },
+      "side_per_min": { "xiragen": 6 },
+      "source": "endfield.wiki.gg; Nebenverbrauch: Annahme (wie andere Fest-Gas-Wandler)"
+    },
+    "pyrrolite_gas": {
+      "facility": "Gas Reactor Globe",
+      "cycle_s": 2,
+      "inputs": { "hetonite_gas": 2, "xiragen": 1 },
+      "outputs": { "pyrrolite_gas": 1 },
+      "side_per_min": {},
+      "requires_env": "acrid",
+      "source": "endfieldtools.dev / endfield.wiki.gg Environment"
+    },
+    "pyrrolite_from_gas": {
+      "facility": "Solid-Gas Transmuting Unit",
+      "cycle_s": 2,
+      "inputs": { "pyrrolite_gas": 1 },
+      "outputs": { "pyrrolite": 1 },
+      "side_per_min": { "xiragen": 6 },
+      "source": "endfieldtools.dev; Nebenverbrauch: Annahme"
+    },
+    "pyrrolite_part": {
+      "facility": "Fitting Unit",
+      "cycle_s": 10,
+      "inputs": { "pyrrolite": 5 },
+      "outputs": { "pyrrolite_part": 1 },
+      "side_per_min": {},
+      "source": "endfieldtools.dev"
+    },
+    "xiranite_sky": {
+      "facility": "Forge of the Sky",
+      "cycle_s": 2,
+      "inputs": { "carbon": 1, "clean_water": 1 },
+      "outputs": { "xiranite": 1 },
+      "side_per_min": {},
+      "requires_env": "stable",
+      "source": "endfieldtools.dev / endfield.wiki.gg Environment"
+    },
+    "acridgen_from_acid": {
+      "facility": "Fluid-Gas Transmuting Unit",
+      "cycle_s": 2,
+      "inputs": { "precipitation_acid": 1 },
+      "outputs": { "acridgen": 1 },
+      "side_per_min": {},
+      "activation_note": "Aktivierung durch stetigen Liquid-Xiranite-Zufluss, Menge unbekannt (nicht in Summen)",
+      "source": "game8 / endfieldtools.dev"
+    },
+    "carbon_refine": {
+      "facility": "Refining Unit",
+      "cycle_s": 2,
+      "inputs": { "buckflower": 1 },
+      "outputs": { "carbon": 1 },
+      "side_per_min": {},
+      "source": "endfieldtools.dev"
+    }
+  },
+  "environments": {
+    "stable": { "gas": "inergen", "per_unit_per_min": 6, "area": "13x13", "source": "endfield.wiki.gg Environment" },
+    "acrid": { "gas": "acridgen", "per_unit_per_min": 6, "area": "13x13", "source": "endfield.wiki.gg Environment" }
+  },
+  "scenarios": {
+    "A_separatorkern": {
+      "recipe_choice": {
+        "acridgen": "acridgen_from_acid",
+        "pyrrolite_part": "pyrrolite_part",
+        "pyrrolite": "pyrrolite_from_gas",
+        "pyrrolite_gas": "pyrrolite_gas",
+        "cuprium": "refine_cuprium",
+        "xiranite": "xiranite_sky",
+        "carbon": "carbon_refine",
+        "hetonite_gas": "hetonite_gas_purify",
+        "cuprium_gas": "cuprium_to_gas",
+        "separator_core": "separator_core",
+        "cuprium_canister": "cuprium_canister"
+      },
+      "env_units": { "stable": 1, "acrid": 1 },
+      "expected": {
+        "machines": {
+          "pyrrolite_part": { "exact": 3.0, "build": 3, "utilization_last": 1.0 },
+          "pyrrolite_from_gas": { "exact": 3.0, "build": 3, "utilization_last": 1.0 },
+          "pyrrolite_gas": { "exact": 3.0, "build": 3, "utilization_last": 1.0 },
+          "hetonite_gas_purify": { "exact": 3.0, "build": 3, "utilization_last": 1.0 },
+          "cuprium_to_gas": { "exact": 6.0, "build": 6, "utilization_last": 1.0 },
+          "refine_cuprium": { "exact": 15.0, "build": 15, "utilization_last": 1.0 },
+          "separator_core": { "exact": 1.5, "build": 2, "utilization_last": 0.5 },
+          "cuprium_canister": { "exact": 1.5, "build": 2, "utilization_last": 0.5 },
+          "xiranite_sky": { "exact": 1.5, "build": 2, "utilization_last": 0.5 },
+          "carbon_refine": { "exact": 1.5, "build": 2, "utilization_last": 0.5 },
+          "acridgen_from_acid": { "exact": 0.2, "build": 1, "utilization_last": 0.2 }
+        },
+        "raw_ingredients_per_min": {
+          "cuprium_ore": 450.0,
+          "clean_water": 495.0,
+          "inergen": 45.0,
+          "buckflower": 45.0,
+          "xiragen": 90.0,
+          "precipitation_acid": 6.0
+        },
+        "side_consumption_per_min": { "xiragen": 54 },
+        "byproducts_per_min": { "sewage": 450.0 },
+        "environments": {
+          "acrid": { "dispersing_units": 1, "gas": "acridgen", "gas_per_min": 6, "facilities_inside": ["pyrrolite_gas"] },
+          "stable": { "dispersing_units": 1, "gas": "inergen", "gas_per_min": 6, "facilities_inside": ["hetonite_gas_purify", "xiranite_sky"] }
+        },
+        "env_gas_from_raw_per_min": { "inergen": 6 },
+        "raw_total_per_min": {
+          "cuprium_ore": 450.0,
+          "clean_water": 495.0,
+          "inergen": 51.0,
+          "buckflower": 45.0,
+          "xiragen": 144.0,
+          "precipitation_acid": 6.0
+        },
+        "machines_total_build": 42
+      }
+    },
+    "B_schmieden": {
+      "recipe_choice": {
+        "acridgen": "acridgen_from_acid",
+        "pyrrolite_part": "pyrrolite_part",
+        "pyrrolite": "pyrrolite_from_gas",
+        "pyrrolite_gas": "pyrrolite_gas",
+        "cuprium": "refine_cuprium",
+        "xiranite": "xiranite_sky",
+        "carbon": "carbon_refine",
+        "hetonite_gas": "hetonite_to_gas",
+        "hetonite": "equilibrium_hetonite",
+        "l_cuprium": "l_field_s3",
+        "t_cuprium": "t_field_s3"
+      },
+      "env_units": { "acrid": 1 },
+      "expected": {
+        "machines": {
+          "pyrrolite_part": { "exact": 3.0, "build": 3, "utilization_last": 1.0 },
+          "pyrrolite_from_gas": { "exact": 3.0, "build": 3, "utilization_last": 1.0 },
+          "pyrrolite_gas": { "exact": 3.0, "build": 3, "utilization_last": 1.0 },
+          "hetonite_to_gas": { "exact": 3.0, "build": 3, "utilization_last": 1.0 },
+          "equilibrium_hetonite": { "exact": 3.0, "build": 3, "utilization_last": 1.0 },
+          "l_field_s3": { "exact": 2.0, "build": 2, "utilization_last": 1.0 },
+          "refine_cuprium": { "exact": 12.0, "build": 12, "utilization_last": 1.0 },
+          "t_field_s3": { "exact": 2.0, "build": 2, "utilization_last": 1.0 },
+          "acridgen_from_acid": { "exact": 0.2, "build": 1, "utilization_last": 0.2 }
+        },
+        "raw_ingredients_per_min": {
+          "cuprium_ore": 360.0,
+          "clean_water": 360.0,
+          "xiragen": 90.0,
+          "precipitation_acid": 6.0
+        },
+        "side_consumption_per_min": { "xiragen": 108 },
+        "byproducts_per_min": { "sewage": 360.0 },
+        "environments": {
+          "acrid": { "dispersing_units": 1, "gas": "acridgen", "gas_per_min": 6, "facilities_inside": ["pyrrolite_gas"] }
+        },
+        "env_gas_from_raw_per_min": {},
+        "raw_total_per_min": {
+          "cuprium_ore": 360.0,
+          "clean_water": 360.0,
+          "xiragen": 198.0,
+          "precipitation_acid": 6.0
+        },
+        "machines_total_build": 32
+      }
+    }
+  }
+}
