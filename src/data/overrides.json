@@ -23,7 +23,7 @@
     "item_port_dismantler_1": 10,
     "item_port_mix_pool_2": 1
   },
-  "defaultBoundaryCategories": ["minerals", "plants"],
+  "defaultBoundaryCategories": ["minerals"],
   "defaultBoundary": ["item_gas_inert", "item_gas_xiranite"],
   "forge": {
     "fieldBuilding": "item_port_magic_spawner_1",

@@ -131,6 +131,13 @@ function NodePanel({ n, ctx }: { n: TreeNode; ctx: Ctx }) {
       p.recipeChoice[n.item] = id;
       return p;
     });
+  const pinned = plan.recipeChoice[n.item];
+  const chooseAuto = () =>
+    update((p) => {
+      p.forgeFields = p.forgeFields.filter((f) => f.to !== n.item);
+      delete p.recipeChoice[n.item];
+      return p;
+    });
   const chooseForge = () =>
     update((p) => {
       const cfg = defaultForgeField(db, n.item);
@@ -167,14 +174,31 @@ function NodePanel({ n, ctx }: { n: TreeNode; ctx: Ctx }) {
         <div className="panel-sec">
           <h4>Rezept</h4>
           <div className="recipe-cards">
-            {r?.kind === 'crucible-combo' && <RecipeCard db={db} recipe={r} selected />}
+            <button
+              type="button"
+              className={`recipe-card ${!pinned && forgeIdx < 0 ? 'selected' : ''}`}
+              onClick={chooseAuto}
+              title="Der Rechner wählt die günstigste Variante (auch produktive Kreisläufe)"
+            >
+              <span className="auto-icon">⚖</span>
+              <span>Automatisch – günstigste Variante</span>
+            </button>
+            {r?.kind === 'crucible-combo' && <RecipeCard db={db} recipe={r} active />}
             {candidates.map((c) => (
-              <RecipeCard key={c.id} db={db} recipe={c} selected={r?.id === c.id && forgeIdx < 0} onClick={() => chooseRecipe(c.id)} />
+              <RecipeCard
+                key={c.id}
+                db={db}
+                recipe={c}
+                selected={pinned === c.id && forgeIdx < 0}
+                active={(result.machines[c.id]?.exact ?? 0) > 1e-9}
+                onClick={() => chooseRecipe(c.id)}
+              />
             ))}
             {canForge && (
-              <button type="button" className={`recipe-card ${forgeIdx >= 0 || r?.kind === 'forge-field' ? 'selected' : ''}`} onClick={chooseForge}>
+              <button type="button" className={`recipe-card ${forgeIdx >= 0 ? 'selected' : ''}`} onClick={chooseForge}>
                 <Icon db={db} id="item_port_magic_spawner_1" size={30} />
                 <span>Schmiede der Leuchtkraft (Feld)</span>
+                {(result.machines[`forge:${n.item}`]?.exact ?? 0) > 1e-9 && <span className="active-tag">genutzt</span>}
               </button>
             )}
           </div>
@@ -185,7 +209,7 @@ function NodePanel({ n, ctx }: { n: TreeNode; ctx: Ctx }) {
         <div className="panel-sec">
           <h4>Schmiedenfeld</h4>
           <p className="hint">
-            Automatisch gewählt, weil {itemName(db, n.item)} sonst nur über einen Kreislauf herstellbar ist: Standardfeld mit 4 Schmieden und vollem Feld.
+            Vom Rechner gewählt: Standardfeld mit 4 Schmieden und vollem Feld. Zum Anpassen das Feld übernehmen.
           </p>
           <button onClick={chooseForge}>Feld anpassen</button>
         </div>

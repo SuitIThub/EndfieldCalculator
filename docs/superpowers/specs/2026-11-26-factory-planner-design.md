@@ -144,9 +144,14 @@ als Regionsregeln in `overrides.json` abgebildet.
 **Raten:** intern pro Sekunde, angezeigt pro Minute. Ein Rezept mit `seconds` s liefert pro Maschine
 `count / seconds` pro Sekunde je Output und verbraucht analog.
 
-**Rezeptauswahl → Graph:** Für jedes benötigte Item gilt genau ein „aktives“ Rezept (Nutzerwahl, sonst
-Standard: das erste Rezept ohne Rückkopplung auf sich selbst). Ein als Input deklariertes Item wird nicht
-weiter aufgelöst, sondern per Import-Variable versorgt. Rohressourcen ebenso.
+**Rezeptauswahl → Graph:** Legt der Nutzer für ein Item ein Rezept fest (oder konfiguriert ein Schmiedenfeld),
+gilt genau dieses. Sonst kommen **alle Varianten** des Items ins Modell (plus ein Standard-Schmiedenfeld, wo eines
+das Item erzeugen kann) und der Solver wählt die günstigste Kombination (Kosten: 1 je Maschine, 1 je importierter
+Einheit/min, Malus für Gebäude wie Behälter-Entleeren). Produktive Kreisläufe (Samen ↔ Pflanze, Säure-Rücklauf)
+werden so genutzt, geschlossene Kreisläufe ohne Gewinn nie. Zweistufig für Tempo: Stufe 1 ohne ganze
+Maschinenzahlen wählt die Rezepte, Stufe 2 rechnet nur mit diesen exakt. Pflanzen gehören nicht zur
+Standard-Rohstoffgrenze (sie werden angebaut). Gasumgebungen kosten nur Gas, wenn ein Umgebungsrezept läuft.
+Ein als Input deklariertes Item wird nicht weiter aufgelöst, sondern per Import-Variable versorgt. Rohressourcen ebenso.
 
 **Rohstoffgrenze:** Welche Items als Rohinput gelten, ist pro Plan einstellbar. Standard: Items ohne
 Maschinenrezept (Erze, Wasser, Pflanzen …) plus eine Standardliste von Items, die man im Spiel typischerweise

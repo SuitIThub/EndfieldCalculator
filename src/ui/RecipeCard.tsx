@@ -37,11 +37,15 @@ export function RecipeCard({
   db,
   recipe,
   selected,
+  active,
   onClick,
 }: {
   db: GameDb;
   recipe: Recipe;
+  /** vom Nutzer festgelegt */
   selected?: boolean;
+  /** im Ergebnis genutzt */
+  active?: boolean;
   onClick?: () => void;
 }) {
   const perMin = 60 / recipe.seconds;
@@ -60,6 +64,7 @@ export function RecipeCard({
       <Stacks db={db} stacks={recipe.outputs} perMin={perMin} />
       <span className="cycle">{fmt(recipe.seconds)} s</span>
       {recipe.env && <EnvBadge db={db} env={recipe.env} />}
+      {active && <span className="active-tag">genutzt</span>}
     </button>
   );
 }

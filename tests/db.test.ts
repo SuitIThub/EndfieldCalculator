@@ -37,8 +37,8 @@ test('crucibles and regions', () => {
   expect(Object.values(v4).some((r) => r.building === 'item_port_furnance_1')).toBe(true);
 });
 
-test('default boundary includes pumped liquids, ores and plants', () => {
-  for (const id of ['item_liquid_water', 'item_liquid_acid', 'item_copper_ore', 'item_plant_moss_1', 'item_gas_inert', 'item_gas_xiranite']) {
+test('default boundary includes pumped liquids and ores (plants are farmed)', () => {
+  for (const id of ['item_liquid_water', 'item_liquid_acid', 'item_copper_ore', 'item_gas_inert', 'item_gas_xiranite']) {
     expect(db.defaultBoundary).toContain(id);
   }
 });
@@ -81,7 +81,7 @@ test('default recipes avoid container-unpacking loops', async () => {
   p.targets = [{ item: 'item_copper_enr2_cmpt', rate: 18, mode: 'eq' }];
   const r = await solvePlan(db, p);
   expect(Object.keys(r.shortage)).toEqual([]);
-  expect(Object.values(r.recipes).some((x) => x.building === 'item_port_dismantler_1')).toBe(false);
+  expect(Object.keys(r.machines).some((id) => r.recipes[id].building === 'item_port_dismantler_1')).toBe(false);
 });
 
 test('items only producible in another region are flagged', async () => {

@@ -9,6 +9,7 @@ const DEFAULT_RATE = 30;
 const T_CAP = 1e6;
 const W_SHORT = 1e6;
 const W_SHORT_FALLBACK = 1e9;
+const ENV_BIG = 1000;
 /** Mangel direkt am Ziel ist am teuersten: lieber die Kette bauen und den Mangel am Engpass zeigen. */
 const W_SHORT_TARGET = 1e10;
 const W_T = 1e4;
@@ -67,25 +68,42 @@ interface Vars {
   short: Map<string, string>;
   out: Map<string, string>;
   sur: Map<string, string>;
+  /** Umgebung aktiv (0/1) je Umgebungs-ID. */
+  env: Map<string, string>;
 }
 
-function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default'): { lp: string; vars: Vars } {
+/** @param relax ganze Maschinenzahlen weglassen (schnelle Vorauswahl der Rezepte). */
+function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default', relax = false): { lp: string; vars: Vars } {
   const lp = new LpBuilder();
   const itemIdx = new Map(g.items.map((it, i) => [it, i]));
-  const vars: Vars = { x: [], n: [], imp: new Map(), short: new Map(), out: new Map(), sur: new Map() };
+  const vars: Vars = { x: [], n: [], imp: new Map(), short: new Map(), out: new Map(), sur: new Map(), env: new Map() };
   const balance = new Map<string, Map<string, number>>(g.items.map((it) => [it, new Map()]));
   const rhs = new Map<string, number>(g.items.map((it) => [it, 0]));
+
+  // Umgebung: Gas wird nur verbraucht, wenn mindestens ein Umgebungsrezept läuft (0/1-Variable).
+  g.envsUsed.forEach((e, k) => {
+    const env = db.envs[e];
+    const units = plan.envUnits[e] ?? 1;
+    const y = `env${k}`;
+    vars.env.set(e, y);
+    lp.integer(y);
+    lp.bound(y, 0, units > 0 ? 1 : 0);
+    addTerm(balance.get(env.gas)!, y, -units * env.perUnitPerMin);
+  });
 
   g.recipes.forEach((r, ri) => {
     const x = `x${ri}`;
     vars.x.push(x);
-    lp.addObj(x, 1);
+    // Kosten je Maschine; Gebäude mit Malus (z. B. Behälter entleeren) nur, wenn nötig.
+    lp.addObj(x, 1 + (db.recipePenalty?.[r.building] ?? 0));
+    const y = r.env ? vars.env.get(r.env) : undefined;
+    if (y) lp.addRow(`envlink${ri}`, new Map([[x, 1], [y, -ENV_BIG]]), '<=', 0);
     const needsInt = (r.side?.length ?? 0) > 0 || !!r.env;
     const fixed = plan.fixedMachines[r.id];
     let n: string | null = null;
     if (needsInt || fixed !== undefined) {
       n = `n${ri}`;
-      lp.integer(n);
+      if (!relax) lp.integer(n);
       lp.addObj(n, 1);
       lp.addRow(`ceil${ri}`, new Map([[n, 1], [x, -1]]), '>=', -EPS);
       if (fixed !== undefined) {
@@ -99,12 +117,6 @@ function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default')
       if (n) addTerm(balance.get(s.item)!, n, -s.count);
     }
   });
-
-  for (const e of g.envsUsed) {
-    const env = db.envs[e];
-    const units = plan.envUnits[e] ?? 1;
-    rhs.set(env.gas, (rhs.get(env.gas) ?? 0) + units * env.perUnitPerMin);
-  }
 
   // Mangel entsteht bevorzugt am Engpass: begrenzte Inputs und Outputs fest gezählter Maschinen.
   const bottleneck = new Set<string>(plan.inputs.filter((i) => i.rate !== undefined).map((i) => i.item));
@@ -196,27 +208,46 @@ export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<
   let tMode: 'max' | 'default' = hasT && hasBoundedInput ? 'max' : 'default';
   const notes: string[] = [...g.notes];
 
-  let built = buildLp(db, plan, g, tMode);
-  let sol = highs.solve(built.lp, SOLVER_OPTS);
-  if (tMode === 'max') {
-    const t = (sol.Columns as Cols).t?.Primal ?? 0;
-    if (sol.Status !== 'Optimal' || t >= T_CAP - 1) {
-      notes.push('Ziele ohne Menge sind durch die angegebenen Inputs nicht begrenzt – Standard 30/min verwendet.');
-      tMode = 'default';
-      built = buildLp(db, plan, g, tMode);
-      sol = highs.solve(built.lp, SOLVER_OPTS);
+  const run = (graph: PlanGraph, relax: boolean) => {
+    let mode = tMode;
+    let built = buildLp(db, plan, graph, mode, relax);
+    let sol = highs.solve(built.lp, SOLVER_OPTS);
+    if (mode === 'max') {
+      const t = (sol.Columns as Cols).t?.Primal ?? 0;
+      if (sol.Status !== 'Optimal' || t >= T_CAP - 1) {
+        if (!relax) notes.push('Ziele ohne Menge sind durch die angegebenen Inputs nicht begrenzt – Standard 30/min verwendet.');
+        mode = 'default';
+        built = buildLp(db, plan, graph, mode, relax);
+        sol = highs.solve(built.lp, SOLVER_OPTS);
+      }
+    }
+    return { built, sol };
+  };
+
+  // Stufe 1: Gibt es Rezept-Alternativen, wählt ein schnelles Modell ohne ganze Maschinenzahlen
+  // die genutzten Rezepte aus. Stufe 2 rechnet nur mit diesen exakt (ganzzahlig).
+  let g2 = g;
+  const producers = new Map<string, number>();
+  for (const r of g.recipes) for (const o of r.outputs) producers.set(o.item, (producers.get(o.item) ?? 0) + 1);
+  if ([...producers.values()].some((n) => n > 1)) {
+    const pre = run(g, true);
+    if (pre.sol.Status === 'Optimal') {
+      const cols = pre.sol.Columns as Cols;
+      const used = g.recipes.filter((r, ri) => (cols[pre.built.vars.x[ri]]?.Primal ?? 0) > 1e-9 || plan.fixedMachines[r.id] !== undefined);
+      g2 = { ...g, recipes: used, envsUsed: g.envsUsed.filter((e) => used.some((r) => r.env === e)) };
     }
   }
+  const { built, sol } = run(g2, false);
   if (sol.Status !== 'Optimal') return emptyResult('error', `Solver: ${sol.Status}`);
 
   const cols = sol.Columns as Cols;
   const val = (v: string | null | undefined) => (v ? (cols[v]?.Primal ?? 0) : 0);
   const res = emptyResult('ok');
-  res.notes = notes;
+  res.notes = [...new Set(notes)];
   res.boundary = [...g.boundary];
 
-  g.recipes.forEach((r, ri) => {
-    res.recipes[r.id] = r;
+  for (const r of g.recipes) res.recipes[r.id] = r;
+  g2.recipes.forEach((r, ri) => {
     const x = Math.max(0, val(built.vars.x[ri]));
     const nVar = built.vars.n[ri];
     const fixed = plan.fixedMachines[r.id];
@@ -240,14 +271,15 @@ export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<
     if (r.assumption) res.notes.push(`${label}: Annahme – ${r.assumption}`);
   });
 
-  for (const e of g.envsUsed) {
+  for (const e of g2.envsUsed) {
+    if (val(built.vars.env.get(e)) < 0.5) continue;
     const env = db.envs[e];
     const units = plan.envUnits[e] ?? 1;
     const er: EnvResult = {
       units,
       gas: env.gas,
       gasPerMin: units * env.perUnitPerMin,
-      recipes: g.recipes.filter((r) => r.env === e && res.machines[r.id]).map((r) => r.id),
+      recipes: g2.recipes.filter((r) => r.env === e && res.machines[r.id]).map((r) => r.id),
     };
     res.envs[e] = er;
     addTo(res.envGas, env.gas, er.gasPerMin);

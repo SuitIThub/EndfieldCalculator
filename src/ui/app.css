@@ -516,3 +516,17 @@ details.collapsible[open] > summary::before {
 .badge-label {
   color: #c49bff;
 }
+
+.active-tag {
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: rgba(107, 211, 138, 0.15);
+  color: var(--good);
+}
+.auto-icon {
+  width: 30px;
+  text-align: center;
+  font-size: 18px;
+  color: var(--accent);
+}
