@@ -367,7 +367,7 @@ function buildNetwork(db: GameDb, plan: Plan, forced: Record<string, Recipe>, ch
     if (p.units.length === 0) {
       p.boundary = true;
       if (recipesProducing(db.recipes, item).length > 0) {
-        net.notes.push(`${db.items[item]?.name ?? item} ist in dieser Region nicht herstellbar und wird als Rohinput gerechnet.`);
+        net.notes.push(`${db.items[item]?.name ?? item} cannot be produced in this region and is treated as a raw input.`);
       }
       return pk;
     }
@@ -616,7 +616,7 @@ export async function solvePlan(db: GameDb, plan: Plan): Promise<Result> {
     if (mode === 'max') {
       const t = (sol.Columns as Cols).t?.Primal ?? 0;
       if (sol.Status !== 'Optimal' || t >= T_CAP - 1) {
-        if (!relax) notes.push('Ziele ohne Menge sind durch die angegebenen Inputs nicht begrenzt – Standard 30/min verwendet.');
+        if (!relax) notes.push('Targets without an amount are not limited by the given inputs – using the default of 30/min.');
         mode = 'default';
         built = buildNetLp(db, effPlan, n, mode, relax);
         sol = highs.solve(built.lp, SOLVER_OPTS);
@@ -659,7 +659,7 @@ function resolveRates(db: GameDb, plan: Plan, forced: Record<string, Recipe>, hi
     const recipe = unit === 'machine' ? recipeAt(key.startsWith('T:') ? key : `T:${d.item}`, d.item) : undefined;
     const perMin = toPerMin(db, d.rate, unit, d.item, recipe);
     if (perMin === undefined) {
-      notes.push(`${db.items[d.item]?.name ?? d.item}: Maschinen-Angabe nicht umrechenbar (kein Rezept) – Menge ignoriert.`);
+      notes.push(`${db.items[d.item]?.name ?? d.item}: machine count cannot be converted (no recipe) – amount ignored.`);
       return { ...d, rate: undefined, unit: 'min' };
     }
     resolved[key] = { perMin, ...(recipe ? { recipe: recipe.id } : {}) };
@@ -747,9 +747,9 @@ function assemble(db: GameDb, plan: Plan, net: Net, vars: NetVars, cols: Cols, n
       l.rate += s.count * build;
       sideAgg.set(key, l);
     }
-    const label = r.kind === 'forge-field' ? `Schmiedenfeld ${db.items[r.outputs[0].item]?.name ?? r.outputs[0].item}` : (db.buildings[r.building]?.name ?? r.building);
+    const label = r.kind === 'forge-field' ? `Forge field ${db.items[r.outputs[0].item]?.name ?? r.outputs[0].item}` : (db.buildings[r.building]?.name ?? r.building);
     if (r.sideNote) notes.push(`${label}: ${r.sideNote}`);
-    if (r.assumption) notes.push(`${label}: Annahme – ${r.assumption}`);
+    if (r.assumption) notes.push(`${label}: assumption – ${r.assumption}`);
   });
   for (const m of Object.values(res.machines)) m.utilizationLast = m.build > 0 ? Math.min(1, Math.max(0, m.exact - (m.build - 1))) : 0;
   inputAgg.forEach(link);

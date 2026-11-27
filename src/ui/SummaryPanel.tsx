@@ -34,13 +34,13 @@ function ItemTable({ db, rows, cls }: { db: GameDb; rows: [string, number][]; cl
 export function SummaryPanel({ db, result }: Props) {
   const logistics = useMemo(() => (result?.status === 'ok' ? groupLogistics(db, result) : []), [db, result]);
   if (!result || result.status !== 'ok' || [result.machines, result.rawTotal, result.shortage, result.outputs].every((o) => Object.keys(o).length === 0)) {
-    return <section className="panel">Noch kein Ergebnis.</section>;
+    return <section className="panel">No result yet.</section>;
   }
 
   const byBuilding = new Map<string, number>();
   for (const m of Object.values(result.machines)) {
     const r = result.recipes[m.recipe];
-    const name = r.kind === 'forge-field' ? 'Schmiedenfelder' : buildingName(db, r.building);
+    const name = r.kind === 'forge-field' ? 'Forge fields' : buildingName(db, r.building);
     byBuilding.set(name, (byBuilding.get(name) ?? 0) + m.build);
   }
   const forges = Object.values(result.machines)
@@ -60,26 +60,26 @@ export function SummaryPanel({ db, result }: Props) {
     <>
       {shortage.length > 0 && (
         <section className="panel alert">
-          <h2>Mangel</h2>
-          <p className="hint">Diese Mengen fehlen, damit die Vorgaben aufgehen.</p>
+          <h2>Shortage</h2>
+          <p className="hint">These amounts are missing to meet the targets.</p>
           <ItemTable db={db} rows={shortage} cls="bad" />
         </section>
       )}
       <section className="panel">
         <h2>Output</h2>
         <ItemTable db={db} rows={Object.entries(result.outputs)} />
-        <h3>Überschuss / Nebenprodukte</h3>
+        <h3>Surplus / by-products</h3>
         <ItemTable db={db} rows={Object.entries(result.surplus)} />
       </section>
       <section className="panel">
-        <h2>Rohstoffe</h2>
+        <h2>Raw resources</h2>
         <table>
           <thead>
             <tr>
               <th>Item</th>
-              <th className="num">gesamt</th>
-              <th className="num">Abbau</th>
-              <th className="num">selbst liefern</th>
+              <th className="num">total</th>
+              <th className="num">extracted</th>
+              <th className="num">supply yourself</th>
             </tr>
           </thead>
           <tbody>
@@ -107,15 +107,15 @@ export function SummaryPanel({ db, result }: Props) {
               })}
           </tbody>
         </table>
-        <p className="hint">pro Minute. Enthält Rezeptverbrauch, Aktivierung (je gebauter Maschine) und Gas für Umgebungen.</p>
+        <p className="hint">per minute. Includes recipe consumption, activation (per built machine) and gas for environments.</p>
         {Object.keys(result.side).length > 0 && (
-          <p className="hint">Aktivierung gesamt: {Object.entries(result.side).map(([k, v]) => `${itemName(db, k)} ${fmt(v)}/min`).join(', ')}</p>
+          <p className="hint">Activation total: {Object.entries(result.side).map(([k, v]) => `${itemName(db, k)} ${fmt(v)}/min`).join(', ')}</p>
         )}
       </section>
       <section className="panel">
         <h2>
-          Maschinen: {result.machinesTotalBuild}
-          {result.extractorsBuild > 0 && <span className="unit"> + {result.extractorsBuild} Abbaugeräte</span>}
+          Machines: {result.machinesTotalBuild}
+          {result.extractorsBuild > 0 && <span className="unit"> + {result.extractorsBuild} extractors</span>}
         </h2>
         <table>
           <tbody>
@@ -127,7 +127,7 @@ export function SummaryPanel({ db, result }: Props) {
             ))}
             {forges > 0 && (
               <tr>
-                <td>davon Schmieden der Leuchtkraft</td>
+                <td>of which Forges of Luminance</td>
                 <td className="num">{fmt(forges)}</td>
               </tr>
             )}
@@ -135,16 +135,16 @@ export function SummaryPanel({ db, result }: Props) {
         </table>
         {Object.entries(result.envs).map(([e, env]) => (
           <p key={e}>
-            <strong>{db.envs[e]?.name ?? e}:</strong> {env.units} Gas Dispersing Unit(s), {fmt(env.gasPerMin)} {itemName(db, env.gas)}/min – darin:{' '}
+            <strong>{db.envs[e]?.name ?? e}:</strong> {env.units} Gas Dispersing Unit(s), {fmt(env.gasPerMin)} {itemName(db, env.gas)}/min – inside:{' '}
             {env.recipes.map((r) => buildingName(db, result.recipes[r].building)).join(', ') || '–'}
           </p>
         ))}
       </section>
       <section className="panel">
-        <h2>Logistik</h2>
+        <h2>Logistics</h2>
         <p>
-          {belts} Fließbänder (30/min) · {pipes} Rohre (120/min) · {splitters} Splitter · {mergers} Merger · {controllers.reduce((a, c) => a + c.settings.length, 0)}{' '}
-          Controller
+          {belts} belts (30/min) · {pipes} pipes (120/min) · {splitters} splitters · {mergers} mergers · {controllers.reduce((a, c) => a + c.settings.length, 0)}{' '}
+          controllers
         </p>
         {controllers.length > 0 && (
           <>
@@ -152,8 +152,8 @@ export function SummaryPanel({ db, result }: Props) {
             <ul>
               {controllers.map((c) => (
                 <li key={c.item + c.target}>
-                  {itemName(db, c.item)}: Abzweig auf {fmt(c.target)}/min begrenzen → {c.settings.map((s) => `${s}/min`).join(' + ')}
-                  {c.deviation > 0 && <span className="warn"> (+{fmt(c.deviation)}/min Abweichung)</span>}
+                  {itemName(db, c.item)}: limit the branch to {fmt(c.target)}/min → {c.settings.map((s) => `${s}/min`).join(' + ')}
+                  {c.deviation > 0 && <span className="warn"> (+{fmt(c.deviation)}/min deviation)</span>}
                 </li>
               ))}
             </ul>
@@ -162,13 +162,13 @@ export function SummaryPanel({ db, result }: Props) {
         <table className="logistics">
           <thead>
             <tr>
-              <th>Gruppe</th>
+              <th>Group</th>
               <th>Item</th>
               <th className="num">Rate</th>
-              <th className="num">Bänder/Rohre</th>
-              <th className="num">Auslastung</th>
-              <th className="num">Splitter</th>
-              <th className="num">Merger</th>
+              <th className="num">Belts/pipes</th>
+              <th className="num">Utilization</th>
+              <th className="num">Splitters</th>
+              <th className="num">Mergers</th>
             </tr>
           </thead>
           <tbody>
@@ -176,15 +176,15 @@ export function SummaryPanel({ db, result }: Props) {
               g.lanes.map((l, i) => (
                 <tr key={g.unit + l.item + l.dir}>
                   <td title={result.productions[g.prod]?.locations.map((loc) => locationPath(loc, (it) => itemName(db, it))).join(' | ')}>
-                    {i === 0 ? `${g.machines}× ${result.recipes[g.recipe].kind === 'forge-field' ? 'Feld' : buildingName(db, result.recipes[g.recipe].building)}` : ''}
+                    {i === 0 ? `${g.machines}× ${result.recipes[g.recipe].kind === 'forge-field' ? 'Field' : buildingName(db, result.recipes[g.recipe].building)}` : ''}
                   </td>
                   <td>
-                    {l.dir === 'in' ? 'rein: ' : l.dir === 'out' ? 'raus: ' : '↻ '}
+                    {l.dir === 'in' ? 'in: ' : l.dir === 'out' ? 'out: ' : '↻ '}
                     {itemName(db, l.item)}
                   </td>
                   <td className="num">{fmt(l.rate)}</td>
                   <td className="num">
-                    {l.lanes} {l.phase === 'solid' ? 'Band' : 'Rohr'}
+                    {l.lanes} {l.phase === 'solid' ? 'belt' : 'pipe'}
                   </td>
                   <td className="num">{fmt(l.utilization * 100)} %</td>
                   <td className="num">{l.splitters || ''}</td>
@@ -197,7 +197,7 @@ export function SummaryPanel({ db, result }: Props) {
       </section>
       {notes.length > 0 && (
         <section className="panel">
-          <h2>Hinweise &amp; Annahmen</h2>
+          <h2>Notes &amp; assumptions</h2>
           <ul className="notes">
             {notes.map((n) => (
               <li key={n}>{n}</li>

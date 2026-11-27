@@ -29,7 +29,7 @@ export interface TreeNode {
   group?: number;
   children: TreeNode[];
   /** Zusatzwurzel: Kette, die nur Aktivierung oder Umgebungsgas versorgt. */
-  label?: 'Aktivierung' | 'Umgebung';
+  label?: 'Activation' | 'Environment';
 }
 
 const EPS = 1e-9;
@@ -112,13 +112,13 @@ export function buildTree(result: Result, targets: string[], declaredInputs: str
       .filter((loc) => loc.startsWith(prefix) && !loc.includes('>') && (locRate.get(loc) ?? 0) > EPS)
       .sort()
       .flatMap((loc) => root(loc, result.productions[result.locations[loc]].item, label));
-  return [...targets.flatMap((t) => root(`T:${t}`, t)), ...extra('A:', 'Aktivierung'), ...extra('U:', 'Umgebung')];
+  return [...targets.flatMap((t) => root(`T:${t}`, t)), ...extra('A:', 'Activation'), ...extra('U:', 'Environment')];
 }
 
 /** Lesbarer Pfad einer Stelle, z. B. „Ziel › Pyrrolite › Cuprium“. */
 export function locationPath(loc: string, name: (item: string) => string): string {
   const [head, ...rest] = loc.split('>');
   const [prefix, rootItem] = [head.slice(0, 1), head.slice(2)];
-  const start = prefix === 'A' ? 'Aktivierung' : prefix === 'U' ? 'Umgebung' : 'Ziel';
+  const start = prefix === 'A' ? 'Activation' : prefix === 'U' ? 'Environment' : 'Target';
   return [start, name(rootItem), ...rest.map(name)].join(' › ');
 }

@@ -26,7 +26,7 @@ function RateInput({ value, onChange, placeholder }: { value?: number; onChange:
 
 function UnitSelect({ value, onChange }: { value?: RateUnit; onChange: (u: RateUnit) => void }) {
   return (
-    <select className="unit-select" value={value ?? 'min'} onChange={(e) => onChange(e.target.value as RateUnit)} title="Einheit der Menge">
+    <select className="unit-select" value={value ?? 'min'} onChange={(e) => onChange(e.target.value as RateUnit)} title="Unit of the amount">
       {(Object.keys(UNIT_LABEL) as RateUnit[]).map((u) => (
         <option key={u} value={u}>
           {UNIT_LABEL[u]}
@@ -54,7 +54,7 @@ function Resolved({ db, result, rkey, unit }: { db: GameDb; result: Result | nul
   const rec = r.recipe ? result!.recipes[r.recipe] : undefined;
   return (
     <span className="hint resolved">
-      = {fmt(r.perMin)}/min{rec ? ` · ${rec.kind === 'forge-field' ? 'Schmiedenfeld' : buildingName(db, rec.building)}` : ''}
+      = {fmt(r.perMin)}/min{rec ? ` · ${rec.kind === 'forge-field' ? 'Forge field' : buildingName(db, rec.building)}` : ''}
     </span>
   );
 }
@@ -64,15 +64,15 @@ export function GoalsPanel({ db, plan, result, update }: Props) {
   return (
     <>
       <section className="panel">
-        <h2>Zielprodukte</h2>
-        <p className="hint">Menge leer lassen = so viel wie die Inputs hergeben (ohne begrenzten Input: 30/min).</p>
+        <h2>Target products</h2>
+        <p className="hint">Leave the amount empty = as much as the inputs allow (without a limited input: 30/min).</p>
         {plan.targets.map((t, i) => (
           <div className="row" key={t.item}>
             <ItemLabel db={db} id={t.item} />
             <select
               value={t.mode}
               onChange={(e) => update((p) => ((p.targets[i].mode = e.target.value as 'eq' | 'ge'), p))}
-              title="genau / mindestens"
+              title="exactly / at least"
             >
               <option value="eq">=</option>
               <option value="ge">≥</option>
@@ -88,14 +88,14 @@ export function GoalsPanel({ db, plan, result, update }: Props) {
             />
             <UnitSelect value={t.unit} onChange={(u) => update((p) => ((p.targets[i].unit = u), p))} />
             <Resolved db={db} result={result} rkey={`T:${t.item}`} unit={t.unit} />
-            <button className="icon-btn" title="entfernen" onClick={() => update((p) => (p.targets.splice(i, 1), p))}>
+            <button className="icon-btn" title="remove" onClick={() => update((p) => (p.targets.splice(i, 1), p))}>
               ✕
             </button>
           </div>
         ))}
         <ItemSearch
           db={db}
-          placeholder="Zielprodukt hinzufügen …"
+          placeholder="Add target product …"
           onPick={(id) =>
             update((p) => {
               if (!p.targets.some((t) => t.item === id)) p.targets.push({ item: id, mode: 'eq' });
@@ -106,12 +106,12 @@ export function GoalsPanel({ db, plan, result, update }: Props) {
       </section>
 
       <section className="panel">
-        <h2>Verfügbare Inputs</h2>
-        <p className="hint">Deklarierte Inputs werden nicht weiter aufgelöst. Menge leer = unbegrenzt.</p>
+        <h2>Available inputs</h2>
+        <p className="hint">Declared inputs are not resolved any further. Empty amount = unlimited.</p>
         {plan.inputs.map((inp, i) => (
           <div className="row" key={inp.item}>
             <ItemLabel db={db} id={inp.item} />
-            <select value={inp.mode} onChange={(e) => update((p) => ((p.inputs[i].mode = e.target.value as 'le' | 'eq'), p))} title="höchstens / genau">
+            <select value={inp.mode} onChange={(e) => update((p) => ((p.inputs[i].mode = e.target.value as 'le' | 'eq'), p))} title="at most / exactly">
               <option value="le">≤</option>
               <option value="eq">=</option>
             </select>
@@ -126,14 +126,14 @@ export function GoalsPanel({ db, plan, result, update }: Props) {
             />
             <UnitSelect value={inp.unit} onChange={(u) => update((p) => ((p.inputs[i].unit = u), p))} />
             <Resolved db={db} result={result} rkey={`I:${inp.item}`} unit={inp.unit} />
-            <button className="icon-btn" title="entfernen" onClick={() => update((p) => (p.inputs.splice(i, 1), p))}>
+            <button className="icon-btn" title="remove" onClick={() => update((p) => (p.inputs.splice(i, 1), p))}>
               ✕
             </button>
           </div>
         ))}
         <ItemSearch
           db={db}
-          placeholder="Input hinzufügen …"
+          placeholder="Add input …"
           onPick={(id) =>
             update((p) => {
               if (!p.inputs.some((t) => t.item === id)) p.inputs.push({ item: id, mode: 'le' });

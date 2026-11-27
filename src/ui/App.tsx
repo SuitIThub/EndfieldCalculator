@@ -37,9 +37,9 @@ export function App() {
     <div className="app">
       <header>
         <h1>Endfield Factory Planner</h1>
-        <span className={`status ${busy ? 'busy' : ''}`}>{busy ? 'rechnet …' : result?.status === 'ok' ? 'aktuell' : ''}</span>
-        <button onClick={() => navigator.clipboard?.writeText(location.href)} title="Link mit dem aktuellen Plan kopieren">
-          Link kopieren
+        <span className={`status ${busy ? 'busy' : ''}`}>{busy ? 'solving …' : result?.status === 'ok' ? 'up to date' : ''}</span>
+        <button onClick={() => navigator.clipboard?.writeText(location.href)} title="Copy a link to the current plan">
+          Copy link
         </button>
       </header>
       <main>
@@ -51,7 +51,7 @@ export function App() {
           <CustomRecipePanel db={db} plan={plan} update={update} />
         </aside>
         <section className="col mid">
-          <h2>Produktionskette</h2>
+          <h2>Production chain</h2>
           <TreeView db={db} plan={plan} result={result} update={update} />
         </section>
         <aside className="col right">
@@ -59,8 +59,8 @@ export function App() {
         </aside>
       </main>
       <footer>
-        Daten: <a href="https://endfieldtools.dev/items/">endfieldtools.dev</a> (Stand {(game as { generated?: string }).generated}) · Icons © GRYPHLINE /
-        Hypergryph · Fan-Projekt ohne offizielle Verbindung
+        Data: <a href="https://endfieldtools.dev/items/">endfieldtools.dev</a> (as of {(game as { generated?: string }).generated}) · Icons © GRYPHLINE /
+        Hypergryph · Fan project, not affiliated
       </footer>
     </div>
   );

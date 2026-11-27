@@ -29,7 +29,7 @@ export function DepositEditor({ db, plan, update, item, recipe }: Omit<Props, 'r
     });
   const count = (level: 'high' | 'low') => (
     <label>
-      {level === 'high' ? 'hoch' : 'niedrig'}{' '}
+      {level === 'high' ? 'high' : 'low'}{' '}
       <input
         className="rate"
         type="number"
@@ -44,16 +44,16 @@ export function DepositEditor({ db, plan, update, item, recipe }: Omit<Props, 'r
   if (!dep) {
     return (
       <div className="row">
-        <span>unbegrenzt, Reinheit</span>
+        <span>unlimited, purity</span>
         <select
           value={plan.purity?.[item] ?? 'low'}
           onChange={(e) => update((p) => ((p.purity = { ...(p.purity ?? {}), [item]: e.target.value as Purity }), p))}
         >
-          <option value="low">niedrig ({pur.low}/min je Gerät)</option>
-          <option value="high">hoch ({pur.high}/min je Gerät)</option>
+          <option value="low">low ({pur.low}/min per device)</option>
+          <option value="high">high ({pur.high}/min per device)</option>
         </select>
-        <button onClick={() => setDep(() => ({ high: 0, low: 0 }))} title="Anzahl verfügbarer Vorkommen angeben">
-          Vorkommen begrenzen
+        <button onClick={() => setDep(() => ({ high: 0, low: 0 }))} title="Specify the number of available deposits">
+          Limit deposits
         </button>
       </div>
     );
@@ -61,13 +61,13 @@ export function DepositEditor({ db, plan, update, item, recipe }: Omit<Props, 'r
   const cap = (dep.high ?? 0) * pur.high + (dep.low ?? 0) * pur.low;
   return (
     <div className="row">
-      <span>Vorkommen:</span>
+      <span>Deposits:</span>
       {count('high')}
       {count('low')}
       <span className="hint">
-        max. {fmt(cap)}/min ({pur.high}/min hoch, {pur.low}/min niedrig je {buildingName(db, recipe.building)})
+        max. {fmt(cap)}/min ({pur.high}/min high, {pur.low}/min low per {buildingName(db, recipe.building)})
       </span>
-      <button onClick={() => setDep(() => undefined)}>unbegrenzt</button>
+      <button onClick={() => setDep(() => undefined)}>unlimited</button>
     </div>
   );
 }
@@ -79,11 +79,11 @@ export function DepositPanel({ db, plan, result, update }: Props) {
   return (
     <details className="panel collapsible" open={limited > 0}>
       <summary>
-        <h2>Rohstoff-Vorkommen{limited > 0 ? ` (${limited} begrenzt)` : ''}</h2>
+        <h2>Resource deposits{limited > 0 ? ` (${limited} limited)` : ''}</h2>
       </summary>
       <p className="hint">
-        Je Vorkommen ein Abbaugerät. Niedrige Reinheit 10/min, hohe 20/min. Ohne Angabe plant der Rechner unbegrenzt viele Geräte ein; begrenzte
-        Vorkommen werden zuerst mit hoher Reinheit belegt, fehlende Mengen erscheinen als Mangel.
+        One extractor per deposit. Low purity 10/min, high 20/min. Without a limit the planner uses as many devices as needed; limited
+        deposits are filled with high purity first, missing amounts show up as a shortage.
       </p>
       {list.map((r) => {
         const item = r.outputs[0].item;
@@ -93,8 +93,8 @@ export function DepositPanel({ db, plan, result, update }: Props) {
             <div className="row">
               <Icon db={db} id={item} size={22} />
               <b>{itemName(db, item)}</b>
-              {used ? <span className="unit">genutzt {fmt(used)}/min</span> : null}
-              {(result?.shortage[item] ?? 0) > 1e-6 && <span className="bad">Mangel {fmt(result!.shortage[item])}/min</span>}
+              {used ? <span className="unit">used {fmt(used)}/min</span> : null}
+              {(result?.shortage[item] ?? 0) > 1e-6 && <span className="bad">shortage {fmt(result!.shortage[item])}/min</span>}
             </div>
             <DepositEditor db={db} plan={plan} update={update} item={item} recipe={r} />
           </div>

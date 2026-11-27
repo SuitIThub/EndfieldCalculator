@@ -32,6 +32,8 @@ export interface Recipe {
   parts?: string[];
   /** Text einer ungeprüften Annahme. */
   assumption?: string;
+  /** Bei forge-field: Feldtyp, Schmieden je Feld, Items im Feld, Umwandlungschance. */
+  forgeField?: { field: 'L' | 'T' | 'E'; forges: number; items: number; p: number };
   /** Bei forge-field: physischer Durchsatz je Feld (Erwartungswerte, pro Minute). */
   forge?: { throughputPerMin: number; convertedPerMin: number; returnPerMin: number };
   /** Bei extraction mit Vorkommen-Reinheit: Rate pro Minute je Stufe. */

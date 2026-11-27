@@ -83,5 +83,5 @@ test('items only producible in another region are flagged', async () => {
   p.region = 'valley4';
   p.targets = [{ item: 'item_copper_enr2_cmpt', rate: 18, mode: 'eq' }];
   const r = await solvePlan(db, p);
-  expect(r.notes.some((n) => n.includes('Pyrrolite') && n.includes('Region'))).toBe(true);
+  expect(r.notes.some((n) => n.includes('Pyrrolite') && n.includes('region'))).toBe(true);
 });

@@ -34,7 +34,7 @@ test('activation chain is a separate production from the main chain', async () =
   const tree = buildTree(r, [GAS], ['item_xiranite_powder']);
   const roots = tree.map((n) => [n.item, n.label ?? 'main']);
   expect(roots).toContainEqual([GAS, 'main']);
-  expect(roots).toContainEqual([GAS, 'Aktivierung']);
+  expect(roots).toContainEqual([GAS, 'Activation']);
   // Am Hauptkettenknoten: genau 90/min Input → 3 Bänder, nicht die ganze Menge beider Ketten.
   const node = tree.find((n) => !n.label)!;
   const u = r.units[node.unit!];
@@ -54,7 +54,7 @@ test('grouped locations share one production; tree shows both with the group mar
   expect(prod.units).toHaveLength(1);
   const tree = buildTree(r, [GAS], ['item_xiranite_powder']);
   const main = tree.find((n) => !n.label)!;
-  const act = tree.find((n) => n.label === 'Aktivierung')!;
+  const act = tree.find((n) => n.label === 'Activation')!;
   expect(main.group).toBe(0);
   expect(act.group).toBe(0);
   expect(main.unit).toBe(act.unit);
@@ -92,6 +92,6 @@ test('recipe choice and fixed count apply per location', async () => {
 });
 
 test('location path is readable', () => {
-  expect(locationPath('T:a>b>c', (s) => s.toUpperCase())).toBe('Ziel › A › B › C');
-  expect(locationPath('A:x', (s) => s)).toBe('Aktivierung › x');
+  expect(locationPath('T:a>b>c', (s) => s.toUpperCase())).toBe('Target › A › B › C');
+  expect(locationPath('A:x', (s) => s)).toBe('Activation › x');
 });

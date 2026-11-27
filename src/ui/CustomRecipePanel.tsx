@@ -45,7 +45,7 @@ export function CustomRecipePanel({ db, plan, update }: Props) {
   return (
     <details className="panel collapsible">
       <summary>
-        <h2>Eigene Rezepte</h2>
+        <h2>Custom recipes</h2>
       </summary>
       {plan.customRecipes.map((r, i) => (
         <div className="row" key={r.id}>
@@ -56,21 +56,21 @@ export function CustomRecipePanel({ db, plan, update }: Props) {
         </div>
       ))}
       {!open ? (
-        <button onClick={() => setOpen(true)}>Rezept hinzufügen</button>
+        <button onClick={() => setOpen(true)}>Add recipe</button>
       ) : (
         <div className="custom">
           <label className="row">
-            Gebäude
-            <input value={draft.building} onChange={(e) => setDraft({ ...draft, building: e.target.value })} placeholder="z. B. Packaging Unit" />
+            Building
+            <input value={draft.building} onChange={(e) => setDraft({ ...draft, building: e.target.value })} placeholder="e.g. Packaging Unit" />
           </label>
           <label className="row">
-            Zyklus
+            Cycle
             <input className="rate" type="number" min={0.1} step="any" value={draft.seconds} onChange={(e) => setDraft({ ...draft, seconds: Number(e.target.value) })} /> s
           </label>
           <label className="row">
-            Umgebung
+            Environment
             <select value={draft.env ?? ''} onChange={(e) => setDraft({ ...draft, env: e.target.value || undefined })}>
-              <option value="">keine</option>
+              <option value="">none</option>
               {Object.values(db.envs).map((e) => (
                 <option key={e.id} value={e.id}>
                   {e.name}
@@ -78,9 +78,9 @@ export function CustomRecipePanel({ db, plan, update }: Props) {
               ))}
             </select>
           </label>
-          <StackEditor db={db} label="Inputs (pro Zyklus)" stacks={draft.inputs} onChange={(inputs) => setDraft({ ...draft, inputs })} />
-          <StackEditor db={db} label="Outputs (pro Zyklus)" stacks={draft.outputs} onChange={(outputs) => setDraft({ ...draft, outputs })} />
-          <StackEditor db={db} label="Aktivierung (pro Minute, je Maschine)" stacks={draft.side ?? []} onChange={(side) => setDraft({ ...draft, side })} />
+          <StackEditor db={db} label="Inputs (per cycle)" stacks={draft.inputs} onChange={(inputs) => setDraft({ ...draft, inputs })} />
+          <StackEditor db={db} label="Outputs (per cycle)" stacks={draft.outputs} onChange={(outputs) => setDraft({ ...draft, outputs })} />
+          <StackEditor db={db} label="Activation (per minute, per machine)" stacks={draft.side ?? []} onChange={(side) => setDraft({ ...draft, side })} />
           <div className="row">
             <button
               disabled={!valid}
@@ -94,9 +94,9 @@ export function CustomRecipePanel({ db, plan, update }: Props) {
                 setOpen(false);
               }}
             >
-              Speichern
+              Save
             </button>
-            <button onClick={() => setOpen(false)}>Abbrechen</button>
+            <button onClick={() => setOpen(false)}>Cancel</button>
           </div>
         </div>
       )}

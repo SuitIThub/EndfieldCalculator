@@ -16,20 +16,20 @@ const E_P: Record<number, number> = { 2: 0.4, 4: 0.8 };
 export function forgeProbability(field: 'L' | 'T' | 'E', forges: number): { p: number; assumption?: string } {
   if (field === 'E') {
     const p = E_P[forges];
-    if (p === undefined) throw new Error('E-Feld: 2 oder 4 Schmieden (1L+1T bzw. 2L+2T)');
-    return { p, assumption: 'E-Feld-Stufen E1 = 1L+1T, E2 = 2L+2T ungeprüft' };
+    if (p === undefined) throw new Error('E field: 2 or 4 forges (1L+1T or 2L+2T)');
+    return { p, assumption: 'E field tiers E1 = 1L+1T, E2 = 2L+2T unverified' };
   }
   const p = LT_P[forges];
-  if (p === undefined) throw new Error('L/T-Feld: 1 bis 4 Schmieden');
+  if (p === undefined) throw new Error('L/T field: 1 to 4 forges');
   return { p };
 }
 
 /** Ein Schmiedenfeld als „Maschine“: pro 10 s werden Items_im_Feld × p umgewandelt (Erwartungswert). */
-export function forgeFieldRecipe(cfg: ForgeFieldCfg, xiragenId = 'xiragen', building = 'Forge of Luminance (Feld)'): Recipe {
+export function forgeFieldRecipe(cfg: ForgeFieldCfg, xiragenId = 'xiragen', building = 'Forge of Luminance (field)'): Recipe {
   const { p, assumption } = forgeProbability(cfg.field, cfg.forgesPerField);
   const items = Math.min(FIELD_MAX_ITEMS, Math.max(0, cfg.itemsInField));
   const perRun = items * p;
-  const notes = [assumption, p < 1 ? 'p < 100 %: Sortierer + Rücklauf mit immer offenem Überlauf nötig; Erwartungswert' : undefined]
+  const notes = [assumption, p < 1 ? 'p < 100 %: sorter + return loop with an always-open overflow required; expected value' : undefined]
     .filter(Boolean)
     .join('; ');
   return {
@@ -40,6 +40,7 @@ export function forgeFieldRecipe(cfg: ForgeFieldCfg, xiragenId = 'xiragen', buil
     outputs: [{ item: cfg.to, count: perRun }],
     side: [{ item: xiragenId, count: FORGE_XIRAGEN_PER_MIN * cfg.forgesPerField }],
     kind: 'forge-field',
+    forgeField: { field: cfg.field, forges: cfg.forgesPerField, items, p },
     // Bänder laufen gerade durchs Feld: 5 Kacheln je Band, 1 Item je Kachel, 30 Items/min je Band.
     forge: {
       throughputPerMin: (items / FIELD_TILES_PER_BELT) * BELT_ITEMS_PER_MIN,

@@ -6338,7 +6338,7 @@
      "count": 1
     }
    ],
-   "assumption": "Nebenprodukt Turbid Lucidolite Gas mit 50 % Chance (Erwartungswert)"
+   "assumption": "By-product Turbid Lucidolite Gas with 50 % chance (expected value)"
   },
   {
    "id": "gas_reactor_1:gas_copper_enr2",

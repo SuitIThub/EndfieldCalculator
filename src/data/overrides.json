@@ -130,7 +130,7 @@
           "count": 6
         }
       ],
-      "assumption": "Hydro Mining Rig: Wasserverbrauch nicht belegt, 6/min angenommen (Mindestzufluss für Flüssigkeits-Anlagen)",
+      "assumption": "Hydro Mining Rig: water consumption not documented, 6/min assumed (minimum inflow for liquid facilities)",
       "source": "Talos Wiki Natural Resources: niedrige Reinheit 10/min, hohe 20/min"
     },
     {

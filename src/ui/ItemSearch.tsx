@@ -11,7 +11,7 @@ interface Props {
 }
 
 /** Suchfeld mit Icon-Vorschlagsliste. */
-export function ItemSearch({ db, placeholder = 'Item suchen …', onPick, only }: Props) {
+export function ItemSearch({ db, placeholder = 'Search item …', onPick, only }: Props) {
   const [q, setQ] = useState('');
   const [open, setOpen] = useState(false);
   const pool = useMemo(() => {
@@ -48,7 +48,7 @@ export function ItemSearch({ db, placeholder = 'Item suchen …', onPick, only }
             >
               {iconUrl(db, i.id) && <img src={iconUrl(db, i.id)} alt="" />}
               <span>{i.name}</span>
-              <small className={`phase phase-${i.phase}`}>{i.phase === 'solid' ? 'fest' : i.phase === 'liquid' ? 'flüssig' : 'Gas'}</small>
+              <small className={`phase phase-${i.phase}`}>{i.phase === 'solid' ? 'solid' : i.phase === 'liquid' ? 'liquid' : 'gas'}</small>
             </li>
           ))}
         </ul>

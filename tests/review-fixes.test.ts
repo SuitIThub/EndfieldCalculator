@@ -48,9 +48,9 @@ test('activation and environment chains appear as extra tree roots', async () =>
   const roots = buildTree(r, ['item_copper_enr2_cmpt']);
   const act = roots.find((n) => n.item === 'item_liquid_xiranite');
   const env = roots.find((n) => n.item === 'item_gas_acid');
-  expect(act?.label).toBe('Aktivierung');
+  expect(act?.label).toBe('Activation');
   expect(act?.kind).toBe('produced');
-  expect(env?.label).toBe('Umgebung');
+  expect(env?.label).toBe('Environment');
   expect(env?.rate).toBeCloseTo(6, 6);
 });
 

@@ -23,7 +23,7 @@ function Stacks({ db, stacks, perMin }: { db: GameDb; stacks: Stack[]; perMin: n
   return (
     <span className="stacks">
       {stacks.map((s) => (
-        <span className="stack" key={s.item} title={`${itemName(db, s.item)}: ${fmt(s.count)} pro Zyklus (${fmt(s.count * perMin)}/min je Maschine)`}>
+        <span className="stack" key={s.item} title={`${itemName(db, s.item)}: ${fmt(s.count)} per cycle (${fmt(s.count * perMin)}/min per machine)`}>
           <Icon db={db} id={s.item} size={22} />
           <small>{fmt(s.count)}</small>
         </span>
@@ -52,9 +52,9 @@ export function RecipeCard({
   const b = recipeBuildingId(recipe);
   const title =
     recipe.kind === 'forge-field'
-      ? `Schmiedenfeld (${recipe.id.replace('forge:', '')})`
+      ? `Forge field (${recipe.id.replace('forge:', '')})`
       : recipe.kind === 'crucible-combo'
-        ? `${buildingName(db, b)} – Kombi`
+        ? `${buildingName(db, b)} – combo`
         : buildingName(db, b);
   return (
     <button type="button" className={`recipe-card ${selected ? 'selected' : ''}`} onClick={onClick} title={title}>
@@ -64,7 +64,7 @@ export function RecipeCard({
       <Stacks db={db} stacks={recipe.outputs} perMin={perMin} />
       <span className="cycle">{fmt(recipe.seconds)} s</span>
       {recipe.env && <EnvBadge db={db} env={recipe.env} />}
-      {active && <span className="active-tag">genutzt</span>}
+      {active && <span className="active-tag">in use</span>}
     </button>
   );
 }
@@ -72,7 +72,7 @@ export function RecipeCard({
 export function EnvBadge({ db, env }: { db: GameDb; env: string }) {
   const def = db.envs[env];
   return (
-    <span className={`env-badge env-${env}`} title={`Muss komplett in einer ${def?.name ?? env} stehen (Gas Dispersing Unit mit ${def ? itemName(db, def.gas) : '?'})`}>
+    <span className={`env-badge env-${env}`} title={`Must be fully inside a ${def?.name ?? env} (Gas Dispersing Unit with ${def ? itemName(db, def.gas) : '?'})`}>
       {def && <Icon db={db} id={def.gas} size={16} />}
       {def?.name ?? env}
     </span>

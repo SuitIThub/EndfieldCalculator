@@ -29,15 +29,15 @@ export function ForgeFieldEditor({ db, plan, result, update, index, showTitle = 
       {showTitle && (
         <div className="row">
           <ItemLabel db={db} id={f.from} /> → <ItemLabel db={db} id={f.to} />
-          <span className="badge">{f.field}-Feld</span>
-          <button className="icon-btn" title="Feld entfernen" onClick={() => update((pl) => (pl.forgeFields.splice(index, 1), pl))}>
+          <span className="badge">{f.field} field</span>
+          <button className="icon-btn" title="Remove field" onClick={() => update((pl) => (pl.forgeFields.splice(index, 1), pl))}>
             ✕
           </button>
         </div>
       )}
       <div className="row">
         <label>
-          Schmieden/Feld{' '}
+          Forges/field{' '}
           <select value={f.forgesPerField} onChange={(e) => set((c) => (c.forgesPerField = Number(e.target.value)))}>
             {forgeOptions(f.field).map((n) => (
               <option key={n} value={n}>
@@ -48,7 +48,7 @@ export function ForgeFieldEditor({ db, plan, result, update, index, showTitle = 
           </select>
         </label>
         <label>
-          Items im Feld{' '}
+          Items in field{' '}
           <input
             className="rate"
             type="number"
@@ -59,7 +59,7 @@ export function ForgeFieldEditor({ db, plan, result, update, index, showTitle = 
           />
         </label>
         <label>
-          Felder{' '}
+          Fields{' '}
           <input
             className="rate"
             type="number"
@@ -77,13 +77,13 @@ export function ForgeFieldEditor({ db, plan, result, update, index, showTitle = 
         </label>
       </div>
       <div className="stats">
-        p = {fmt(p * 100)} % · Kapazität {fmt(perMin)}/min je Feld · Bedarf {fmt(needed)}/min · Felder {m ? `${fmt(m.exact)} → ${m.build}` : '–'} ·{' '}
-        {fmt(f.forgesPerField * FORGE_XIRAGEN_PER_MIN)} Xiragen/min je Feld
-        {short > 1e-6 && <span className="bad"> · Mangel {fmt(short)}/min</span>}
-        {m && f.fixedFields !== undefined && m.build * perMin - needed > 1e-6 && <span className="good"> · Überkapazität {fmt(m.build * perMin - needed)}/min</span>}
+        p = {fmt(p * 100)} % · capacity {fmt(perMin)}/min per field · demand {fmt(needed)}/min · fields {m ? `${fmt(m.exact)} → ${m.build}` : '–'} ·{' '}
+        {fmt(f.forgesPerField * FORGE_XIRAGEN_PER_MIN)} Xiragen/min per field
+        {short > 1e-6 && <span className="bad"> · shortage {fmt(short)}/min</span>}
+        {m && f.fixedFields !== undefined && m.build * perMin - needed > 1e-6 && <span className="good"> · spare capacity {fmt(m.build * perMin - needed)}/min</span>}
       </div>
-      {p < 1 && <p className="hint">p &lt; 100 %: Sortierer + Rücklauf nötig; der Rücklauf braucht einen immer offenen Überlauf (sonst Deadlock).</p>}
-      {assumption && <p className="hint warn">Annahme: {assumption}</p>}
+      {p < 1 && <p className="hint">p &lt; 100 %: sorter + return loop needed; the return loop needs an always-open overflow (otherwise deadlock).</p>}
+      {assumption && <p className="hint warn">Assumption: {assumption}</p>}
     </div>
   );
 }
@@ -95,11 +95,11 @@ export function ForgePanel({ db, plan, result, update }: Props) {
   return (
     <details className="panel collapsible" open={plan.forgeFields.length > 0}>
       <summary>
-        <h2>Schmiede der Leuchtkraft ({plan.forgeFields.length})</h2>
+        <h2>Forge of Luminance ({plan.forgeFields.length})</h2>
       </summary>
       <p className="hint">
-        Alle {FORGE_CYCLE_S} s wird jedes Item im 5×5-Feld mit Chance p umgewandelt. Gerechnet wird mit Erwartungswerten; ein Feld zählt als eine
-        „Maschine“. Je Schmiede {FORGE_XIRAGEN_PER_MIN} Xiragen/min.
+        Every {FORGE_CYCLE_S} s each item in the 5×5 field is converted with chance p. Expected values are used; a field counts as one
+        “machine”. {FORGE_XIRAGEN_PER_MIN} Xiragen/min per forge.
       </p>
       {plan.forgeFields.map((f, i) => (
         <ForgeFieldEditor key={f.id} db={db} plan={plan} result={result} update={update} index={i} />
@@ -112,7 +112,7 @@ export function ForgePanel({ db, plan, result, update }: Props) {
             if (cfg) update((pl) => (pl.forgeFields.push(cfg), pl));
           }}
         >
-          <option value="">Feld hinzufügen …</option>
+          <option value="">Add field …</option>
           {unused.map((c) => (
             <option key={c.to} value={c.to}>
               {c.field}: {itemName(db, c.from)} → {itemName(db, c.to)}

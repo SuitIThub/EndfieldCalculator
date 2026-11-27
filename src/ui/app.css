@@ -635,3 +635,19 @@ details.collapsible[open] > summary::before {
 .badge-surplus {
   color: var(--warn);
 }
+.field-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid #ff9f6b;
+  color: #ff9f6b;
+  background: transparent;
+}
+.field-badge.field-T {
+  border-color: #6bb8ff;
+  color: #6bb8ff;
+}
+.field-badge.field-E {
+  border-color: #c49bff;
+  color: #c49bff;
+}

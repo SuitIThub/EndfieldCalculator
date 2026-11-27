@@ -109,7 +109,7 @@ export function collectGraph(
     if (candidates.length === 0 && !forgeCfg) {
       boundary.add(item);
       if (recipesProducing(db.recipes, item).length > 0) {
-        notes.push(`${db.items[item]?.name ?? item} ist in dieser Region nicht herstellbar und wird als Rohinput gerechnet.`);
+        notes.push(`${db.items[item]?.name ?? item} cannot be produced in this region and is treated as a raw input.`);
       }
       continue;
     }

@@ -1,6 +1,6 @@
 import type { GameDb, Recipe } from '../core/types';
 
-const nf = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 });
+const nf = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 
 export function fmt(n: number | undefined): string {
   if (n === undefined || !Number.isFinite(n)) return '–';

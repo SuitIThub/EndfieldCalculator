@@ -23,7 +23,7 @@ test('S3 L field equals fixture field recipe', () => {
   expect(r.outputs).toEqual(f.outputs);
   expect(r.side).toEqual(f.side);
   expect(r.kind).toBe('forge-field');
-  expect(r.assumption).toMatch(/Rücklauf/);
+  expect(r.assumption).toMatch(/return loop/);
 });
 
 test('overflow loss fraction', () => {
@@ -54,4 +54,9 @@ test('fixed forge field count shows shortage', async () => {
   const r = await solvePlan(fx.db, p);
   expect(r.machines['forge:L'].build).toBe(1);
   expect(r.shortage.l_cuprium ?? 0).toBeGreaterThan(0);
+});
+
+test('forge field recipe carries its field configuration for display', () => {
+  const r = forgeFieldRecipe({ id: 'x', from: 'a', to: 'b', field: 'T', forgesPerField: 3, itemsInField: 20 });
+  expect(r.forgeField).toEqual({ field: 'T', forges: 3, items: 20, p: 0.6 });
 });

@@ -6,8 +6,8 @@ import type { GameDb, RateUnit, Recipe } from './types';
 export const UNIT_LABEL: Record<RateUnit, string> = {
   min: '/min',
   s: '/s',
-  lane: 'Bänder/Rohre',
-  machine: 'Maschinen',
+  lane: 'belts/pipes',
+  machine: 'machines',
 };
 
 /** Output eines Rezepts für ein Item, pro Maschine und Minute. */

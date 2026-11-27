@@ -24,10 +24,10 @@ interface Ctx extends Props {
 
 const KIND_LABEL: Record<TreeNode['kind'], string> = {
   produced: '',
-  raw: 'Rohstoff',
+  raw: 'raw',
   input: 'Input',
-  cycle: '↻ Kreislauf',
-  missing: 'Mangel',
+  cycle: '↻ loop',
+  missing: 'shortage',
   byproduct: '',
 };
 
@@ -46,15 +46,15 @@ export function TreeView({ db, plan, result, update }: Props) {
     [db, result],
   );
 
-  if (plan.targets.length === 0) return <div className="empty">Links ein Zielprodukt hinzufügen.</div>;
-  if (!result) return <div className="empty">Rechne …</div>;
-  if (result.status === 'error') return <div className="empty bad">Fehler: {result.message}</div>;
+  if (plan.targets.length === 0) return <div className="empty">Add a target product on the left.</div>;
+  if (!result) return <div className="empty">Solving …</div>;
+  if (result.status === 'error') return <div className="empty bad">Error: {result.message}</div>;
 
   const ctx: Ctx = { db, plan, result, update, pool, logistics };
   const sections: [string, TreeNode[], string][] = [
     ['', tree.filter((n) => !n.label), ''],
-    ['Aktivierung', tree.filter((n) => n.label === 'Aktivierung'), 'Dauerverbrauch der Maschinen (Xiragen / Liquid Xiranite je gebauter Maschine)'],
-    ['Umgebung', tree.filter((n) => n.label === 'Umgebung'), 'Gas für die Gas Dispersing Units'],
+    ['Activation', tree.filter((n) => n.label === 'Activation'), 'Continuous consumption of the machines (Xiragen / Liquid Xiranite per built machine)'],
+    ['Environment', tree.filter((n) => n.label === 'Environment'), 'Gas for the Gas Dispersing Units'],
   ];
   return (
     <div className="tree">
@@ -90,16 +90,16 @@ function nodeLanes(ctx: Ctx, n: TreeNode): LaneInfo[] {
 function LaneChips({ db, lanes, dir }: { db: GameDb; lanes: LaneInfo[]; dir: LaneInfo['dir'] }) {
   const ls = lanes.filter((l) => l.dir === dir);
   if (ls.length === 0) return null;
-  const label = dir === 'in' ? 'rein' : dir === 'out' ? 'raus' : 'Rücklauf';
+  const label = dir === 'in' ? 'in' : dir === 'out' ? 'out' : 'return';
   return (
     <span className={`lanes lanes-${dir}`}>
       <span className="lanes-label">{label}</span>
       {ls.map((l) => (
-        <span className="lane" key={l.item} title={`${itemName(db, l.item)}: ${fmt(l.rate)}/min auf ${l.lanes} ${l.phase === 'solid' ? 'Band' : 'Rohr'} (${fmt(l.utilization * 100)} %)`}>
+        <span className="lane" key={l.item} title={`${itemName(db, l.item)}: ${fmt(l.rate)}/min on ${l.lanes} ${l.phase === 'solid' ? 'belt' : 'pipe'}${l.lanes > 1 ? 's' : ''} (${fmt(l.utilization * 100)} %)`}>
           <Icon db={db} id={l.item} size={16} />
           {fmt(l.rate)}
           <small>
-            · {l.lanes} {l.phase === 'solid' ? 'Band' : 'Rohr'}
+            · {l.lanes} {l.phase === 'solid' ? 'belt' : 'pipe'}{l.lanes > 1 ? 's' : ''}
           </small>
         </span>
       ))}
@@ -133,7 +133,7 @@ function NodeView({ n, depth, ctx }: { n: TreeNode; depth: number; ctx: Ctx }) {
           {hasChildren ? (open ? '▾' : '▸') : '·'}
         </button>
         {r && u && (
-          <span className="machine-chip" title={`${r.kind === 'forge-field' ? 'Schmiedenfelder' : buildingName(db, r.building)}: exakt ${fmt(u.exact)}, gebaut ${u.build}`}>
+          <span className="machine-chip" title={`${r.kind === 'forge-field' ? 'Forge fields' : buildingName(db, r.building)}: exact ${fmt(u.exact)}, built ${u.build}`}>
             <Icon db={db} id={recipeBuildingId(r)} size={26} />
             <b>{partial ? fmt(n.machines) : u.build}×</b>
           </span>
@@ -142,33 +142,42 @@ function NodeView({ n, depth, ctx }: { n: TreeNode; depth: number; ctx: Ctx }) {
         <span className="node-name">{itemName(db, n.item)}</span>
         <span className="rate-val">{fmt(n.rate)}/min</span>
         {(n.cycle ?? 0) > 1e-6 && (
-          <span className="badge badge-cycle" title="Dieser Anteil fließt im Kreislauf zurück (z. B. Pflanzen für die eigenen Samen)">
-            davon {fmt(n.cycle)}/min im Kreislauf
+          <span className="badge badge-cycle" title="This share flows back in a loop (e.g. plants for their own seeds)">
+            incl. {fmt(n.cycle)}/min in loop
           </span>
         )}
         {(n.surplus ?? 0) > 1e-6 && (
-          <span className="badge badge-surplus" title="Wird mehr hergestellt als gebraucht (ganze Maschinen oder Nebenprodukt-Rezept)">
-            davon {fmt(n.surplus)}/min Überschuss
+          <span className="badge badge-surplus" title="More is produced than needed (whole machines or by-product recipe)">
+            incl. {fmt(n.surplus)}/min surplus
           </span>
         )}
         {n.group !== undefined && (
-          <span className="badge group-badge" style={groupStyle(n.group)} title={`Gemeinsame Produktion mit: ${sharedWith(ctx, n).join('; ') || '–'}`}>
-            ⛓ Gruppe {n.group + 1}
+          <span className="badge group-badge" style={groupStyle(n.group)} title={`Shared production with: ${sharedWith(ctx, n).join('; ') || '–'}`}>
+            ⛓ Group {n.group + 1}
           </span>
         )}
         {r?.env && <EnvBadge db={db} env={r.env} />}
+        {r?.forgeField && (
+          <span
+            className={`badge field-badge field-${r.forgeField.field}`}
+            title={`Forge of Luminance field: ${r.forgeField.forges} forge${r.forgeField.forges > 1 ? 's' : ''}, ${r.forgeField.items} items in the 5×5 field, conversion chance ${fmt(r.forgeField.p * 100)} % per 10 s`}
+          >
+            <Icon db={db} id={recipeBuildingId(r)} size={14} /> {r.forgeField.field} field · {r.forgeField.forges} forge{r.forgeField.forges > 1 ? 's' : ''} ·{' '}
+            {r.forgeField.items} items · p {fmt(r.forgeField.p * 100)} %
+          </span>
+        )}
         {r?.kind === 'extraction' && /:(high|low)$/.test(r.id) && (
-          <span className="badge">{r.id.endsWith(':high') ? 'hohe Reinheit' : 'niedrige Reinheit'} · max. {r.maxMachines}</span>
+          <span className="badge">{r.id.endsWith(':high') ? 'high purity' : 'low purity'} · max. {r.maxMachines}</span>
         )}
         {u &&
           (r?.side ?? []).map((s) => (
-            <span className="badge act-badge" key={s.item} title={`Aktivierung: ${fmt(s.count)}/min ${itemName(db, s.item)} je gebauter Maschine`}>
+            <span className="badge act-badge" key={s.item} title={`Activation: ${fmt(s.count)}/min ${itemName(db, s.item)} per built machine`}>
               ⚡ <Icon db={db} id={s.item} size={14} /> {fmt(s.count * u.build * frac)}/min
             </span>
           ))}
         {n.kind === 'byproduct' && (
-          <span className="badge badge-byproduct" title="Überschuss eines anderen Rezepts wird hier verwendet">
-            ♻ Nebenprodukt {source ? `von ${itemName(db, source.item)}` : 'aus Überschuss'}
+          <span className="badge badge-byproduct" title="Surplus of another recipe is used here">
+            ♻ by-product {source ? `of ${itemName(db, source.item)}` : 'from surplus'}
           </span>
         )}
         {KIND_LABEL[n.kind] && <span className={`badge badge-${n.kind}`}>{KIND_LABEL[n.kind]}</span>}
@@ -180,7 +189,7 @@ function NodeView({ n, depth, ctx }: { n: TreeNode; depth: number; ctx: Ctx }) {
           </span>
         )}
         {n.kind !== 'cycle' && n.prod && (
-          <button className={`cfg-btn ${panel ? 'active' : ''}`} onClick={() => setPanel(!panel)} title="Rezept, Logistik und Einstellungen">
+          <button className={`cfg-btn ${panel ? 'active' : ''}`} onClick={() => setPanel(!panel)} title="Recipe, logistics and settings">
             ⚙
           </button>
         )}
@@ -208,10 +217,10 @@ function GroupEditor({ n, ctx }: { n: TreeNode; ctx: Ctx }) {
   if (others.length === 0) return null;
   return (
     <div className="panel-sec">
-      <h4>Gemeinsame Produktion</h4>
+      <h4>Shared production</h4>
       <p className="hint">
-        {itemName(db, n.item)} wird auch an anderen Stellen gebraucht. Standard: jede Stelle hat eigene Maschinen. Angehakte Stellen laufen zusammen
-        mit dieser in einer Produktion (gemeinsame Maschinen, Rezept und Logistik).
+        {itemName(db, n.item)} is also needed at other places. Default: every place has its own machines. Checked places run together
+        with this one as a single production (shared machines, recipe and logistics).
       </p>
       {others.map(({ loc, shared }) => (
         <label className="check-row" key={loc}>
@@ -222,9 +231,9 @@ function GroupEditor({ n, ctx }: { n: TreeNode; ctx: Ctx }) {
       {prod.group !== undefined && (
         <p className="hint">
           <span className="badge group-badge" style={groupStyle(prod.group)}>
-            ⛓ Gruppe {prod.group + 1}
+            ⛓ Group {prod.group + 1}
           </span>{' '}
-          beliefert {prod.locations.length} Stellen.
+          supplies {prod.locations.length} places.
         </p>
       )}
     </div>
@@ -269,12 +278,12 @@ function NodePanel({ n, ctx, lanes }: { n: TreeNode; ctx: Ctx; lanes: LaneInfo[]
   return (
     <div className="node-panel">
       {prod && prod.locations.length > 1 && (
-        <p className="hint">Einstellungen gelten für die gemeinsame Produktion aller {prod.locations.length} Stellen.</p>
+        <p className="hint">Settings apply to the shared production of all {prod.locations.length} places.</p>
       )}
       {isBoundary && (
         <div className="panel-sec">
           <p>
-            {n.kind === 'input' ? 'Als Input deklariert' : 'Rohstoff'} – {fmt(n.rate)}/min an dieser Stelle, gesamt {fmt(result.rawTotal[n.item] ?? 0)}/min.
+            {n.kind === 'input' ? 'Declared as input' : 'Raw resource'} – {fmt(n.rate)}/min at this place, total {fmt(result.rawTotal[n.item] ?? 0)}/min.
           </p>
           {candidates.length > 0 && (
             <button
@@ -286,29 +295,29 @@ function NodePanel({ n, ctx, lanes }: { n: TreeNode; ctx: Ctx; lanes: LaneInfo[]
                 })
               }
             >
-              Bis zur Rohressource auflösen
+              Resolve down to raw resources
             </button>
           )}
         </div>
       )}
 
-      {n.kind === 'missing' && <p className="bad">Diese Menge fehlt: Kapazität erhöhen oder Inputs freigeben.</p>}
+      {n.kind === 'missing' && <p className="bad">This amount is missing: increase capacity or allow more inputs.</p>}
       {n.kind === 'byproduct' && (
-        <p className="hint">Diese Menge kommt als Nebenprodukt aus einem anderen Rezept und braucht hier keine Maschinen.</p>
+        <p className="hint">This amount comes as a by-product of another recipe and needs no machines here.</p>
       )}
 
       {!isBoundary && (candidates.length > 0 || canForge) && (
         <div className="panel-sec">
-          <h4>Rezept an dieser Stelle</h4>
+          <h4>Recipe at this place</h4>
           <div className="recipe-cards">
             <button
               type="button"
               className={`recipe-card ${!pinned && forgeIdx < 0 ? 'selected' : ''}`}
               onClick={chooseAuto}
-              title="Der Rechner wählt die günstigste Variante (auch produktive Kreisläufe)"
+              title="The planner picks the cheapest variant (including productive loops)"
             >
               <span className="auto-icon">⚖</span>
-              <span>Automatisch – günstigste Variante</span>
+              <span>Automatic – cheapest variant</span>
             </button>
             {r?.kind === 'crucible-combo' && <RecipeCard db={db} recipe={r} active />}
             {candidates.map((c) => (
@@ -324,8 +333,8 @@ function NodePanel({ n, ctx, lanes }: { n: TreeNode; ctx: Ctx; lanes: LaneInfo[]
             {canForge && (
               <button type="button" className={`recipe-card ${forgeIdx >= 0 ? 'selected' : ''}`} onClick={chooseForge}>
                 <Icon db={db} id="item_port_magic_spawner_1" size={30} />
-                <span>Schmiede der Leuchtkraft (Feld, gilt für alle Stellen dieses Items)</span>
-                {prod?.units.some((k) => result.units[k]?.recipe.startsWith('forge:')) && <span className="active-tag">genutzt</span>}
+                <span>Forge of Luminance (field, applies to all places of this item)</span>
+                {prod?.units.some((k) => result.units[k]?.recipe.startsWith('forge:')) && <span className="active-tag">in use</span>}
               </button>
             )}
           </div>
@@ -334,37 +343,37 @@ function NodePanel({ n, ctx, lanes }: { n: TreeNode; ctx: Ctx; lanes: LaneInfo[]
 
       {forgeIdx < 0 && r?.kind === 'forge-field' && (
         <div className="panel-sec">
-          <h4>Schmiedenfeld</h4>
-          <p className="hint">Vom Rechner gewählt: Standardfeld mit 4 Schmieden und vollem Feld. Zum Anpassen das Feld übernehmen.</p>
-          <button onClick={chooseForge}>Feld anpassen</button>
+          <h4>Forge field</h4>
+          <p className="hint">Chosen by the planner: default field with 4 forges and a full field. Adopt the field to adjust it.</p>
+          <button onClick={chooseForge}>Adjust field</button>
         </div>
       )}
 
       {forgeIdx >= 0 && (
         <div className="panel-sec">
-          <h4>Schmiedenfeld</h4>
+          <h4>Forge field</h4>
           <ForgeFieldEditor db={db} plan={plan} result={result} update={update} index={forgeIdx} showTitle={false} />
         </div>
       )}
 
       {r?.kind === 'extraction' && db.recipes[`extract:${n.item}`]?.purity && (
         <div className="panel-sec">
-          <h4>Vorkommen</h4>
+          <h4>Deposits</h4>
           <DepositEditor db={db} plan={plan} update={update} item={n.item} recipe={db.recipes[`extract:${n.item}`]} />
         </div>
       )}
 
       {r && u && (
         <div className="panel-sec">
-          <h4>Maschinen</h4>
+          <h4>Machines</h4>
           <div className="row">
             <span>
-              exakt {fmt(u.exact)} · gebaut <b>{u.build}</b> · Auslastung der letzten {fmt(u.utilizationLast * 100)} %
-              {frac < 1 - 1e-6 && ` · Anteil dieser Stelle ${fmt(n.machines)}`}
+              exact {fmt(u.exact)} · built <b>{u.build}</b> · utilization of the last one {fmt(u.utilizationLast * 100)} %
+              {frac < 1 - 1e-6 && ` · share of this place ${fmt(n.machines)}`}
             </span>
             {r.kind !== 'forge-field' && (
               <label className="fixed">
-                feste Anzahl
+                fixed count
                 <input
                   className="rate"
                   type="number"
@@ -383,31 +392,31 @@ function NodePanel({ n, ctx, lanes }: { n: TreeNode; ctx: Ctx; lanes: LaneInfo[]
               </label>
             )}
             <button
-              title="Dieses Item selbst einführen: Ast wird nicht weiter aufgelöst (gilt für alle Stellen)"
+              title="Supply this item yourself: the branch is not resolved further (applies to all places)"
               onClick={() => update((p) => (p.inputs.some((i) => i.item === n.item) || p.inputs.push({ item: n.item, mode: 'le' }), p))}
             >
-              als Input behandeln
+              treat as input
             </button>
           </div>
           {(r.side ?? []).length > 0 && (
             <p className="hint act">
-              ⚡ Aktivierung:{' '}
+              ⚡ Activation:{' '}
               {(r.side ?? []).map((s) => (
                 <span key={s.item}>
-                  <Icon db={db} id={s.item} size={16} /> {fmt(s.count * u.build)} {itemName(db, s.item)}/min ({fmt(s.count)} je Maschine) – kommt aus dem
-                  Abschnitt „Aktivierung“
+                  <Icon db={db} id={s.item} size={16} /> {fmt(s.count * u.build)} {itemName(db, s.item)}/min ({fmt(s.count)} per machine) – supplied by the
+                  “Activation” section
                 </span>
               ))}
             </p>
           )}
           {r.sideNote && <p className="hint warn">{r.sideNote}</p>}
-          {r.assumption && <p className="hint warn">Annahme: {r.assumption}</p>}
+          {r.assumption && <p className="hint warn">Assumption: {r.assumption}</p>}
         </div>
       )}
 
       {r?.env && (
         <div className="panel-sec">
-          <h4>Umgebung</h4>
+          <h4>Environment</h4>
           <div className="row">
             <EnvBadge db={db} env={r.env} />
             <label>
@@ -422,7 +431,7 @@ function NodePanel({ n, ctx, lanes }: { n: TreeNode; ctx: Ctx; lanes: LaneInfo[]
               />
             </label>
             <span className="hint">
-              {fmt(result.envs[r.env]?.gasPerMin ?? 0)} {itemName(db, db.envs[r.env]?.gas ?? '')}/min · 13×13 je Unit · darin:{' '}
+              {fmt(result.envs[r.env]?.gasPerMin ?? 0)} {itemName(db, db.envs[r.env]?.gas ?? '')}/min · 13×13 per unit · inside:{' '}
               {(result.envs[r.env]?.recipes ?? []).map((id) => buildingName(db, result.recipes[id].building)).join(', ')}
             </span>
           </div>
@@ -433,12 +442,12 @@ function NodePanel({ n, ctx, lanes }: { n: TreeNode; ctx: Ctx; lanes: LaneInfo[]
 
       {lanes.length > 0 && (
         <div className="panel-sec">
-          <h4>Logistik an dieser Stelle{frac < 1 - 1e-6 && u ? ` (Anteil ${fmt(n.machines)} von ${u.build} Maschinen)` : ''}</h4>
+          <h4>Logistics at this place{frac < 1 - 1e-6 && u ? ` (share ${fmt(n.machines)} of ${u.build} machines)` : ''}</h4>
           <table className="logistics">
             <tbody>
               {lanes.map((l) => (
                 <tr key={l.item + l.dir}>
-                  <td>{l.dir === 'in' ? 'rein' : l.dir === 'out' ? 'raus' : '↻ Rücklauf'}</td>
+                  <td>{l.dir === 'in' ? 'in' : l.dir === 'out' ? 'out' : '↻ return'}</td>
                   <td>
                     <span className="item-label">
                       <Icon db={db} id={l.item} size={18} /> {itemName(db, l.item)}
@@ -446,16 +455,16 @@ function NodePanel({ n, ctx, lanes }: { n: TreeNode; ctx: Ctx; lanes: LaneInfo[]
                   </td>
                   <td className="num">{fmt(l.rate)}/min</td>
                   <td className="num">
-                    {l.lanes} {l.phase === 'solid' ? 'Band' : 'Rohr'} ({fmt(l.utilization * 100)} %)
+                    {l.lanes} {l.phase === 'solid' ? 'belt' : 'pipe'}{l.lanes > 1 ? 's' : ''} ({fmt(l.utilization * 100)} %)
                   </td>
-                  <td className="num">{l.splitters ? `${l.splitters} Splitter` : l.mergers ? `${l.mergers} Merger` : ''}</td>
+                  <td className="num">{l.splitters ? `${l.splitters} splitter${l.splitters > 1 ? 's' : ''}` : l.mergers ? `${l.mergers} merger${l.mergers > 1 ? 's' : ''}` : ''}</td>
                 </tr>
               ))}
             </tbody>
           </table>
           {g?.controllers.map((c) => (
             <p className="hint" key={c.item}>
-              Controller ({itemName(db, c.item)}): Abzweig zum Lager/Ziel auf {c.settings.map((s) => `${s}/min`).join(' + ')} stellen
+              Controller ({itemName(db, c.item)}): set the branch to storage/target to {c.settings.map((s) => `${s}/min`).join(' + ')}
               {c.deviation > 0 ? ` (+${fmt(c.deviation)}/min)` : ''}
             </p>
           ))}

@@ -46,7 +46,7 @@ export function crucibleCombos(db: GameDb, recipes: Recipe[]): Recipe[] {
         ...(env ? { env } : {}),
         kind: 'crucible-combo',
         parts: [a.id, b.id],
-        assumption: 'Advanced Crucible: beide Rezepte laufen mit voller Geschwindigkeit parallel',
+        assumption: 'Advanced Crucible: both recipes run in parallel at full speed',
       });
     }
   }

@@ -10,7 +10,7 @@ interface Props {
 }
 
 const REGIONS: { id: Region; name: string }[] = [
-  { id: 'valley4', name: 'Tal IV (Valley IV)' },
+  { id: 'valley4', name: 'Valley IV' },
   { id: 'wuling', name: 'Wuling' },
 ];
 
@@ -20,7 +20,7 @@ export function SettingsPanel({ db, plan, result, update, reset }: Props) {
   return (
     <details className="panel collapsible" open>
       <summary>
-        <h2>Einstellungen</h2>
+        <h2>Settings</h2>
       </summary>
       <label className="row">
         <span>Region</span>
@@ -32,18 +32,18 @@ export function SettingsPanel({ db, plan, result, update, reset }: Props) {
           ))}
         </select>
       </label>
-      {plan.region === 'valley4' && <p className="hint">Tal IV: nur Basis-Anlagen (keine Wuling-Geräte wie Crucible, Transmuter, Schmieden, Gasumgebungen).</p>}
+      {plan.region === 'valley4' && <p className="hint">Valley IV: basic facilities only (no Wuling devices such as crucibles, transmuters, forges, gas environments).</p>}
       <label className="check">
         <input
           type="checkbox"
           checked={plan.useAdvancedCrucible}
           onChange={(e) => update((p) => ((p.useAdvancedCrucible = e.target.checked), p))}
         />
-        <span>Expanded Crucible: zwei Rezepte pro Gerät kombinieren</span>
+        <span>Expanded Crucible: combine two recipes per device</span>
       </label>
 
-      <h3>Gasumgebungen</h3>
-      {envIds.length === 0 && <p className="hint">Keine Umgebung benötigt.</p>}
+      <h3>Gas environments</h3>
+      {envIds.length === 0 && <p className="hint">No environment needed.</p>}
       {envIds.map((e) => (
         <label className="row" key={e}>
           <span>
@@ -60,16 +60,16 @@ export function SettingsPanel({ db, plan, result, update, reset }: Props) {
           <span className="unit">Gas Dispersing Units</span>
         </label>
       ))}
-      <p className="hint">Je Unit 6 Gas/min, Bereich 13×13; Gebäude müssen komplett im Bereich stehen.</p>
+      <p className="hint">6 gas/min per unit, 13×13 area; buildings must be fully inside the area.</p>
 
-      <h3>Rohstoffe</h3>
+      <h3>Raw resources</h3>
       <p className="hint">
-        Erze, Wasser, Säure und Gase werden über Abbaugeräte/Pumpen eingeplant; Items ganz ohne Rezept (z. B. Wood, Milk) musst du selbst liefern.
-        Was du bereits hast, trägst du oben unter „Verfügbare Inputs“ ein.
+        Ores, water, acid and gases are planned with mining rigs/pumps; items without any recipe (e.g. Wood, Milk) you have to supply yourself.
+        Enter what you already have under “Available inputs” above.
       </p>
       <div className="row">
-        <button className="danger" onClick={() => confirm('Plan komplett zurücksetzen?') && reset()}>
-          Plan zurücksetzen
+        <button className="danger" onClick={() => confirm('Reset the whole plan?') && reset()}>
+          Reset plan
         </button>
       </div>
     </details>

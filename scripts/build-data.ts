@@ -63,7 +63,7 @@ async function main() {
     let assumption: string | undefined;
     if (raw.byproduct) {
       outputs.push({ item: raw.byproduct.id, count: (raw.byproduct.count * raw.byproduct.chance) / 100 });
-      assumption = `Nebenprodukt ${names.get(raw.byproduct.id) ?? raw.byproduct.id} mit ${raw.byproduct.chance} % Chance (Erwartungswert)`;
+      assumption = `By-product ${names.get(raw.byproduct.id) ?? raw.byproduct.id} with ${raw.byproduct.chance} % chance (expected value)`;
     }
     const base = `${r.building.replace('item_port_', '')}:${r.outputs.map((o) => o.id.replace('item_', '')).join('+')}`;
     const n = (idCount.get(base) ?? 0) + 1;
