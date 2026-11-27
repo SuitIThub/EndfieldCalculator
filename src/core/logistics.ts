@@ -1,4 +1,4 @@
-import type { GameDb, Phase, Result } from './types';
+import type { GameDb, Phase, Recipe, Result } from './types';
 import { guessPhase } from './fixture';
 
 export interface LaneInfo {
@@ -21,6 +21,8 @@ export interface ControllerHint {
 }
 
 export interface GroupLogistics {
+  unit: string;
+  prod: string;
   recipe: string;
   machines: number;
   lanes: LaneInfo[];
@@ -68,51 +70,60 @@ export function controllerSettings(rate: number): { settings: number[]; deviatio
   return { settings, deviation: Math.round((total - rate) * 1e6) / 1e6 };
 }
 
-/** Bänder/Rohre, Splitter, Merger und Controller-Hinweise je Maschinengruppe. */
-export function groupLogistics(db: GameDb, result: Result): GroupLogistics[] {
+/** Bänder/Rohre einer Maschinengruppe (oder eines Anteils davon) aus ihren Flüssen. */
+export function lanesFor(db: GameDb, recipe: Recipe | undefined, flow: Record<string, number>, machines: number, exact: number, fraction = 1): LaneInfo[] {
   const phaseOf = (id: string): Phase => db.items[id]?.phase ?? guessPhase(id);
-  const groups: GroupLogistics[] = Object.entries(result.flows).map(([rid, flow]) => {
-    const machines = result.machines[rid].build;
-    const lanes: LaneInfo[] = Object.entries(flow)
-      .filter(([, v]) => Math.abs(v) > EPS)
-      .map(([item, v]) => {
-        const phase = phaseOf(item);
-        const rate = Math.abs(v);
-        const cap = laneCapacity(phase);
-        const n = Math.max(1, Math.ceil(rate / cap - EPS));
-        const dir: LaneInfo['dir'] = v < 0 ? 'in' : 'out';
-        return {
-          item,
-          dir,
-          rate,
-          phase,
-          lanes: n,
-          utilization: rate / (n * cap),
-          splitters: dir === 'in' && phase === 'solid' ? splittersFor(machines, n) : 0,
-          mergers: dir === 'out' && phase === 'solid' ? mergersFor(machines, n) : 0,
-        };
-      });
-    const r = result.recipes[rid];
-    if (r?.forge && r.forge.returnPerMin > EPS) {
-      const from = r.inputs[0].item;
-      const rate = r.forge.returnPerMin * result.machines[rid].exact;
-      const n = Math.max(1, Math.ceil(rate / BELT_PER_MIN - EPS));
-      lanes.push({ item: from, dir: 'return', rate, phase: 'solid', lanes: n, utilization: rate / (n * BELT_PER_MIN), splitters: 0, mergers: 0 });
-    }
-    return { recipe: rid, machines, lanes, controllers: [] };
-  });
+  const lanes: LaneInfo[] = Object.entries(flow)
+    .filter(([, v]) => Math.abs(v * fraction) > EPS)
+    .map(([item, v]) => {
+      const phase = phaseOf(item);
+      const rate = Math.abs(v * fraction);
+      const cap = laneCapacity(phase);
+      const n = Math.max(1, Math.ceil(rate / cap - EPS));
+      const dir: LaneInfo['dir'] = v < 0 ? 'in' : 'out';
+      return {
+        item,
+        dir,
+        rate,
+        phase,
+        lanes: n,
+        utilization: rate / (n * cap),
+        splitters: dir === 'in' && phase === 'solid' ? splittersFor(machines, n) : 0,
+        mergers: dir === 'out' && phase === 'solid' ? mergersFor(machines, n) : 0,
+      };
+    });
+  if (recipe?.forge && recipe.forge.returnPerMin > EPS) {
+    const rate = recipe.forge.returnPerMin * exact * fraction;
+    const n = Math.max(1, Math.ceil(rate / BELT_PER_MIN - EPS));
+    lanes.push({ item: recipe.inputs[0].item, dir: 'return', rate, phase: 'solid', lanes: n, utilization: rate / (n * BELT_PER_MIN), splitters: 0, mergers: 0 });
+  }
+  return lanes;
+}
 
-  // Controller: ein festes Item speist Maschinen UND eine unbegrenzte Senke (Ziel/Überschuss/Lager).
+/** Bänder/Rohre, Splitter, Merger und Controller-Hinweise je Maschinengruppe (Rezept an einer Produktion). */
+export function groupLogistics(db: GameDb, result: Result): GroupLogistics[] {
+  const groups: GroupLogistics[] = Object.values(result.units).map((u) => ({
+    unit: u.key,
+    prod: u.prod,
+    recipe: u.recipe,
+    machines: u.build,
+    lanes: lanesFor(db, result.recipes[u.recipe], u.flow, u.build, u.exact),
+    controllers: [],
+  }));
+
+  // Controller: eine Produktion speist Maschinen UND eine unbegrenzte Senke (Ziel/Überschuss).
   // Ohne Begrenzung würde die Senke den Maschinen Material wegnehmen.
+  const seen = new Set<string>();
   for (const g of groups) {
-    for (const lane of g.lanes) {
-      if (lane.dir !== 'out' || lane.phase !== 'solid') continue;
-      const item = lane.item;
-      if (groups.find((x) => x.lanes.some((l) => l.dir === 'out' && l.item === item)) !== g) continue;
-      const consumed = groups.some((x) => x.lanes.some((l) => l.dir === 'in' && l.item === item));
-      const sink = (result.outputs[item] ?? 0) + (result.surplus[item] ?? 0);
-      if (consumed && sink > EPS) g.controllers.push({ item, target: sink, ...controllerSettings(sink) });
-    }
+    const p = result.productions[g.prod];
+    if (!p || seen.has(p.key)) continue;
+    const lane = g.lanes.find((l) => l.dir === 'out' && l.item === p.item);
+    if (!lane || lane.phase !== 'solid') continue;
+    seen.add(p.key);
+    const links = result.links.filter((l) => l.supplier === p.key && l.kind !== 'byproduct');
+    const consumed = links.some((l) => l.kind !== 'target');
+    const sink = links.filter((l) => l.kind === 'target').reduce((a, l) => a + l.rate, 0) + p.surplus;
+    if (consumed && sink > EPS) g.controllers.push({ item: p.item, target: sink, ...controllerSettings(sink) });
   }
   return groups;
 }

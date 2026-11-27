@@ -15,7 +15,7 @@ function all(nodes: TreeNode[]): TreeNode[] {
   return nodes.flatMap((n) => [n, ...all(n.children)]);
 }
 
-test('pure A<->B cycle shows the chain with a cycle marker', async () => {
+test('pure A<->B cycle cannot produce anything: shortage shows at B', async () => {
   const d: GameDb = {
     items: {}, buildings: {}, envs: {}, defaultBoundary: [], recipesByOutput: {},
     recipes: {
@@ -28,7 +28,7 @@ test('pure A<->B cycle shows the chain with a cycle marker', async () => {
   const r = await solvePlan(d, p);
   const nodes = all(buildTree(r, ['A']));
   expect(nodes[0].recipe).toBe('rA');
-  expect(nodes.some((n) => n.kind === 'cycle')).toBe(true);
+  expect(nodes.find((n) => n.item === 'B')?.kind).toBe('missing');
   expect(r.shortage.A ?? 0).toBeCloseTo(0, 6);
 });
 

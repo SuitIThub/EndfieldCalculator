@@ -1,8 +1,8 @@
 import { getHighs } from './highs';
-import { collectGraph, recipeRatesPerMin, type PlanGraph } from './graph';
-import { forgeFieldRecipe, xiragenId } from './forge';
+import { availableRecipes, collectGraph, recipeRatesPerMin, recipesProducing, type PlanGraph } from './graph';
+import { defaultForgeCfg, forgeFieldRecipe, xiragenId } from './forge';
 import { crucibleCombos } from './crucible';
-import type { EnvResult, GameDb, MachineResult, Plan, Recipe, Result } from './types';
+import type { EnvResult, GameDb, LinkResult, Plan, Purpose, Recipe, Result, Target } from './types';
 
 const EPS = 1e-6;
 const DEFAULT_RATE = 30;
@@ -72,8 +72,8 @@ interface Vars {
   env: Map<string, string>;
 }
 
-/** @param relax ganze Maschinenzahlen weglassen (schnelle Vorauswahl der Rezepte). */
-function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default', relax = false): { lp: string; vars: Vars } {
+/** Stufe 1: Items global bilanziert. @param relax ganze Maschinenzahlen weglassen. */
+function buildGlobalLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default', relax = false): { lp: string; vars: Vars } {
   const lp = new LpBuilder();
   const itemIdx = new Map(g.items.map((it, i) => [it, i]));
   const vars: Vars = { x: [], n: [], imp: new Map(), short: new Map(), out: new Map(), sur: new Map(), env: new Map() };
@@ -175,6 +175,7 @@ function buildLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'default',
 }
 
 type Cols = Record<string, { Primal?: number }>;
+type Highs = Awaited<ReturnType<typeof getHighs>>;
 
 export function emptyResult(status: Result['status'], message?: string): Result {
   return {
@@ -196,6 +197,10 @@ export function emptyResult(status: Result['status'], message?: string): Result 
     recipes: {},
     boundary: [],
     notes: [],
+    productions: {},
+    units: {},
+    links: [],
+    locations: {},
   };
 }
 
@@ -204,106 +209,368 @@ function addTo(o: Record<string, number>, k: string, v: number) {
   o[k] = (o[k] ?? 0) + v;
 }
 
-/** Löst einen bereits aufgelösten Graphen. */
-export async function solveGraph(db: GameDb, plan: Plan, g: PlanGraph): Promise<Result> {
-  const highs = await getHighs();
-  const hasT = plan.targets.some((t) => t.rate === undefined);
-  // Begrenzt sind Inputs mit Menge und fest gezählte Maschinen/Felder.
-  const hasBoundedInput =
-    plan.inputs.some((i) => i.rate !== undefined) || Object.keys(plan.fixedMachines).length > 0 || g.recipes.some((r) => r.maxMachines !== undefined);
-  let tMode: 'max' | 'default' = hasT && hasBoundedInput ? 'max' : 'default';
-  const notes: string[] = [...g.notes];
-
-  const run = (graph: PlanGraph, relax: boolean) => {
-    let mode = tMode;
-    let built = buildLp(db, plan, graph, mode, relax);
-    let sol = highs.solve(built.lp, SOLVER_OPTS);
-    if (mode === 'max') {
-      const t = (sol.Columns as Cols).t?.Primal ?? 0;
-      if (sol.Status !== 'Optimal' || t >= T_CAP - 1) {
-        if (!relax) notes.push('Ziele ohne Menge sind durch die angegebenen Inputs nicht begrenzt – Standard 30/min verwendet.');
-        mode = 'default';
-        built = buildLp(db, plan, graph, mode, relax);
-        sol = highs.solve(built.lp, SOLVER_OPTS);
-      }
-    }
-    return { built, sol };
-  };
-
-  // Stufe 1: Gibt es Rezept-Alternativen, wählt ein schnelles Modell ohne ganze Maschinenzahlen
-  // die genutzten Rezepte aus. Stufe 2 rechnet nur mit diesen exakt (ganzzahlig).
-  let g2 = g;
-  const producers = new Map<string, number>();
-  for (const r of g.recipes) for (const o of r.outputs) producers.set(o.item, (producers.get(o.item) ?? 0) + 1);
-  if ([...producers.values()].some((n) => n > 1)) {
-    const pre = run(g, true);
-    if (pre.sol.Status === 'Optimal') {
-      const cols = pre.sol.Columns as Cols;
-      const used = g.recipes.filter((r, ri) => (cols[pre.built.vars.x[ri]]?.Primal ?? 0) > 1e-9 || plan.fixedMachines[r.id] !== undefined);
-      g2 = { ...g, recipes: used, envsUsed: g.envsUsed.filter((e) => used.some((r) => r.env === e)) };
-    }
+function graphFor(db: GameDb, plan: Plan, forced: Record<string, Recipe>): PlanGraph {
+  let g = collectGraph(db, plan, [], forced);
+  if (plan.useAdvancedCrucible) {
+    const combos = crucibleCombos(db, g.recipes);
+    if (combos.length) g = collectGraph(db, plan, combos, forced);
   }
-  const { built, sol } = run(g2, false);
-  if (sol.Status !== 'Optimal') return emptyResult('error', `Solver: ${sol.Status}`);
-
-  const cols = sol.Columns as Cols;
-  const val = (v: string | null | undefined) => (v ? (cols[v]?.Primal ?? 0) : 0);
-  const res = emptyResult('ok');
-  res.notes = [...new Set(notes)];
-  res.boundary = [...g.boundary];
-
-  for (const r of g.recipes) res.recipes[r.id] = r;
-  g2.recipes.forEach((r, ri) => {
-    const x = Math.max(0, val(built.vars.x[ri]));
-    const nVar = built.vars.n[ri];
-    const fixed = plan.fixedMachines[r.id];
-    if (x <= 1e-9 && fixed === undefined) return;
-    const build = nVar ? Math.round(val(nVar)) : Math.ceil(x - EPS);
-    const m: MachineResult = {
-      recipe: r.id,
-      exact: x,
-      build,
-      utilizationLast: build > 0 ? Math.min(1, Math.max(0, x - (build - 1))) : 0,
-    };
-    res.machines[r.id] = m;
-    if (r.kind === 'extraction') {
-      res.extractorsBuild += build;
-      for (const o of r.outputs) addTo(res.extracted, o.item, o.count * (60 / r.seconds) * x);
-    } else res.machinesTotalBuild += build;
-    const flow: Record<string, number> = {};
-    for (const [item, rate] of recipeRatesPerMin(r)) flow[item] = rate * x;
-    res.flows[r.id] = flow;
-    for (const i of r.inputs) if (g.boundary.has(i.item)) addTo(res.raw, i.item, i.count * (60 / r.seconds) * x);
-    for (const s of r.side ?? []) addTo(res.side, s.item, s.count * build);
-    const label = r.kind === 'forge-field' ? `Schmiedenfeld ${db.items[r.outputs[0].item]?.name ?? r.outputs[0].item}` : (db.buildings[r.building]?.name ?? r.building);
-    if (r.sideNote) res.notes.push(`${label}: ${r.sideNote}`);
-    if (r.assumption) res.notes.push(`${label}: Annahme – ${r.assumption}`);
-  });
-
-  for (const e of g2.envsUsed) {
-    if (val(built.vars.env.get(e)) < 0.5) continue;
-    const env = db.envs[e];
-    const units = plan.envUnits[e] ?? 1;
-    const er: EnvResult = {
-      units,
-      gas: env.gas,
-      gasPerMin: units * env.perUnitPerMin,
-      recipes: g2.recipes.filter((r) => r.env === e && res.machines[r.id]).map((r) => r.id),
-    };
-    res.envs[e] = er;
-    addTo(res.envGas, env.gas, er.gasPerMin);
-  }
-
-  for (const [it, v] of built.vars.imp) addTo(res.rawTotal, it, val(v));
-  for (const [it, v] of built.vars.out) addTo(res.outputs, it, val(v));
-  for (const [it, v] of built.vars.sur) addTo(res.surplus, it, val(v));
-  for (const [it, v] of built.vars.short) addTo(res.shortage, it, val(v));
-  return res;
+  return g;
 }
 
-/** Plan → Ergebnis (Maschinen, Inputs, Mangel/Überschuss …). */
+/**
+ * Stufe 1: Ein schnelles Modell über alle Varianten (Items global bilanziert, ohne ganze Maschinenzahlen)
+ * bestimmt, welche Rezepte sich für ein Item lohnen. Stufe 2 baut daraus die Produktionen je Stelle.
+ */
+class RecipeChooser {
+  private map = new Map<string, Recipe[]>();
+  private tried = new Set<string>();
+  constructor(
+    private db: GameDb,
+    private plan: Plan,
+    private forced: Record<string, Recipe>,
+    private highs: Highs,
+  ) {}
+
+  learn(targets: Target[]) {
+    if (targets.length === 0) return;
+    const p: Plan = { ...this.plan, targets };
+    const g = graphFor(this.db, p, this.forced);
+    const { lp, vars } = buildGlobalLp(this.db, p, g, 'default', true);
+    const sol = this.highs.solve(lp, SOLVER_OPTS);
+    if (sol.Status !== 'Optimal') return;
+    const cols = sol.Columns as Cols;
+    const used = g.recipes.map((r, i) => [r, cols[vars.x[i]]?.Primal ?? 0] as const).filter(([, x]) => x > 1e-9);
+    const demand = new Map<string, number>(targets.map((t) => [t.item, 1]));
+    for (const [r, x] of used) {
+      for (const [it, v] of recipeRatesPerMin(r)) if (v < 0) demand.set(it, (demand.get(it) ?? 0) - v * x);
+      for (const s of r.side ?? []) demand.set(s.item, (demand.get(s.item) ?? 0) + s.count);
+      if (r.env && this.db.envs[r.env]) demand.set(this.db.envs[r.env].gas, 1);
+    }
+    const found = new Map<string, Recipe[]>();
+    for (const [r, ] of used) {
+      for (const o of r.outputs) {
+        if (o.item !== r.outputs[0].item && (demand.get(o.item) ?? 0) <= 1e-9) continue;
+        const l = found.get(o.item) ?? [];
+        if (!l.includes(r)) l.push(r);
+        found.set(o.item, l);
+      }
+    }
+    for (const [it, rs] of found) if (!this.map.has(it)) this.map.set(it, rs);
+  }
+
+  get(item: string): Recipe[] {
+    if (!this.map.has(item) && !this.tried.has(item)) {
+      this.tried.add(item);
+      this.learn([{ item, rate: DEFAULT_RATE, mode: 'eq' }]);
+    }
+    return this.map.get(item) ?? [];
+  }
+}
+
+interface NetUnit {
+  key: string;
+  prod: string;
+  recipe: Recipe;
+  rates: Map<string, number>;
+}
+
+interface NetProd {
+  key: string;
+  item: string;
+  purpose: Purpose;
+  locations: string[];
+  group?: number;
+  boundary: boolean;
+  units: NetUnit[];
+  /** Input-Item → liefernde Produktion. */
+  inputs: Map<string, { supplier: string; loc?: string; kind: 'input' | 'cycle' }>;
+}
+
+interface Net {
+  prods: Map<string, NetProd>;
+  locs: Map<string, string>;
+  /** Nebenprodukte: wohin der Überschuss eines Rezepts fließt (Produktion oder 'pool:<item>'). */
+  routes: { unit: NetUnit; item: string; to: string }[];
+  envUsed: string[];
+  targets: Target[];
+  notes: string[];
+}
+
+export const purposeOf = (key: string): Purpose => (key.startsWith('A:') ? 'activation' : key.startsWith('U:') ? 'env' : 'main');
+
+/** Gruppen aus dem Plan: Stelle → Index. */
+export function groupIndex(plan: Plan): Map<string, number> {
+  const m = new Map<string, number>();
+  (plan.groups ?? []).forEach((g, i) => g.forEach((loc) => m.has(loc) || m.set(loc, i)));
+  return m;
+}
+
+/** Produktionen je Stelle aufbauen (gruppierte Stellen teilen sich eine Produktion). */
+function buildNetwork(db: GameDb, plan: Plan, forced: Record<string, Recipe>, chooser: RecipeChooser): Net {
+  const pool = availableRecipes(db, plan);
+  const gidx = groupIndex(plan);
+  const prodKeyOf = (loc: string) => {
+    const gi = gidx.get(loc);
+    return gi === undefined ? loc : plan.groups![gi][0];
+  };
+  const declared = new Set<string>([...plan.boundary, ...plan.inputs.map((i) => i.item)]);
+  const forgeAvailable = !db.buildings.item_port_magic_spawner_1 || (db.buildings.item_port_magic_spawner_1.regions ?? []).includes(plan.region);
+  const net: Net = { prods: new Map(), locs: new Map(), routes: [], envUsed: [], targets: [], notes: [] };
+  const sideItems = new Set<string>();
+
+  const candidatesFor = (pk: string, locs: string[], item: string): Recipe[] => {
+    if (forced[item]) return [forced[item]];
+    const pinId = plan.recipeChoice[pk] ?? locs.map((l) => plan.recipeChoice[l]).find(Boolean) ?? plan.recipeChoice[item];
+    const pinned = pinId ? pool[pinId] : undefined;
+    if (pinned && pinned.outputs.some((o) => o.item === item)) return [pinned];
+    const chosen = chooser.get(item);
+    if (chosen.length) return chosen;
+    const all = recipesProducing(pool, item);
+    const f = forgeAvailable ? defaultForgeCfg(db, item) : null;
+    if (f) all.push(forgeFieldRecipe(f, xiragenId(db)));
+    return all;
+  };
+
+  const visit = (loc: string, item: string, ancestors: Map<string, string>): string => {
+    const pk = prodKeyOf(loc);
+    net.locs.set(loc, pk);
+    const existing = net.prods.get(pk);
+    if (existing) {
+      if (!existing.locations.includes(loc)) existing.locations.push(loc);
+      return pk;
+    }
+    const p: NetProd = { key: pk, item, purpose: purposeOf(pk), locations: [loc], group: gidx.get(loc), boundary: false, units: [], inputs: new Map() };
+    net.prods.set(pk, p);
+    if (declared.has(item)) {
+      p.boundary = true;
+      return pk;
+    }
+    for (const r of candidatesFor(pk, p.locations, item)) {
+      const rates = recipeRatesPerMin(r);
+      if ((rates.get(item) ?? 0) > EPS) p.units.push({ key: `${pk}|${r.id}`, prod: pk, recipe: r, rates });
+    }
+    if (p.units.length === 0) {
+      p.boundary = true;
+      if (recipesProducing(db.recipes, item).length > 0) {
+        net.notes.push(`${db.items[item]?.name ?? item} ist in dieser Region nicht herstellbar und wird als Rohinput gerechnet.`);
+      }
+      return pk;
+    }
+    const anc = new Map(ancestors).set(item, pk);
+    for (const u of p.units) {
+      for (const [it, v] of u.rates) {
+        if (v >= -EPS || p.inputs.has(it)) continue;
+        const a = anc.get(it);
+        p.inputs.set(it, a ? { supplier: a, kind: 'cycle' } : { supplier: '', loc: `${pk}>${it}`, kind: 'input' });
+      }
+      for (const s of u.recipe.side ?? []) sideItems.add(s.item);
+      if (u.recipe.env && db.envs[u.recipe.env] && !net.envUsed.includes(u.recipe.env)) net.envUsed.push(u.recipe.env);
+    }
+    for (const [it, link] of p.inputs) if (link.kind === 'input') link.supplier = visit(link.loc!, it, anc);
+    for (const u of p.units) {
+      for (const [it, v] of u.rates) {
+        if (v <= EPS || it === item) continue;
+        net.routes.push({ unit: u, item: it, to: p.inputs.get(it)?.supplier ?? anc.get(it) ?? `pool:${it}` });
+      }
+    }
+    return pk;
+  };
+
+  const seen = new Set<string>();
+  for (const t of plan.targets) {
+    if (seen.has(t.item)) continue;
+    seen.add(t.item);
+    net.targets.push(t);
+    visit(`T:${t.item}`, t.item, new Map());
+  }
+  // Aktivierung und Umgebungsgas: eigene Produktionen, bis nichts Neues mehr dazukommt.
+  const done = new Set<string>();
+  for (let changed = true; changed; ) {
+    changed = false;
+    for (const it of [...sideItems]) {
+      if (done.has(`A:${it}`)) continue;
+      done.add(`A:${it}`);
+      visit(`A:${it}`, it, new Map());
+      changed = true;
+    }
+    for (const e of [...net.envUsed]) {
+      const gas = db.envs[e].gas;
+      if (done.has(`U:${gas}`)) continue;
+      done.add(`U:${gas}`);
+      visit(`U:${gas}`, gas, new Map());
+      changed = true;
+    }
+  }
+  return net;
+}
+
+interface NetVars {
+  x: string[];
+  n: (string | null)[];
+  units: NetUnit[];
+  prods: NetProd[];
+  short: string[];
+  sur: string[];
+  imp: (string | null)[];
+  draw: (string | null)[];
+  poolSur: Map<string, string>;
+  out: Map<string, string>;
+  env: Map<string, string>;
+}
+
+function fixedFor(plan: Plan, u: NetUnit): number | undefined {
+  return plan.fixedMachines[u.key];
+}
+
+function buildNetLp(db: GameDb, plan: Plan, net: Net, tMode: 'max' | 'default'): { lp: string; vars: NetVars } {
+  const lp = new LpBuilder();
+  const prods = [...net.prods.values()];
+  const pIdx = new Map(prods.map((p, i) => [p.key, i]));
+  const units = prods.flatMap((p) => p.units);
+  const vars: NetVars = { x: [], n: [], units, prods, short: [], sur: [], imp: [], draw: [], poolSur: new Map(), out: new Map(), env: new Map() };
+  const bal = prods.map(() => new Map<string, number>());
+  const poolBal = new Map<string, Map<string, number>>();
+  const balOf = (key: string): Map<string, number> => {
+    if (key.startsWith('pool:')) {
+      const it = key.slice(5);
+      if (!poolBal.has(it)) poolBal.set(it, new Map());
+      return poolBal.get(it)!;
+    }
+    return bal[pIdx.get(key)!];
+  };
+  const prodAt = (loc: string) => net.locs.get(loc)!;
+
+  net.envUsed.forEach((e, k) => {
+    const env = db.envs[e];
+    const units = plan.envUnits[e] ?? 1;
+    const y = `env${k}`;
+    vars.env.set(e, y);
+    lp.integer(y);
+    lp.bound(y, 0, units > 0 ? 1 : 0);
+    addTerm(balOf(prodAt(`U:${env.gas}`)), y, -units * env.perUnitPerMin);
+  });
+
+  // Rezept-weite Vorgaben (feste Gesamtzahl, begrenzte Vorkommen) gelten über alle Stellen.
+  const byRecipe = new Map<string, number[]>();
+  units.forEach((u, ui) => {
+    const r = u.recipe;
+    const p = net.prods.get(u.prod)!;
+    const x = `x${ui}`;
+    vars.x.push(x);
+    lp.addObj(x, 1 + (db.recipePenalty?.[r.building] ?? 0));
+    const y = r.env ? vars.env.get(r.env) : undefined;
+    if (y) lp.addRow(`envlink${ui}`, new Map([[x, 1], [y, -ENV_BIG]]), '<=', 0);
+    const fixed = fixedFor(plan, u);
+    const needsInt = (r.side?.length ?? 0) > 0 || !!r.env || fixed !== undefined || plan.fixedMachines[r.id] !== undefined || r.maxMachines !== undefined;
+    let n: string | null = null;
+    if (needsInt) {
+      n = `n${ui}`;
+      lp.integer(n);
+      lp.addObj(n, 1);
+      lp.addRow(`ceil${ui}`, new Map([[n, 1], [x, -1]]), '>=', -EPS);
+      if (fixed !== undefined) {
+        lp.bound(x, 0, fixed);
+        lp.bound(n, fixed, fixed);
+      }
+    }
+    vars.n.push(n);
+    if (!byRecipe.has(r.id)) byRecipe.set(r.id, []);
+    byRecipe.get(r.id)!.push(ui);
+    for (const [it, v] of u.rates) {
+      if (it === p.item) addTerm(bal[pIdx.get(p.key)!], x, v);
+      else if (v < 0) addTerm(balOf(p.inputs.get(it)!.supplier), x, v);
+    }
+    for (const s of r.side ?? []) if (n) addTerm(balOf(prodAt(`A:${s.item}`)), n, -s.count);
+  });
+  for (const rt of net.routes) {
+    const ui = units.indexOf(rt.unit);
+    addTerm(balOf(rt.to), vars.x[ui], rt.unit.rates.get(rt.item)!);
+  }
+  for (const [rid, uis] of byRecipe) {
+    const r = units[uis[0]].recipe;
+    const fixed = plan.fixedMachines[rid];
+    if (fixed !== undefined) {
+      lp.addRow(`fxx_${uis[0]}`, new Map(uis.map((i) => [vars.x[i], 1])), '<=', fixed);
+      lp.addRow(`fxn_${uis[0]}`, new Map(uis.map((i) => [vars.n[i]!, 1])), '=', fixed);
+    }
+    if (r.maxMachines !== undefined) {
+      lp.addRow(`max_${uis[0]}`, new Map(uis.map((i) => [vars.n[i]!, 1])), '<=', r.maxMachines);
+      lp.addRow(`maxx_${uis[0]}`, new Map(uis.map((i) => [vars.x[i], 1])), '<=', r.maxMachines);
+    }
+  }
+
+  const bottleneck = new Set<string>(plan.inputs.filter((i) => i.rate !== undefined).map((i) => i.item));
+  for (const u of units) {
+    if (fixedFor(plan, u) !== undefined || plan.fixedMachines[u.recipe.id] !== undefined || u.recipe.maxMachines !== undefined) {
+      for (const o of u.recipe.outputs) bottleneck.add(o.item);
+    }
+  }
+  const targetItems = new Set(net.targets.map((t) => t.item));
+
+  prods.forEach((p, pi) => {
+    const b = bal[pi];
+    let imp: string | null = null;
+    if (p.boundary) {
+      imp = `imp${pi}`;
+      addTerm(b, imp, 1);
+      lp.addObj(imp, 1);
+    }
+    vars.imp.push(imp);
+    let draw: string | null = null;
+    if (poolBal.has(p.item)) {
+      draw = `draw${pi}`;
+      addTerm(b, draw, 1);
+      addTerm(poolBal.get(p.item)!, draw, -1);
+    }
+    vars.draw.push(draw);
+    const s = `short${pi}`;
+    vars.short.push(s);
+    addTerm(b, s, 1);
+    lp.addObj(s, bottleneck.has(p.item) ? W_SHORT : targetItems.has(p.item) ? W_SHORT_TARGET : W_SHORT_FALLBACK);
+    const su = `sur${pi}`;
+    vars.sur.push(su);
+    addTerm(b, su, -1);
+    lp.addObj(su, 0.01);
+  });
+  let k = 0;
+  for (const [it, b] of poolBal) {
+    const v = `psur${k++}`;
+    vars.poolSur.set(it, v);
+    addTerm(b, v, -1);
+    lp.addObj(v, 0.01);
+  }
+
+  const hasT = net.targets.some((t) => t.rate === undefined);
+  if (hasT && tMode === 'max') {
+    lp.addObj('t', -W_T);
+    lp.bound('t', 0, T_CAP);
+  }
+  net.targets.forEach((t, ti) => {
+    const o = `out${ti}`;
+    vars.out.set(t.item, o);
+    addTerm(bal[pIdx.get(prodAt(`T:${t.item}`))!], o, -1);
+    if (t.rate !== undefined) lp.addRow(`tgt${ti}`, new Map([[o, 1]]), t.mode === 'ge' ? '>=' : '=', t.rate);
+    else if (tMode === 'max') lp.addRow(`tgt${ti}`, new Map([[o, 1], ['t', -1]]), '=', 0);
+    else lp.addRow(`tgt${ti}`, new Map([[o, 1]]), '=', DEFAULT_RATE);
+  });
+
+  plan.inputs.forEach((inp, ii) => {
+    if (inp.rate === undefined) return;
+    const terms = new Map<string, number>();
+    prods.forEach((p, pi) => p.item === inp.item && vars.imp[pi] && terms.set(vars.imp[pi]!, 1));
+    lp.addRow(`in${ii}`, terms, inp.mode === 'eq' ? '=' : '<=', inp.rate);
+  });
+
+  bal.forEach((b, pi) => lp.addRow(`bal${pi}`, b, '=', 0));
+  [...poolBal.values()].forEach((b, i) => lp.addRow(`pool${i}`, b, '=', 0));
+  return { lp: lp.toString(), vars };
+}
+
+/** Plan → Ergebnis (Produktionen je Stelle, Maschinen, Inputs, Mangel/Überschuss …). */
 export async function solvePlan(db: GameDb, plan: Plan): Promise<Result> {
   if (plan.targets.length === 0) return emptyResult('ok');
+  const highs = await getHighs();
   const forced: Record<string, Recipe> = {};
   const fixedMachines = { ...plan.fixedMachines };
   for (const cfg of plan.forgeFields) {
@@ -312,10 +579,152 @@ export async function solvePlan(db: GameDb, plan: Plan): Promise<Result> {
     if (cfg.fixedFields !== undefined) fixedMachines[r.id] = cfg.fixedFields;
   }
   const effPlan: Plan = { ...plan, fixedMachines };
-  let g = collectGraph(db, effPlan, [], forced);
-  if (plan.useAdvancedCrucible) {
-    const combos = crucibleCombos(db, g.recipes);
-    if (combos.length) g = collectGraph(db, effPlan, combos, forced);
+  const chooser = new RecipeChooser(db, effPlan, forced, highs);
+  chooser.learn(effPlan.targets);
+  const net = buildNetwork(db, effPlan, forced, chooser);
+
+  const hasT = net.targets.some((t) => t.rate === undefined);
+  const units = [...net.prods.values()].flatMap((p) => p.units);
+  const hasBounded =
+    plan.inputs.some((i) => i.rate !== undefined) || Object.keys(fixedMachines).length > 0 || units.some((u) => u.recipe.maxMachines !== undefined);
+  const notes: string[] = [...net.notes];
+  let mode: 'max' | 'default' = hasT && hasBounded ? 'max' : 'default';
+  let built = buildNetLp(db, effPlan, net, mode);
+  let sol = highs.solve(built.lp, SOLVER_OPTS);
+  if (mode === 'max') {
+    const t = (sol.Columns as Cols).t?.Primal ?? 0;
+    if (sol.Status !== 'Optimal' || t >= T_CAP - 1) {
+      notes.push('Ziele ohne Menge sind durch die angegebenen Inputs nicht begrenzt – Standard 30/min verwendet.');
+      mode = 'default';
+      built = buildNetLp(db, effPlan, net, mode);
+      sol = highs.solve(built.lp, SOLVER_OPTS);
+    }
   }
-  return solveGraph(db, effPlan, g);
+  if (sol.Status !== 'Optimal') return emptyResult('error', `Solver: ${sol.Status}`);
+  return assemble(db, effPlan, net, built.vars, sol.Columns as Cols, notes);
+}
+
+function assemble(db: GameDb, plan: Plan, net: Net, vars: NetVars, cols: Cols, notes: string[]): Result {
+  const val = (v: string | null | undefined) => (v ? (cols[v]?.Primal ?? 0) : 0);
+  const res = emptyResult('ok');
+  const prodAt = (loc: string) => net.locs.get(loc)!;
+  for (const [loc, pk] of net.locs) res.locations[loc] = pk;
+
+  const xs = vars.units.map((_, ui) => Math.max(0, val(vars.x[ui])));
+  const builds = vars.units.map((u, ui) => (vars.n[ui] ? Math.round(val(vars.n[ui])) : Math.ceil(xs[ui] - EPS)));
+  const active = (ui: number) => xs[ui] > 1e-9 || builds[ui] > 0;
+
+  vars.prods.forEach((p, pi) => {
+    res.productions[p.key] = {
+      key: p.key,
+      item: p.item,
+      purpose: p.purpose,
+      locations: [...p.locations],
+      ...(p.group !== undefined ? { group: p.group } : {}),
+      boundary: p.boundary,
+      units: [],
+      produced: 0,
+      imported: Math.max(0, val(vars.imp[pi])),
+      inflow: 0,
+      fromPool: Math.max(0, val(vars.draw[pi])),
+      shortage: Math.max(0, val(vars.short[pi])),
+      surplus: Math.max(0, val(vars.sur[pi])),
+      demand: 0,
+    };
+    if (p.boundary) res.boundary.includes(p.item) || res.boundary.push(p.item);
+  });
+
+  const link = (l: LinkResult) => {
+    if (l.rate <= EPS) return;
+    res.links.push(l);
+    if (res.productions[l.supplier] && l.kind !== 'byproduct') res.productions[l.supplier].demand += l.rate;
+  };
+  const inputAgg = new Map<string, LinkResult>();
+  const sideAgg = new Map<string, LinkResult>();
+
+  vars.units.forEach((u, ui) => {
+    if (!active(ui)) return;
+    const r = u.recipe;
+    const x = xs[ui];
+    const build = builds[ui];
+    const p = net.prods.get(u.prod)!;
+    const flow: Record<string, number> = {};
+    for (const [it, v] of u.rates) flow[it] = v * x;
+    const utilizationLast = build > 0 ? Math.min(1, Math.max(0, x - (build - 1))) : 0;
+    res.units[u.key] = { key: u.key, prod: u.prod, recipe: r.id, exact: x, build, utilizationLast, flow };
+    res.productions[u.prod].units.push(u.key);
+    res.productions[u.prod].produced += flow[p.item] ?? 0;
+    res.recipes[r.id] = r;
+    const m = (res.machines[r.id] ??= { recipe: r.id, exact: 0, build: 0, utilizationLast: 0 });
+    m.exact += x;
+    m.build += build;
+    const f = (res.flows[r.id] ??= {});
+    for (const [it, v] of Object.entries(flow)) f[it] = (f[it] ?? 0) + v;
+    if (r.kind === 'extraction') {
+      res.extractorsBuild += build;
+      addTo(res.extracted, p.item, flow[p.item]);
+    } else res.machinesTotalBuild += build;
+    for (const [it, v] of u.rates) {
+      if (v >= 0 || it === p.item) continue;
+      const inp = p.inputs.get(it)!;
+      if (net.prods.get(inp.supplier)?.boundary) addTo(res.raw, it, -v * x);
+      const key = `${p.key}\u0000${it}`;
+      const l = inputAgg.get(key) ?? { consumer: p.key, item: it, supplier: inp.supplier, ...(inp.loc ? { loc: inp.loc } : {}), rate: 0, kind: inp.kind };
+      l.rate += -v * x;
+      inputAgg.set(key, l);
+    }
+    for (const s of r.side ?? []) {
+      addTo(res.side, s.item, s.count * build);
+      const key = `${p.key}\u0000${s.item}`;
+      const loc = `A:${s.item}`;
+      const l = sideAgg.get(key) ?? { consumer: p.key, item: s.item, supplier: prodAt(loc), loc, rate: 0, kind: 'side' as const };
+      l.rate += s.count * build;
+      sideAgg.set(key, l);
+    }
+    const label = r.kind === 'forge-field' ? `Schmiedenfeld ${db.items[r.outputs[0].item]?.name ?? r.outputs[0].item}` : (db.buildings[r.building]?.name ?? r.building);
+    if (r.sideNote) notes.push(`${label}: ${r.sideNote}`);
+    if (r.assumption) notes.push(`${label}: Annahme – ${r.assumption}`);
+  });
+  for (const m of Object.values(res.machines)) m.utilizationLast = m.build > 0 ? Math.min(1, Math.max(0, m.exact - (m.build - 1))) : 0;
+  inputAgg.forEach(link);
+  sideAgg.forEach(link);
+
+  for (const rt of net.routes) {
+    const ui = vars.units.indexOf(rt.unit);
+    const rate = rt.unit.rates.get(rt.item)! * xs[ui];
+    if (rate <= EPS) continue;
+    if (res.productions[rt.to]) res.productions[rt.to].inflow += rate;
+    res.links.push({ consumer: rt.to, item: rt.item, supplier: rt.unit.prod, rate, kind: 'byproduct' });
+  }
+
+  net.envUsed.forEach((e) => {
+    if (val(vars.env.get(e)) < 0.5) return;
+    const env = db.envs[e];
+    const units = plan.envUnits[e] ?? 1;
+    const er: EnvResult = {
+      units,
+      gas: env.gas,
+      gasPerMin: units * env.perUnitPerMin,
+      recipes: [...new Set(vars.units.filter((u, ui) => u.recipe.env === e && active(ui)).map((u) => u.recipe.id))],
+    };
+    res.envs[e] = er;
+    addTo(res.envGas, env.gas, er.gasPerMin);
+    const loc = `U:${env.gas}`;
+    link({ consumer: `env:${e}`, item: env.gas, supplier: prodAt(loc), loc, rate: er.gasPerMin, kind: 'env' });
+  });
+
+  for (const t of net.targets) {
+    const v = Math.max(0, val(vars.out.get(t.item)));
+    addTo(res.outputs, t.item, v);
+    const loc = `T:${t.item}`;
+    link({ consumer: loc, item: t.item, supplier: prodAt(loc), loc, rate: v, kind: 'target' });
+  }
+  vars.prods.forEach((p, pi) => {
+    addTo(res.rawTotal, p.item, val(vars.imp[pi]));
+    addTo(res.surplus, p.item, val(vars.sur[pi]));
+    addTo(res.shortage, p.item, val(vars.short[pi]));
+  });
+  for (const [it, v] of vars.poolSur) addTo(res.surplus, it, val(v));
+  res.notes = [...new Set(notes)];
+  return res;
 }

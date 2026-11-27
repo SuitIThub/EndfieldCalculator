@@ -1,13 +1,28 @@
-import type { Result } from './types';
+import type { LinkResult, Result } from './types';
+
+export type Section = 'main' | 'activation' | 'env';
 
 export interface TreeNode {
   item: string;
   /** Bedarf an dieser Stelle, pro Minute. */
   rate: number;
+  /** Rezept-ID (bei 'produced'). */
   recipe?: string;
+  /** Maschinengruppe (Unit-Key) bei 'produced'. */
+  unit?: string;
+  /** Produktion, die diese Stelle beliefert. */
+  prod?: string;
+  /** Stelle im Baum (Location-Key); Konfiguration hängt an der Produktion dieser Stelle. */
+  loc?: string;
   /** Anteilige Maschinenzahl für diesen Ast. */
   machines?: number;
-  kind: 'produced' | 'raw' | 'input' | 'cycle' | 'missing';
+  /** Anteil an der Maschinengruppe (0..1), für anteilige Logistik und Aktivierung. */
+  fraction?: number;
+  kind: 'produced' | 'raw' | 'input' | 'cycle' | 'missing' | 'byproduct';
+  /** Bei 'byproduct': liefernde Produktion oder 'pool'. */
+  source?: string;
+  /** Gruppen-Index (plan.groups), wenn die Produktion mit anderen Stellen geteilt wird. */
+  group?: number;
   children: TreeNode[];
   /** Zusatzwurzel: Kette, die nur Aktivierung oder Umgebungsgas versorgt. */
   label?: 'Aktivierung' | 'Umgebung';
@@ -15,48 +30,70 @@ export interface TreeNode {
 
 const EPS = 1e-9;
 
-/** Ergebnis → Produktionsbaum ab den Zielen; Kreisläufe enden als 'cycle'-Knoten. */
+/** Ergebnis → Produktionsbaum je Stelle; Kreisläufe enden als 'cycle'-Knoten. */
 export function buildTree(result: Result, targets: string[], declaredInputs: string[] = []): TreeNode[] {
-  const boundary = new Set(result.boundary);
   const declared = new Set(declaredInputs);
+  const inputs = new Map<string, LinkResult[]>();
+  const inflows = new Map<string, LinkResult[]>();
+  const locRate = new Map<string, number>();
+  for (const l of result.links) {
+    if (l.kind === 'input' || l.kind === 'cycle') (inputs.get(l.consumer) ?? inputs.set(l.consumer, []).get(l.consumer)!).push(l);
+    if (l.kind === 'byproduct') (inflows.get(l.consumer) ?? inflows.set(l.consumer, []).get(l.consumer)!).push(l);
+    if (l.loc) locRate.set(l.loc, (locRate.get(l.loc) ?? 0) + l.rate);
+  }
 
-  const producers = (item: string) =>
-    Object.entries(result.flows).filter(([, f]) => (f[item] ?? 0) > EPS);
-
-  const expand = (item: string, rate: number, path: Set<string>): TreeNode[] => {
-    if (path.has(item)) return [{ item, rate, kind: 'cycle', children: [] }];
-    if (boundary.has(item)) return [{ item, rate, kind: declared.has(item) ? 'input' : 'raw', children: [] }];
-    const prods = producers(item);
-    const total = prods.reduce((a, [, f]) => a + f[item], 0);
-    const short = result.shortage[item] ?? 0;
-    if (total <= EPS) {
-      // Aktives Rezept ohne Durchsatz (z. B. geschlossener Kreislauf): Kette trotzdem zeigen.
-      const r = Object.values(result.recipes).find((x) => x.outputs.some((o) => o.item === item));
-      const out = r?.outputs.find((o) => o.item === item);
-      if (!r || !out) return [{ item, rate, kind: 'missing', children: [] }];
-      const next = new Set(path).add(item);
-      const children = r.inputs.flatMap((i) => expand(i.item, (rate * i.count) / out.count, next));
-      return [{ item, rate, recipe: r.id, machines: 0, kind: 'missing', children }];
+  const expand = (loc: string | undefined, pk: string, item: string, rate: number, path: Set<string>): TreeNode[] => {
+    const P = result.productions[pk];
+    const base = { item, rate, prod: pk, ...(loc ? { loc } : {}), ...(P?.group !== undefined ? { group: P.group } : {}) };
+    if (!P) return [{ ...base, kind: 'missing', children: [] }];
+    if (path.has(pk)) return [{ ...base, kind: 'cycle', children: [] }];
+    const supply = P.produced + P.imported + P.inflow + P.fromPool + P.shortage;
+    const part = (v: number) => (supply > EPS ? (rate * v) / supply : 0);
+    const next = new Set(path).add(pk);
+    const nodes: TreeNode[] = [];
+    if (P.boundary) {
+      const imp = supply > EPS ? part(P.imported) : rate;
+      if (imp > EPS || supply <= EPS) nodes.push({ ...base, rate: imp, kind: declared.has(item) ? 'input' : 'raw', children: [] });
     }
-    // Versorgung = Produktion + Mangel; der Mangelanteil wird als eigener Knoten gezeigt.
-    const supply = total + short;
-    const next = new Set(path).add(item);
-    const missing: TreeNode[] = short > EPS ? [{ item, rate: (rate * short) / supply, kind: 'missing', children: [] }] : [];
-    return [...prods.map(([rid, f]): TreeNode => {
-      const share = (rate * f[item]) / supply;
-      const scale = share / f[item];
-      const children = Object.entries(f)
-        .filter(([, v]) => v < -EPS)
-        .flatMap(([inp, v]) => expand(inp, -v * scale, next));
-      return { item, rate: share, recipe: rid, machines: result.machines[rid].exact * scale, kind: 'produced', children };
-    }), ...missing];
+    for (const uk of P.units) {
+      const u = result.units[uk];
+      const out = u.flow[item] ?? 0;
+      if (out <= EPS) continue;
+      const share = part(out);
+      const scale = share / out;
+      const children = (inputs.get(pk) ?? [])
+        .filter((l) => (u.flow[l.item] ?? 0) < -EPS)
+        .flatMap((l) => expand(l.loc, l.supplier, l.item, -u.flow[l.item] * scale, next));
+      nodes.push({ ...base, rate: share, recipe: u.recipe, unit: uk, machines: u.exact * scale, fraction: scale, kind: 'produced', children });
+    }
+    if (!P.boundary && P.units.length === 0 && P.shortage <= EPS) nodes.push({ ...base, kind: 'missing', children: [] });
+    for (const l of inflows.get(pk) ?? []) {
+      const v = part(l.rate);
+      if (v > EPS) nodes.push({ ...base, rate: v, kind: 'byproduct', source: l.supplier, children: [] });
+    }
+    if (P.fromPool > EPS) nodes.push({ ...base, rate: part(P.fromPool), kind: 'byproduct', source: 'pool', children: [] });
+    if (P.shortage > EPS) nodes.push({ ...base, rate: part(P.shortage), kind: 'missing', children: [] });
+    return nodes;
   };
 
-  const roots = targets.flatMap((t) => expand(t, result.outputs[t] ?? 0, new Set()));
-  // In der Kette hergestellte Aktivierungs- und Umgebungsgüter als eigene Wurzeln zeigen.
-  const extra = (o: Record<string, number>, label: 'Aktivierung' | 'Umgebung') =>
-    Object.entries(o)
-      .filter(([item, v]) => v > EPS && !boundary.has(item))
-      .flatMap(([item, v]) => expand(item, v, new Set()).map((n) => ({ ...n, label })));
-  return [...roots, ...extra(result.side, 'Aktivierung'), ...extra(result.envGas, 'Umgebung')];
+  const root = (loc: string, item: string, label?: TreeNode['label']) => {
+    const pk = result.locations[loc];
+    if (!pk) return [];
+    const rate = locRate.get(loc) ?? 0;
+    return expand(loc, pk, item, rate, new Set()).map((n) => (label ? { ...n, label } : n));
+  };
+  const extra = (prefix: string, label: TreeNode['label']) =>
+    Object.keys(result.locations)
+      .filter((loc) => loc.startsWith(prefix) && !loc.includes('>') && (locRate.get(loc) ?? 0) > EPS)
+      .sort()
+      .flatMap((loc) => root(loc, result.productions[result.locations[loc]].item, label));
+  return [...targets.flatMap((t) => root(`T:${t}`, t)), ...extra('A:', 'Aktivierung'), ...extra('U:', 'Umgebung')];
+}
+
+/** Lesbarer Pfad einer Stelle, z. B. „Ziel › Pyrrolite › Cuprium“. */
+export function locationPath(loc: string, name: (item: string) => string): string {
+  const [head, ...rest] = loc.split('>');
+  const [prefix, rootItem] = [head.slice(0, 1), head.slice(2)];
+  const start = prefix === 'A' ? 'Aktivierung' : prefix === 'U' ? 'Umgebung' : 'Ziel';
+  return [start, name(rootItem), ...rest.map(name)].join(' › ');
 }

@@ -34,21 +34,29 @@ test('controller settings in steps of 6, max 30 each', () => {
 
 test('scenario B refining lanes', async () => {
   const r = await solvePlan(fx.db, fx.plans.B_schmieden);
-  const g = groupLogistics(fx.db, r).find((x) => x.recipe === 'refine_cuprium')!;
-  expect(g.machines).toBe(12);
+  // Cuprium wird in zwei Zweigen gebraucht: je Stelle eine eigene Raffinerie-Gruppe.
+  const gs = groupLogistics(fx.db, r).filter((x) => x.recipe === 'refine_cuprium');
+  expect(gs.map((g) => g.machines)).toEqual([6, 6]);
+  const g = gs[0];
   const ore = g.lanes.find((l) => l.item === 'cuprium_ore')!;
-  expect(ore).toMatchObject({ dir: 'in', phase: 'solid', lanes: 12, splitters: 0 });
-  expect(ore.rate).toBeCloseTo(360, 6);
+  expect(ore).toMatchObject({ dir: 'in', phase: 'solid', lanes: 6, splitters: 0 });
+  expect(ore.rate).toBeCloseTo(180, 6);
   expect(ore.utilization).toBeCloseTo(1, 6);
   const water = g.lanes.find((l) => l.item === 'clean_water')!;
-  expect(water).toMatchObject({ phase: 'liquid', lanes: 3 });
+  expect(water).toMatchObject({ phase: 'liquid', lanes: 2 });
   const cu = g.lanes.find((l) => l.item === 'cuprium')!;
-  expect(cu).toMatchObject({ dir: 'out', lanes: 12, mergers: 0 });
+  expect(cu).toMatchObject({ dir: 'out', lanes: 6, mergers: 0 });
 });
 
 test('controller hint when an item feeds machines and an unlimited sink', async () => {
   const p = structuredClone(fx.plans.B_schmieden);
   p.targets.push({ item: 'cuprium', rate: 30, mode: 'eq' });
+  // Getrennte Produktionen: das Ziel hat seine eigene Raffinerie, kein Controller nötig.
+  const sep = await solvePlan(fx.db, p);
+  expect(groupLogistics(fx.db, sep).flatMap((g) => g.controllers)).toEqual([]);
+  // Gruppiert mit einer Cuprium-Stelle der Kette: eine Produktion speist Maschinen und das Ziel.
+  const inner = Object.keys(sep.locations).find((l) => l !== 'T:cuprium' && sep.productions[sep.locations[l]].item === 'cuprium')!;
+  p.groups = [[inner, 'T:cuprium']];
   const r = await solvePlan(fx.db, p);
   const hints = groupLogistics(fx.db, r).flatMap((g) => g.controllers);
   expect(hints).toEqual([{ item: 'cuprium', target: 30, settings: [30], deviation: 0 }]);

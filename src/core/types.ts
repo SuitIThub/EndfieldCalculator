@@ -105,12 +105,12 @@ export interface Plan {
   region: Region;
   targets: Target[];
   inputs: InputDecl[];
-  /** item → recipeId */
+  /** Produktionsstelle (Location-Key) → recipeId. Ein Item-Key gilt für alle Stellen des Items. */
   recipeChoice: Record<string, string>;
   /** Rohstoffgrenze (zusätzlich zu Items ohne Rezept). */
   boundary: string[];
   envUnits: Record<string, number>;
-  /** recipeId → feste Anzahl Maschinen */
+  /** `${stelle}|${recipeId}` → feste Anzahl an dieser Stelle; reine recipeId → feste Anzahl gesamt. */
   fixedMachines: Record<string, number>;
   forgeFields: ForgeFieldCfg[];
   customRecipes: Recipe[];
@@ -119,6 +119,60 @@ export interface Plan {
   purity?: Record<string, Purity>;
   /** Verfügbare Vorkommen je Rohstoff und Reinheit (je Vorkommen ein Abbaugerät). Nicht gesetzt = unbegrenzt. */
   deposits?: Record<string, { high?: number; low?: number }>;
+  /** Gruppen gleicher Produktionen: Stellen (Location-Keys) einer Gruppe teilen sich eine Produktion. Die erste Stelle ist der Schlüssel. */
+  groups?: string[][];
+}
+
+/** Wozu eine Produktion dient: Hauptkette, Aktivierung (Dauerverbrauch) oder Umgebungsgas. */
+export type Purpose = 'main' | 'activation' | 'env';
+
+/** Eine Produktion: eine Stelle im Baum oder eine Gruppe mehrerer Stellen. */
+export interface ProductionResult {
+  key: string;
+  item: string;
+  purpose: Purpose;
+  /** Stellen, die diese Produktion beliefert. */
+  locations: string[];
+  /** Index in plan.groups, falls gruppiert. */
+  group?: number;
+  /** Rohstoff oder deklarierter Input (keine Maschinen, Import). */
+  boundary: boolean;
+  /** Maschinengruppen (Unit-Keys) dieser Produktion. */
+  units: string[];
+  produced: number;
+  imported: number;
+  /** Nebenprodukte anderer Produktionen, die hier gutgeschrieben werden. */
+  inflow: number;
+  /** Aus dem Nebenprodukt-Topf bezogen. */
+  fromPool: number;
+  shortage: number;
+  surplus: number;
+  /** Bedarf aller Abnehmer. */
+  demand: number;
+}
+
+/** Eine Maschinengruppe: ein Rezept an einer Produktion. */
+export interface UnitResult {
+  key: string;
+  prod: string;
+  recipe: string;
+  exact: number;
+  build: number;
+  utilizationLast: number;
+  /** item → ±Rate/min (Output positiv). */
+  flow: Record<string, number>;
+}
+
+/** Lieferbeziehung: Wer bekommt was von welcher Produktion. */
+export interface LinkResult {
+  /** Abnehmer-Produktion; bei 'target' die Ziel-Stelle, bei 'env' die Umgebungs-ID. */
+  consumer: string;
+  item: string;
+  supplier: string;
+  /** Stelle im Baum, über die geliefert wird (nicht bei 'cycle'). */
+  loc?: string;
+  rate: number;
+  kind: 'input' | 'cycle' | 'side' | 'env' | 'target' | 'byproduct';
 }
 
 export interface MachineResult {
@@ -161,4 +215,9 @@ export interface Result {
   recipes: Record<string, Recipe>;
   boundary: string[];
   notes: string[];
+  productions: Record<string, ProductionResult>;
+  units: Record<string, UnitResult>;
+  links: LinkResult[];
+  /** Stelle → Produktion. */
+  locations: Record<string, string>;
 }
