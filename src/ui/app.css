@@ -623,3 +623,12 @@ details.collapsible[open] > summary::before {
   font-size: 12px;
   margin: 2px 0;
 }
+
+.unit-select {
+  font-size: 12px;
+  padding: 2px 4px;
+}
+.resolved {
+  flex-basis: 100%;
+  margin: -2px 0 2px 28px;
+}

@@ -79,15 +79,22 @@ export interface GameDb {
   recipePenalty?: Record<string, number>;
 }
 
+/** Einheit einer Mengenangabe: Items/min, Items/s, volle Bänder bzw. Rohre, Output von n Maschinen. */
+export type RateUnit = 'min' | 's' | 'lane' | 'machine';
+
 export interface Target {
   item: string;
+  /** Menge in `unit` (Standard: pro Minute). */
   rate?: number;
+  unit?: RateUnit;
   mode: 'eq' | 'ge';
 }
 
 export interface InputDecl {
   item: string;
+  /** Menge in `unit` (Standard: pro Minute). */
   rate?: number;
+  unit?: RateUnit;
   mode: 'le' | 'eq';
 }
 
@@ -220,4 +227,6 @@ export interface Result {
   links: LinkResult[];
   /** Stelle → Produktion. */
   locations: Record<string, string>;
+  /** Umgerechnete Mengenangaben: 'T:<item>' (Ziel) bzw. 'I:<item>' (Input) → pro Minute und genutztes Rezept. */
+  resolvedRates: Record<string, { perMin: number; recipe?: string }>;
 }

@@ -2,7 +2,8 @@ import { getHighs } from './highs';
 import { availableRecipes, collectGraph, recipeRatesPerMin, recipesProducing, type PlanGraph } from './graph';
 import { defaultForgeCfg, forgeFieldRecipe, xiragenId } from './forge';
 import { crucibleCombos } from './crucible';
-import type { EnvResult, GameDb, LinkResult, Plan, Purpose, Recipe, Result, Target } from './types';
+import type { EnvResult, GameDb, LinkResult, Plan, Purpose, RateUnit, Recipe, Result, Target } from './types';
+import { toPerMin } from './rates';
 
 const EPS = 1e-6;
 const DEFAULT_RATE = 30;
@@ -201,6 +202,7 @@ export function emptyResult(status: Result['status'], message?: string): Result 
     units: {},
     links: [],
     locations: {},
+    resolvedRates: {},
   };
 }
 
@@ -579,6 +581,8 @@ export async function solvePlan(db: GameDb, plan: Plan): Promise<Result> {
     if (cfg.fixedFields !== undefined) fixedMachines[r.id] = cfg.fixedFields;
   }
   const effPlan: Plan = { ...plan, fixedMachines };
+  const notes: string[] = [];
+  const resolved = resolveRates(db, effPlan, forced, highs, notes);
   const chooser = new RecipeChooser(db, effPlan, forced, highs);
   chooser.learn(effPlan.targets);
   const net = buildNetwork(db, effPlan, forced, chooser);
@@ -587,7 +591,7 @@ export async function solvePlan(db: GameDb, plan: Plan): Promise<Result> {
   const units = [...net.prods.values()].flatMap((p) => p.units);
   const hasBounded =
     plan.inputs.some((i) => i.rate !== undefined) || Object.keys(fixedMachines).length > 0 || units.some((u) => u.recipe.maxMachines !== undefined);
-  const notes: string[] = [...net.notes];
+  notes.push(...net.notes);
   let mode: 'max' | 'default' = hasT && hasBounded ? 'max' : 'default';
   let built = buildNetLp(db, effPlan, net, mode);
   let sol = highs.solve(built.lp, SOLVER_OPTS);
@@ -601,7 +605,44 @@ export async function solvePlan(db: GameDb, plan: Plan): Promise<Result> {
     }
   }
   if (sol.Status !== 'Optimal') return emptyResult('error', `Solver: ${sol.Status}`);
-  return assemble(db, effPlan, net, built.vars, sol.Columns as Cols, notes);
+  const res = assemble(db, effPlan, net, built.vars, sol.Columns as Cols, notes);
+  res.resolvedRates = resolved;
+  return res;
+}
+
+/**
+ * Mengenangaben in anderen Einheiten (pro Sekunde, Bänder/Rohre, Maschinen-Output) in Items/min umrechnen.
+ * Schreibt die umgerechneten Raten in den Plan (Einheit danach '/min').
+ */
+function resolveRates(db: GameDb, plan: Plan, forced: Record<string, Recipe>, highs: Highs, notes: string[]): Result['resolvedRates'] {
+  const resolved: Result['resolvedRates'] = {};
+  const pool = availableRecipes(db, plan);
+  const gidx = groupIndex(plan);
+  const recipeAt = (loc: string, item: string): Recipe | undefined => {
+    if (forced[item]) return forced[item];
+    const gi = gidx.get(loc);
+    const pk = gi === undefined ? loc : plan.groups![gi][0];
+    const pin = plan.recipeChoice[pk] ?? plan.recipeChoice[loc] ?? plan.recipeChoice[item];
+    if (pin && pool[pin]?.outputs.some((o) => o.item === item)) return pool[pin];
+    // Standard-Erzeuger, als würde das Item hergestellt (auch wenn es als Input deklariert ist).
+    const p: Plan = { ...plan, inputs: plan.inputs.filter((i) => i.item !== item) };
+    return new RecipeChooser(db, p, forced, highs).get(item)[0];
+  };
+  const conv = <T extends { item: string; rate?: number; unit?: RateUnit }>(key: string, d: T): T => {
+    if (d.rate === undefined) return d;
+    const unit = d.unit ?? 'min';
+    const recipe = unit === 'machine' ? recipeAt(key.startsWith('T:') ? key : `T:${d.item}`, d.item) : undefined;
+    const perMin = toPerMin(db, d.rate, unit, d.item, recipe);
+    if (perMin === undefined) {
+      notes.push(`${db.items[d.item]?.name ?? d.item}: Maschinen-Angabe nicht umrechenbar (kein Rezept) – Menge ignoriert.`);
+      return { ...d, rate: undefined, unit: 'min' };
+    }
+    resolved[key] = { perMin, ...(recipe ? { recipe: recipe.id } : {}) };
+    return { ...d, rate: perMin, unit: 'min' };
+  };
+  plan.targets = plan.targets.map((t) => conv(`T:${t.item}`, t));
+  plan.inputs = plan.inputs.map((i) => conv(`I:${i.item}`, i));
+  return resolved;
 }
 
 function assemble(db: GameDb, plan: Plan, net: Net, vars: NetVars, cols: Cols, notes: string[]): Result {

@@ -1,6 +1,7 @@
-import type { GameDb, Plan, Result } from '../core/types';
+import { fromPerMin, UNIT_LABEL } from '../core/rates';
+import type { GameDb, Plan, RateUnit, Recipe, Result } from '../core/types';
 import { ItemLabel, ItemSearch } from './ItemSearch';
-import { fmt } from './format';
+import { buildingName, fmt } from './format';
 
 interface Props {
   db: GameDb;
@@ -20,6 +21,41 @@ function RateInput({ value, onChange, placeholder }: { value?: number; onChange:
       placeholder={placeholder}
       onChange={(e) => onChange(e.target.value === '' ? undefined : Math.max(0, Number(e.target.value)))}
     />
+  );
+}
+
+function UnitSelect({ value, onChange }: { value?: RateUnit; onChange: (u: RateUnit) => void }) {
+  return (
+    <select className="unit-select" value={value ?? 'min'} onChange={(e) => onChange(e.target.value as RateUnit)} title="Einheit der Menge">
+      {(Object.keys(UNIT_LABEL) as RateUnit[]).map((u) => (
+        <option key={u} value={u}>
+          {UNIT_LABEL[u]}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+/** Rezept, mit dem „Maschinen“ umgerechnet wird: aus der Umrechnung oder der Produktion an dieser Stelle. */
+function machineRecipe(result: Result | null, key: string, item: string): Recipe | undefined {
+  if (!result) return undefined;
+  const rid = result.resolvedRates[key]?.recipe ?? (() => {
+    const pk = result.locations[`T:${item}`];
+    const u = pk ? result.productions[pk]?.units[0] : undefined;
+    return u ? result.units[u]?.recipe : undefined;
+  })();
+  return rid ? result.recipes[rid] : undefined;
+}
+
+/** Umrechnungs-Hinweis „= 90/min (3× Refining Unit)“. */
+function Resolved({ db, result, rkey, unit }: { db: GameDb; result: Result | null; rkey: string; unit?: RateUnit }) {
+  const r = result?.resolvedRates[rkey];
+  if (!r || (unit ?? 'min') === 'min') return null;
+  const rec = r.recipe ? result!.recipes[r.recipe] : undefined;
+  return (
+    <span className="hint resolved">
+      = {fmt(r.perMin)}/min{rec ? ` · ${rec.kind === 'forge-field' ? 'Schmiedenfeld' : buildingName(db, rec.building)}` : ''}
+    </span>
   );
 }
 
@@ -43,10 +79,15 @@ export function GoalsPanel({ db, plan, result, update }: Props) {
             </select>
             <RateInput
               value={t.rate}
-              placeholder={result?.outputs[t.item] !== undefined ? fmt(result.outputs[t.item]) : 'auto'}
+              placeholder={
+                result?.outputs[t.item] !== undefined
+                  ? fmt(fromPerMin(db, result.outputs[t.item], t.unit, t.item, machineRecipe(result, `T:${t.item}`, t.item)))
+                  : 'auto'
+              }
               onChange={(v) => update((p) => ((p.targets[i].rate = v), p))}
             />
-            <span className="unit">/min</span>
+            <UnitSelect value={t.unit} onChange={(u) => update((p) => ((p.targets[i].unit = u), p))} />
+            <Resolved db={db} result={result} rkey={`T:${t.item}`} unit={t.unit} />
             <button className="icon-btn" title="entfernen" onClick={() => update((p) => (p.targets.splice(i, 1), p))}>
               ✕
             </button>
@@ -76,10 +117,15 @@ export function GoalsPanel({ db, plan, result, update }: Props) {
             </select>
             <RateInput
               value={inp.rate}
-              placeholder={result?.rawTotal[inp.item] !== undefined ? fmt(result.rawTotal[inp.item]) : '∞'}
+              placeholder={
+                result?.rawTotal[inp.item] !== undefined
+                  ? fmt(fromPerMin(db, result.rawTotal[inp.item], inp.unit, inp.item, machineRecipe(result, `I:${inp.item}`, inp.item)))
+                  : '∞'
+              }
               onChange={(v) => update((p) => ((p.inputs[i].rate = v), p))}
             />
-            <span className="unit">/min</span>
+            <UnitSelect value={inp.unit} onChange={(u) => update((p) => ((p.inputs[i].unit = u), p))} />
+            <Resolved db={db} result={result} rkey={`I:${inp.item}`} unit={inp.unit} />
             <button className="icon-btn" title="entfernen" onClick={() => update((p) => (p.inputs.splice(i, 1), p))}>
               ✕
             </button>
