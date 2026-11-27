@@ -105,7 +105,7 @@ export function App() {
       </main>
       <footer>
         Data: <a href="https://endfieldtools.dev/items/">endfieldtools.dev</a> (as of {(game as { generated?: string }).generated}) · Icons © GRYPHLINE /
-        Hypergryph · Fan project, not affiliated
+        Hypergryph · Fan project, not affiliated · Anonymous visit counting via <a href="https://www.goatcounter.com">GoatCounter</a> (no cookies)
       </footer>
     </div>
   );
