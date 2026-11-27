@@ -61,3 +61,13 @@ test('a need fully covered by a by-product shows no shortage node', async () => 
   expect(nodes.filter((n) => n.kind === 'missing')).toEqual([]);
   expect(nodes.some((n) => n.item === 'item_gas_copper_bright_turbid' && n.kind === 'byproduct')).toBe(true);
 });
+
+test('by-products are processed when a recipe can use them (turbid → clean lucidolite gas)', async () => {
+  const p = basePlan();
+  p.targets = [{ item: 'item_copper_bright_cube', rate: 30, mode: 'eq' }];
+  const r = await solvePlan(db, p);
+  expect(r.surplus.item_gas_copper_bright_turbid ?? 0).toBeCloseTo(0, 6);
+  const purifier = Object.values(r.units).filter((u) => u.recipe === 'liquid_purifier_1:gas_copper_bright_clear');
+  expect(purifier.reduce((a, u) => a + u.exact, 0)).toBeGreaterThan(0);
+  expectAllMachinesVisible(r, p);
+});

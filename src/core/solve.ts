@@ -14,7 +14,10 @@ const ENV_BIG = 1000;
 /** Mangel direkt am Ziel ist am teuersten: lieber die Kette bauen und den Mangel am Engpass zeigen. */
 const W_SHORT_TARGET = 1e10;
 const W_T = 1e4;
-const SOLVER_OPTS = { mip_feasibility_tolerance: 1e-9, primal_feasibility_tolerance: 1e-9 } as const;
+/** Überschuss je Item/min: hoch genug, dass Nebenprodukte weiterverarbeitet werden, wo ein Rezept sie nutzen kann. */
+const W_SURPLUS = 10;
+// Genauigkeit vor Laufzeit: MIP bis zum Optimum (keine relative Lücke), enge Toleranzen.
+const SOLVER_OPTS = { mip_feasibility_tolerance: 1e-9, primal_feasibility_tolerance: 1e-9, mip_rel_gap: 1e-9, mip_abs_gap: 1e-7 } as const;
 
 /** Lineares Modell im CPLEX-LP-Format mit sauberen Variablennamen. */
 class LpBuilder {
@@ -107,7 +110,7 @@ function buildGlobalLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'def
       n = `n${ri}`;
       if (!relax) lp.integer(n);
       lp.addObj(n, 1);
-      lp.addRow(`ceil${ri}`, new Map([[n, 1], [x, -1]]), '>=', -EPS);
+      lp.addRow(`ceil${ri}`, new Map([[n, 1], [x, -1]]), '>=', 0);
       if (fixed !== undefined) {
         lp.bound(x, 0, fixed);
         lp.bound(n, fixed, fixed);
@@ -143,7 +146,7 @@ function buildGlobalLp(db: GameDb, plan: Plan, g: PlanGraph, tMode: 'max' | 'def
     const su = `sur${i}`;
     vars.sur.set(it, su);
     addTerm(b, su, -1);
-    lp.addObj(su, 0.01);
+    lp.addObj(su, W_SURPLUS);
   }
 
   const hasT = plan.targets.some((t) => t.rate === undefined);
@@ -334,6 +337,9 @@ function buildNetwork(db: GameDb, plan: Plan, forced: Record<string, Recipe>, ch
     return all;
   };
 
+  const pinnedHere = (pk: string, locs: string[], item: string, r: Recipe) =>
+    (plan.recipeChoice[pk] ?? locs.map((l) => plan.recipeChoice[l]).find(Boolean) ?? plan.recipeChoice[item]) === r.id || forced[item] === r;
+
   const visit = (loc: string, item: string, ancestors: Map<string, string>): string => {
     const pk = prodKeyOf(loc);
     net.locs.set(loc, pk);
@@ -350,7 +356,13 @@ function buildNetwork(db: GameDb, plan: Plan, forced: Record<string, Recipe>, ch
     }
     for (const r of candidatesFor(pk, p.locations, item)) {
       const rates = recipeRatesPerMin(r);
-      if ((rates.get(item) ?? 0) > EPS) p.units.push({ key: `${pk}|${r.id}`, prod: pk, recipe: r, rates });
+      if ((rates.get(item) ?? 0) <= EPS) continue;
+      // Rezept „für sein Nebenprodukt“ nur, wenn sein Hauptprodukt in dieser Kette gebraucht wird (Vorgänger).
+      // Sonst gehört es in die Produktion seines Hauptprodukts. Ausnahme: Entpacken (Behälter ist formal das erste Produkt).
+      const main = r.outputs[0]?.item;
+      const unpack = (db.recipePenalty?.[r.building] ?? 0) > 0;
+      if (main !== item && !unpack && !ancestors.has(main) && !pinnedHere(pk, p.locations, item, r)) continue;
+      p.units.push({ key: `${pk}|${r.id}`, prod: pk, recipe: r, rates });
     }
     if (p.units.length === 0) {
       p.boundary = true;
@@ -425,7 +437,7 @@ function fixedFor(plan: Plan, u: NetUnit): number | undefined {
   return plan.fixedMachines[u.key];
 }
 
-function buildNetLp(db: GameDb, plan: Plan, net: Net, tMode: 'max' | 'default'): { lp: string; vars: NetVars } {
+function buildNetLp(db: GameDb, plan: Plan, net: Net, tMode: 'max' | 'default', relax = false): { lp: string; vars: NetVars } {
   const lp = new LpBuilder();
   const prods = [...net.prods.values()];
   const pIdx = new Map(prods.map((p, i) => [p.key, i]));
@@ -448,7 +460,7 @@ function buildNetLp(db: GameDb, plan: Plan, net: Net, tMode: 'max' | 'default'):
     const units = plan.envUnits[e] ?? 1;
     const y = `env${k}`;
     vars.env.set(e, y);
-    lp.integer(y);
+    if (!relax) lp.integer(y);
     lp.bound(y, 0, units > 0 ? 1 : 0);
     addTerm(balOf(prodAt(`U:${env.gas}`)), y, -units * env.perUnitPerMin);
   });
@@ -461,7 +473,7 @@ function buildNetLp(db: GameDb, plan: Plan, net: Net, tMode: 'max' | 'default'):
     const x = `x${ui}`;
     vars.x.push(x);
     // Ein Rezept läuft bevorzugt in der Produktion seines Hauptprodukts, nicht „für sein Nebenprodukt“ anderswo.
-    const offMain = r.outputs[0]?.item !== p.item ? 0.001 : 0;
+    const offMain = r.outputs[0]?.item !== p.item ? 0.1 : 0;
     lp.addObj(x, 1 + (db.recipePenalty?.[r.building] ?? 0) + offMain);
     const y = r.env ? vars.env.get(r.env) : undefined;
     if (y) lp.addRow(`envlink${ui}`, new Map([[x, 1], [y, -ENV_BIG]]), '<=', 0);
@@ -470,9 +482,9 @@ function buildNetLp(db: GameDb, plan: Plan, net: Net, tMode: 'max' | 'default'):
     let n: string | null = null;
     if (needsInt) {
       n = `n${ui}`;
-      lp.integer(n);
+      if (!relax) lp.integer(n);
       lp.addObj(n, 1);
-      lp.addRow(`ceil${ui}`, new Map([[n, 1], [x, -1]]), '>=', -EPS);
+      lp.addRow(`ceil${ui}`, new Map([[n, 1], [x, -1]]), '>=', 0);
       if (fixed !== undefined) {
         lp.bound(x, 0, fixed);
         lp.bound(n, fixed, fixed);
@@ -526,6 +538,8 @@ function buildNetLp(db: GameDb, plan: Plan, net: Net, tMode: 'max' | 'default'):
       draw = `draw${pi}`;
       addTerm(b, draw, 1);
       addTerm(poolBal.get(p.item)!, draw, -1);
+      // Nur ziehen, was gebraucht wird (sonst Umweg über den Überschuss dieser Produktion).
+      lp.addObj(draw, 1e-5);
     }
     vars.draw.push(draw);
     const s = `short${pi}`;
@@ -535,14 +549,14 @@ function buildNetLp(db: GameDb, plan: Plan, net: Net, tMode: 'max' | 'default'):
     const su = `sur${pi}`;
     vars.sur.push(su);
     addTerm(b, su, -1);
-    lp.addObj(su, 0.01);
+    lp.addObj(su, W_SURPLUS);
   });
   let k = 0;
   for (const [it, b] of poolBal) {
     const v = `psur${k++}`;
     vars.poolSur.set(it, v);
     addTerm(b, v, -1);
-    lp.addObj(v, 0.01);
+    lp.addObj(v, W_SURPLUS);
   }
 
   const hasT = net.targets.some((t) => t.rate === undefined);
@@ -594,18 +608,24 @@ export async function solvePlan(db: GameDb, plan: Plan): Promise<Result> {
   const hasBounded =
     plan.inputs.some((i) => i.rate !== undefined) || Object.keys(fixedMachines).length > 0 || units.some((u) => u.recipe.maxMachines !== undefined);
   notes.push(...net.notes);
-  let mode: 'max' | 'default' = hasT && hasBounded ? 'max' : 'default';
-  let built = buildNetLp(db, effPlan, net, mode);
-  let sol = highs.solve(built.lp, SOLVER_OPTS);
-  if (mode === 'max') {
-    const t = (sol.Columns as Cols).t?.Primal ?? 0;
-    if (sol.Status !== 'Optimal' || t >= T_CAP - 1) {
-      notes.push('Ziele ohne Menge sind durch die angegebenen Inputs nicht begrenzt – Standard 30/min verwendet.');
-      mode = 'default';
-      built = buildNetLp(db, effPlan, net, mode);
-      sol = highs.solve(built.lp, SOLVER_OPTS);
+  const initial: 'max' | 'default' = hasT && hasBounded ? 'max' : 'default';
+  const run = (n: Net, relax: boolean) => {
+    let mode = initial;
+    let built = buildNetLp(db, effPlan, n, mode, relax);
+    let sol = highs.solve(built.lp, SOLVER_OPTS);
+    if (mode === 'max') {
+      const t = (sol.Columns as Cols).t?.Primal ?? 0;
+      if (sol.Status !== 'Optimal' || t >= T_CAP - 1) {
+        if (!relax) notes.push('Ziele ohne Menge sind durch die angegebenen Inputs nicht begrenzt – Standard 30/min verwendet.');
+        mode = 'default';
+        built = buildNetLp(db, effPlan, n, mode, relax);
+        sol = highs.solve(built.lp, SOLVER_OPTS);
+      }
     }
-  }
+    return { built, sol };
+  };
+  // Exaktes Modell über alle Kandidaten: Genauigkeit vor Laufzeit.
+  const { built, sol } = run(net, false);
   if (sol.Status !== 'Optimal') return emptyResult('error', `Solver: ${sol.Status}`);
   const res = assemble(db, effPlan, net, built.vars, sol.Columns as Cols, notes);
   res.resolvedRates = resolved;
@@ -630,8 +650,11 @@ function resolveRates(db: GameDb, plan: Plan, forced: Record<string, Recipe>, hi
     const p: Plan = { ...plan, inputs: plan.inputs.filter((i) => i.item !== item) };
     return new RecipeChooser(db, p, forced, highs).get(item)[0];
   };
+  /** Vorgaben auf 6 Nachkommastellen: 18,0000000001/min soll keine 13. Maschine erzwingen. */
+  const clean = (v: number) => Math.round(v * 1e6) / 1e6;
   const conv = <T extends { item: string; rate?: number; unit?: RateUnit }>(key: string, d: T): T => {
     if (d.rate === undefined) return d;
+    if ((d.unit ?? 'min') === 'min') return { ...d, rate: clean(d.rate) };
     const unit = d.unit ?? 'min';
     const recipe = unit === 'machine' ? recipeAt(key.startsWith('T:') ? key : `T:${d.item}`, d.item) : undefined;
     const perMin = toPerMin(db, d.rate, unit, d.item, recipe);
@@ -640,7 +663,7 @@ function resolveRates(db: GameDb, plan: Plan, forced: Record<string, Recipe>, hi
       return { ...d, rate: undefined, unit: 'min' };
     }
     resolved[key] = { perMin, ...(recipe ? { recipe: recipe.id } : {}) };
-    return { ...d, rate: perMin, unit: 'min' };
+    return { ...d, rate: clean(perMin), unit: 'min' };
   };
   plan.targets = plan.targets.map((t) => conv(`T:${t.item}`, t));
   plan.inputs = plan.inputs.map((i) => conv(`I:${i.item}`, i));
@@ -655,7 +678,7 @@ function assemble(db: GameDb, plan: Plan, net: Net, vars: NetVars, cols: Cols, n
 
   const xs = vars.units.map((_, ui) => Math.max(0, val(vars.x[ui])));
   const builds = vars.units.map((u, ui) => (vars.n[ui] ? Math.round(val(vars.n[ui])) : Math.ceil(xs[ui] - EPS)));
-  const active = (ui: number) => xs[ui] > 1e-9 || builds[ui] > 0;
+  const active = (ui: number) => xs[ui] > 1e-6 || builds[ui] > 0;
 
   vars.prods.forEach((p, pi) => {
     res.productions[p.key] = {
