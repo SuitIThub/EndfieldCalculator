@@ -2,7 +2,7 @@ import fixtureJson from './fixtures/pyrrolite-part.json';
 import { loadFixture } from '../src/core/fixture';
 import { loadDb } from '../src/core/db';
 import { solvePlan } from '../src/core/solve';
-import { buildTree, locationPath, type TreeNode } from '../src/core/tree';
+import { buildTree, loopInputs, locationPath, type TreeNode } from '../src/core/tree';
 import { lanesFor } from '../src/core/logistics';
 import { basePlan } from '../src/core/plan';
 
@@ -94,4 +94,11 @@ test('recipe choice and fixed count apply per location', async () => {
 test('location path is readable', () => {
   expect(locationPath('T:a>b>c', (s) => s.toUpperCase())).toBe('Target › A › B › C');
   expect(locationPath('A:x', (s) => s)).toBe('Activation › x');
+});
+
+test('loopInputs: inputs of a recipe that this chain makes further up', () => {
+  const r = { id: 'r', building: 'b', seconds: 1, inputs: [{ item: 'gas', count: 2 }, { item: 'water', count: 1 }], outputs: [{ item: 'het', count: 1 }] } as never;
+  expect(loopInputs('T:part>pyr>gas>het', r)).toEqual(['gas']);
+  expect(loopInputs('T:part>pyr>het', r)).toEqual([]);
+  expect(loopInputs('A:gas>het', r)).toEqual(['gas']);
 });

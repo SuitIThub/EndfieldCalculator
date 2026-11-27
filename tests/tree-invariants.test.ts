@@ -71,3 +71,24 @@ test('by-products are processed when a recipe can use them (turbid → clean luc
   expect(purifier.reduce((a, u) => a + u.exact, 0)).toBeGreaterThan(0);
   expectAllMachinesVisible(r, p);
 });
+
+describe('a chosen recipe that closes a loop without outside supply', () => {
+  const PYR = 'T:item_copper_enr2_cmpt>item_copper_enr2';
+  const cases: [string, Record<string, string>, string][] = [
+    // Hetonite aus Hetonite Gas, das selbst aus Hetonite gemacht wird.
+    ['hetonite from hetonite gas', { [`${PYR}>item_gas_copper_enr2>item_gas_copper_enr>item_copper_enr`]: 'phase_trans_2:copper_enr' }, 'item_copper_enr'],
+    // Pyrrolite Gas aus Pyrrolite (Pyrrolite wird aus dem Gas gemacht).
+    ['pyrrolite gas from pyrrolite', { [`${PYR}>item_gas_copper_enr2`]: 'phase_trans_2:gas_copper_enr2' }, 'item_gas_copper_enr2'],
+  ];
+  test.each(cases)('%s: the shortage sits at the chosen place, the chain above stays visible', async (_, choice, culprit) => {
+    const p = basePlan();
+    p.targets = [{ item: 'item_copper_enr2_cmpt', rate: 30, mode: 'eq' }];
+    p.recipeChoice = choice;
+    const r = await solvePlan(db, p);
+    expect(Object.keys(r.shortage)).toEqual([culprit]);
+    const nodes = all(buildTree(r, ['item_copper_enr2_cmpt'], []));
+    const missing = nodes.filter((n) => n.kind === 'missing');
+    expect(missing.map((n) => n.loc)).toEqual([Object.keys(choice)[0]]);
+    expectAllMachinesVisible(r, p);
+  });
+});

@@ -1,4 +1,4 @@
-import type { LinkResult, Result } from './types';
+import type { LinkResult, Recipe, Result } from './types';
 
 export type Section = 'main' | 'activation' | 'env';
 
@@ -121,4 +121,11 @@ export function locationPath(loc: string, name: (item: string) => string): strin
   const [prefix, rootItem] = [head.slice(0, 1), head.slice(2)];
   const start = prefix === 'A' ? 'Activation' : prefix === 'U' ? 'Environment' : 'Target';
   return [start, name(rootItem), ...rest.map(name)].join(' › ');
+}
+
+/** Eingänge eines Rezepts, die diese Kette weiter oben selbst herstellt (geschlossener Kreislauf an dieser Stelle). */
+export function loopInputs(loc: string, recipe: Recipe): string[] {
+  const [head, ...rest] = loc.split('>');
+  const above = new Set([head.slice(2), ...rest.slice(0, -1)]);
+  return recipe.inputs.map((i) => i.item).filter((it) => above.has(it));
 }

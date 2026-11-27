@@ -10,6 +10,11 @@ const DEFAULT_RATE = 30;
 const T_CAP = 1e6;
 const W_SHORT = 1e6;
 const W_SHORT_FALLBACK = 1e9;
+/**
+ * Mangel ohne Engpass (Kette lässt sich so nicht bauen, z. B. ein gewähltes Rezept schließt einen Kreislauf ohne Zufluss):
+ * je tiefer im Baum, desto günstiger. So bleibt die Kette bis zur Ursache sichtbar. Untergrenze bleibt weit über W_SHORT.
+ */
+const shortFallbackWeight = (prodKey: string) => W_SHORT_FALLBACK * 0.5 ** Math.min(prodKey.split('>').length - 1, 8);
 const ENV_BIG = 1000;
 /** Mangel direkt am Ziel ist am teuersten: lieber die Kette bauen und den Mangel am Engpass zeigen. */
 const W_SHORT_TARGET = 1e10;
@@ -545,7 +550,7 @@ function buildNetLp(db: GameDb, plan: Plan, net: Net, tMode: 'max' | 'default', 
     const s = `short${pi}`;
     vars.short.push(s);
     addTerm(b, s, 1);
-    lp.addObj(s, bottleneck.has(p.item) ? W_SHORT : targetItems.has(p.item) ? W_SHORT_TARGET : W_SHORT_FALLBACK);
+    lp.addObj(s, bottleneck.has(p.item) ? W_SHORT : targetItems.has(p.item) ? W_SHORT_TARGET : shortFallbackWeight(p.key));
     const su = `sur${pi}`;
     vars.sur.push(su);
     addTerm(b, su, -1);

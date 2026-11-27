@@ -2,7 +2,7 @@ import { useMemo, useState, type CSSProperties, type JSX } from 'react';
 import { availableRecipes, recipesProducing } from '../core/graph';
 import { toggleGroup } from '../core/groups';
 import { groupLogistics, lanesFor, type GroupLogistics, type LaneInfo } from '../core/logistics';
-import { buildTree, locationPath, type TreeNode } from '../core/tree';
+import { buildTree, locationPath, loopInputs, type TreeNode } from '../core/tree';
 import type { GameDb, Plan, Recipe, Result, UnitResult } from '../core/types';
 import { DepositEditor } from './DepositPanel';
 import { ForgeFieldEditor, defaultForgeField } from './ForgePanel';
@@ -295,6 +295,8 @@ function NodePanel({ n, ctx, lanes }: { n: TreeNode; ctx: Ctx; lanes: LaneInfo[]
       return p;
     });
   const fixedKey = u ? `${pk}|${u.recipe}` : '';
+  const pinnedRecipe = pinned ? pool[pinned] : undefined;
+  const loop = n.kind === 'missing' && pinnedRecipe && n.loc ? loopInputs(n.loc, pinnedRecipe) : [];
 
   return (
     <div className="node-panel">
@@ -322,7 +324,15 @@ function NodePanel({ n, ctx, lanes }: { n: TreeNode; ctx: Ctx; lanes: LaneInfo[]
         </div>
       )}
 
-      {n.kind === 'missing' && <p className="bad">This amount is missing: increase capacity or allow more inputs.</p>}
+      {n.kind === 'missing' &&
+        (loop.length > 0 ? (
+          <p className="bad">
+            The recipe chosen here needs {loop.map((it) => itemName(db, it)).join(', ')}, which this chain makes from {itemName(db, n.item)} further
+            up – a closed loop with no outside supply, so nothing can be produced. Pick another recipe or “Automatic”.
+          </p>
+        ) : (
+          <p className="bad">This amount is missing: increase capacity or allow more inputs.</p>
+        ))}
       {n.kind === 'byproduct' && (
         <p className="hint">This amount comes as a by-product of another recipe and needs no machines here.</p>
       )}
