@@ -12,11 +12,34 @@ import { SummaryPanel } from './SummaryPanel';
 import { TreeView } from './TreeView';
 import game from '../data/game.json';
 
+/** Ein/Aus-Zustand, der im Browser gespeichert bleibt. */
+function useStoredFlag(key: string, initial: boolean): [boolean, (v: boolean) => void] {
+  const [v, setV] = useState<boolean>(() => {
+    try {
+      const s = localStorage.getItem(key);
+      return s === null ? initial : s === '1';
+    } catch {
+      return initial;
+    }
+  });
+  const set = (next: boolean) => {
+    setV(next);
+    try {
+      localStorage.setItem(key, next ? '1' : '0');
+    } catch {
+      /* ignorieren */
+    }
+  };
+  return [v, set];
+}
+
 export function App() {
   const db = useMemo(() => loadDb(), []);
   const [plan, update, reset] = usePlan(db.defaultBoundary);
   const [result, setResult] = useState<Result | null>(null);
   const [busy, setBusy] = useState(false);
+  const [leftOpen, setLeftOpen] = useStoredFlag('efp.layout.left', true);
+  const [rightOpen, setRightOpen] = useStoredFlag('efp.layout.right', true);
 
   useEffect(() => {
     let cancelled = false;
@@ -42,20 +65,42 @@ export function App() {
           Copy link
         </button>
       </header>
-      <main>
+      <main className={`${leftOpen ? '' : 'left-collapsed'} ${rightOpen ? '' : 'right-collapsed'}`}>
         <aside className="col left">
-          <GoalsPanel db={db} plan={plan} result={result} update={update} />
-          <DepositPanel db={db} plan={plan} result={result} update={update} />
-          <SettingsPanel db={db} plan={plan} result={result} update={update} reset={reset} />
-          <ForgePanel db={db} plan={plan} result={result} update={update} />
-          <CustomRecipePanel db={db} plan={plan} update={update} />
+          {leftOpen ? (
+            <>
+              <button className="col-toggle" onClick={() => setLeftOpen(false)} title="Collapse this column">
+                « Targets &amp; settings
+              </button>
+              <GoalsPanel db={db} plan={plan} result={result} update={update} />
+              <DepositPanel db={db} plan={plan} result={result} update={update} />
+              <SettingsPanel db={db} plan={plan} result={result} update={update} reset={reset} />
+              <ForgePanel db={db} plan={plan} result={result} update={update} />
+              <CustomRecipePanel db={db} plan={plan} update={update} />
+            </>
+          ) : (
+            <button className="col-strip" onClick={() => setLeftOpen(true)} title="Show targets & settings">
+              <span>» Targets &amp; settings</span>
+            </button>
+          )}
         </aside>
         <section className="col mid">
           <h2>Production chain</h2>
           <TreeView db={db} plan={plan} result={result} update={update} />
         </section>
         <aside className="col right">
-          <SummaryPanel db={db} result={result} />
+          {rightOpen ? (
+            <>
+              <button className="col-toggle right" onClick={() => setRightOpen(false)} title="Collapse this column">
+                Summary »
+              </button>
+              <SummaryPanel db={db} result={result} />
+            </>
+          ) : (
+            <button className="col-strip" onClick={() => setRightOpen(true)} title="Show summary">
+              <span>« Summary</span>
+            </button>
+          )}
         </aside>
       </main>
       <footer>

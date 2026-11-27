@@ -79,9 +79,59 @@ main {
   gap: 12px;
   padding: 12px;
 }
+main.left-collapsed {
+  grid-template-columns: 34px minmax(0, 1fr) minmax(340px, 460px);
+}
+main.right-collapsed {
+  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr) 34px;
+}
+main.left-collapsed.right-collapsed {
+  grid-template-columns: 34px minmax(0, 1fr) 34px;
+}
+.col-toggle {
+  align-self: flex-start;
+  font-size: 12px;
+  padding: 2px 8px;
+  background: transparent;
+  color: var(--muted);
+}
+.col-toggle.right {
+  align-self: flex-end;
+}
+.col-strip {
+  position: sticky;
+  top: 60px;
+  width: 34px;
+  min-height: 220px;
+  padding: 8px 0;
+  background: var(--panel);
+  color: var(--muted);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.col-strip span {
+  writing-mode: vertical-rl;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.col-strip:hover {
+  color: var(--accent);
+}
 @media (max-width: 1200px) {
-  main {
+  main,
+  main.left-collapsed,
+  main.right-collapsed,
+  main.left-collapsed.right-collapsed {
     grid-template-columns: 1fr;
+  }
+  .col-strip {
+    position: static;
+    width: 100%;
+    min-height: 0;
+  }
+  .col-strip span {
+    writing-mode: horizontal-tb;
   }
 }
 .col {
@@ -650,4 +700,63 @@ details.collapsible[open] > summary::before {
 .field-badge.field-E {
   border-color: #c49bff;
   color: #c49bff;
+}
+
+/* Ziele/Inputs: Item oben, Menge darunter */
+.goal {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.goal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.goal-amount {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 4px 0 0 26px;
+}
+.goal-amount .resolved {
+  flex-basis: auto;
+  margin: 0;
+}
+
+/* Baumknoten: Kopfzeile + Detailzeile, ⚙ immer rechts oben */
+.node-head {
+  display: grid;
+  grid-template-columns: 22px auto minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 8px;
+  flex-wrap: nowrap;
+}
+.machine-slot {
+  min-width: 0;
+}
+.node-main {
+  min-width: 0;
+}
+.node-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 30px;
+}
+.node-details {
+  display: flex;
+  align-items: center;
+  gap: 6px 8px;
+  flex-wrap: wrap;
+  margin: 1px 0 3px 34px;
+}
+.node-head .caret,
+.node-head .cfg-btn {
+  margin-top: 4px;
+}
+.node-head .cfg-btn {
+  margin-left: 0;
 }

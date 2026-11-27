@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from 'react';
+import { useMemo, useState, type CSSProperties, type JSX } from 'react';
 import { availableRecipes, recipesProducing } from '../core/graph';
 import { toggleGroup } from '../core/groups';
 import { groupLogistics, lanesFor, type GroupLogistics, type LaneInfo } from '../core/logistics';
@@ -126,72 +126,93 @@ function NodeView({ n, depth, ctx }: { n: TreeNode; depth: number; ctx: Ctx }) {
   const frac = n.fraction ?? 1;
   const source = n.kind === 'byproduct' ? (n.source === 'pool' ? undefined : result.productions[n.source ?? '']) : undefined;
 
+  // Zweite Zeile: Feld/Umgebung, Aktivierung, Anteile und Bänder – immer an derselben Stelle.
+  const details: JSX.Element[] = [];
+  if (r?.env) details.push(<EnvBadge key="env" db={db} env={r.env} />);
+  if (r?.forgeField)
+    details.push(
+      <span
+        key="field"
+        className={`badge field-badge field-${r.forgeField.field}`}
+        title={`Forge of Luminance field: ${r.forgeField.forges} forge${r.forgeField.forges > 1 ? 's' : ''}, ${r.forgeField.items} items in the 5×5 field, conversion chance ${fmt(r.forgeField.p * 100)} % per 10 s`}
+      >
+        <Icon db={db} id={recipeBuildingId(r)} size={14} /> {r.forgeField.field} field · {r.forgeField.forges} forge{r.forgeField.forges > 1 ? 's' : ''} ·{' '}
+        {r.forgeField.items} items · p {fmt(r.forgeField.p * 100)} %
+      </span>,
+    );
+  if (r?.kind === 'extraction' && /:(high|low)$/.test(r.id))
+    details.push(
+      <span key="purity" className="badge">
+        {r.id.endsWith(':high') ? 'high purity' : 'low purity'} · max. {r.maxMachines}
+      </span>,
+    );
+  if (u)
+    for (const s of r?.side ?? [])
+      details.push(
+        <span className="badge act-badge" key={`act-${s.item}`} title={`Activation: ${fmt(s.count)}/min ${itemName(db, s.item)} per built machine`}>
+          ⚡ <Icon db={db} id={s.item} size={14} /> {fmt(s.count * u.build * frac)}/min
+        </span>,
+      );
+  if ((n.cycle ?? 0) > 1e-6)
+    details.push(
+      <span key="cycle" className="badge badge-cycle" title="This share flows back in a loop (e.g. plants for their own seeds)">
+        incl. {fmt(n.cycle)}/min in loop
+      </span>,
+    );
+  if ((n.surplus ?? 0) > 1e-6)
+    details.push(
+      <span key="surplus" className="badge badge-surplus" title="More is produced than needed (whole machines or by-product recipe)">
+        incl. {fmt(n.surplus)}/min surplus
+      </span>,
+    );
+  if (lanes.length > 0)
+    details.push(
+      <span key="lanes" className="lane-chip">
+        <LaneChips db={db} lanes={lanes} dir="in" />
+        <LaneChips db={db} lanes={lanes} dir="out" />
+        <LaneChips db={db} lanes={lanes} dir="return" />
+      </span>,
+    );
+
   return (
     <div className={`node kind-${n.kind}`}>
       <div className="node-head">
-        <button className="caret" disabled={!hasChildren} onClick={() => setOpen(!open)} aria-label={open ? 'zuklappen' : 'aufklappen'}>
+        <button className="caret" disabled={!hasChildren} onClick={() => setOpen(!open)} aria-label={open ? 'collapse' : 'expand'}>
           {hasChildren ? (open ? '▾' : '▸') : '·'}
         </button>
-        {r && u && (
-          <span className="machine-chip" title={`${r.kind === 'forge-field' ? 'Forge fields' : buildingName(db, r.building)}: exact ${fmt(u.exact)}, built ${u.build}`}>
-            <Icon db={db} id={recipeBuildingId(r)} size={26} />
-            <b>{partial ? fmt(n.machines) : u.build}×</b>
-          </span>
-        )}
-        <Icon db={db} id={n.item} size={26} />
-        <span className="node-name">{itemName(db, n.item)}</span>
-        <span className="rate-val">{fmt(n.rate)}/min</span>
-        {(n.cycle ?? 0) > 1e-6 && (
-          <span className="badge badge-cycle" title="This share flows back in a loop (e.g. plants for their own seeds)">
-            incl. {fmt(n.cycle)}/min in loop
-          </span>
-        )}
-        {(n.surplus ?? 0) > 1e-6 && (
-          <span className="badge badge-surplus" title="More is produced than needed (whole machines or by-product recipe)">
-            incl. {fmt(n.surplus)}/min surplus
-          </span>
-        )}
-        {n.group !== undefined && (
-          <span className="badge group-badge" style={groupStyle(n.group)} title={`Shared production with: ${sharedWith(ctx, n).join('; ') || '–'}`}>
-            ⛓ Group {n.group + 1}
-          </span>
-        )}
-        {r?.env && <EnvBadge db={db} env={r.env} />}
-        {r?.forgeField && (
-          <span
-            className={`badge field-badge field-${r.forgeField.field}`}
-            title={`Forge of Luminance field: ${r.forgeField.forges} forge${r.forgeField.forges > 1 ? 's' : ''}, ${r.forgeField.items} items in the 5×5 field, conversion chance ${fmt(r.forgeField.p * 100)} % per 10 s`}
-          >
-            <Icon db={db} id={recipeBuildingId(r)} size={14} /> {r.forgeField.field} field · {r.forgeField.forges} forge{r.forgeField.forges > 1 ? 's' : ''} ·{' '}
-            {r.forgeField.items} items · p {fmt(r.forgeField.p * 100)} %
-          </span>
-        )}
-        {r?.kind === 'extraction' && /:(high|low)$/.test(r.id) && (
-          <span className="badge">{r.id.endsWith(':high') ? 'high purity' : 'low purity'} · max. {r.maxMachines}</span>
-        )}
-        {u &&
-          (r?.side ?? []).map((s) => (
-            <span className="badge act-badge" key={s.item} title={`Activation: ${fmt(s.count)}/min ${itemName(db, s.item)} per built machine`}>
-              ⚡ <Icon db={db} id={s.item} size={14} /> {fmt(s.count * u.build * frac)}/min
+        <span className="machine-slot">
+          {r && u && (
+            <span className="machine-chip" title={`${r.kind === 'forge-field' ? 'Forge fields' : buildingName(db, r.building)}: exact ${fmt(u.exact)}, built ${u.build}`}>
+              <Icon db={db} id={recipeBuildingId(r)} size={26} />
+              <b>{partial ? fmt(n.machines) : u.build}×</b>
             </span>
-          ))}
-        {n.kind === 'byproduct' && (
-          <span className="badge badge-byproduct" title="Surplus of another recipe is used here">
-            ♻ by-product {source ? `of ${itemName(db, source.item)}` : 'from surplus'}
-          </span>
-        )}
-        {KIND_LABEL[n.kind] && <span className={`badge badge-${n.kind}`}>{KIND_LABEL[n.kind]}</span>}
-        {lanes.length > 0 && (
-          <span className="lane-chip">
-            <LaneChips db={db} lanes={lanes} dir="in" />
-            <LaneChips db={db} lanes={lanes} dir="out" />
-            <LaneChips db={db} lanes={lanes} dir="return" />
-          </span>
-        )}
-        {n.kind !== 'cycle' && n.prod && (
+          )}
+        </span>
+        <div className="node-main">
+          <div className="node-line">
+            <Icon db={db} id={n.item} size={26} />
+            <span className="node-name">{itemName(db, n.item)}</span>
+            <span className="rate-val">{fmt(n.rate)}/min</span>
+            {n.group !== undefined && (
+              <span className="badge group-badge" style={groupStyle(n.group)} title={`Shared production with: ${sharedWith(ctx, n).join('; ') || '–'}`}>
+                ⛓ Group {n.group + 1}
+              </span>
+            )}
+            {n.kind === 'byproduct' && (
+              <span className="badge badge-byproduct" title="Surplus of another recipe is used here">
+                ♻ by-product {source ? `of ${itemName(db, source.item)}` : 'from surplus'}
+              </span>
+            )}
+            {KIND_LABEL[n.kind] && <span className={`badge badge-${n.kind}`}>{KIND_LABEL[n.kind]}</span>}
+          </div>
+          {details.length > 0 && <div className="node-details">{details}</div>}
+        </div>
+        {n.kind !== 'cycle' && n.prod ? (
           <button className={`cfg-btn ${panel ? 'active' : ''}`} onClick={() => setPanel(!panel)} title="Recipe, logistics and settings">
             ⚙
           </button>
+        ) : (
+          <span />
         )}
       </div>
       {panel && <NodePanel n={n} ctx={ctx} lanes={lanes} />}
