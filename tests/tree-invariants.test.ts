@@ -1,0 +1,63 @@
+import fixtureJson from './fixtures/pyrrolite-part.json';
+import { loadFixture } from '../src/core/fixture';
+import { loadDb } from '../src/core/db';
+import { solvePlan } from '../src/core/solve';
+import { buildTree, type TreeNode } from '../src/core/tree';
+import { basePlan } from '../src/core/plan';
+import type { Plan, Result } from '../src/core/types';
+
+const fx = loadFixture(fixtureJson);
+const db = loadDb();
+const all = (ns: TreeNode[]): TreeNode[] => ns.flatMap((n) => [n, ...all(n.children)]);
+
+/** Jede laufende Maschinengruppe muss im Baum vollständig auftauchen. */
+function expectAllMachinesVisible(r: Result, plan: Plan) {
+  const nodes = all(buildTree(r, plan.targets.map((t) => t.item), plan.inputs.map((i) => i.item)));
+  for (const u of Object.values(r.units)) {
+    const shown = nodes.filter((n) => n.unit === u.key).reduce((a, n) => a + (n.machines ?? 0), 0);
+    expect([u.key, shown]).toEqual([u.key, expect.closeTo(u.exact, 6)]);
+  }
+}
+
+test('lucidolite energy brick: the gas reactor is shown where it runs', async () => {
+  const p = basePlan();
+  p.targets = [{ item: 'item_copper_bright_cube', rate: 30, mode: 'eq' }];
+  p.inputs = [{ item: 'item_copper_nugget', mode: 'le' }, { item: 'item_xiranite_powder', mode: 'le' }];
+  const r = await solvePlan(db, p);
+  expectAllMachinesVisible(r, p);
+  // Der Reaktor stellt Clean Gas her (Hauptprodukt) – nicht als Nebenprodukt einer Turbid-Produktion.
+  const reactor = Object.values(r.units).filter((u) => u.recipe === 'gas_reactor_1:gas_copper_bright_clear');
+  expect(reactor.length).toBeGreaterThan(0);
+  for (const u of reactor) expect(r.productions[u.prod].item).toBe('item_gas_copper_bright_clear');
+});
+
+test('fixture scenarios show all machines', async () => {
+  for (const name of ['A_separatorkern', 'B_schmieden']) expectAllMachinesVisible(await solvePlan(fx.db, fx.plans[name]), fx.plans[name]);
+});
+
+test('loops and by-product plans show all machines', async () => {
+  const plans: Plan[] = [];
+  const a = basePlan();
+  a.targets = [{ item: 'item_carbon_mtl', rate: 30, mode: 'eq' }];
+  a.recipeChoice = { item_carbon_mtl: 'furnance_1:carbon_mtl' };
+  plans.push(a);
+  const b = basePlan();
+  b.targets = [{ item: 'item_liquid_copper_enr', rate: 30, mode: 'eq' }];
+  b.recipeChoice = { item_liquid_copper_enr: 'liquid_purifier_1:liquid_copper_enr+liquid_acid', item_liquid_copper: 'mix_pool_1:liquid_copper' };
+  plans.push(b);
+  const c = basePlan();
+  c.targets = [{ item: 'item_copper_enr2_cmpt', rate: 18, mode: 'eq' }, { item: 'item_copper_bright_cmpt', rate: 10, mode: 'eq' }];
+  plans.push(c);
+  for (const p of plans) expectAllMachinesVisible(await solvePlan(db, p), p);
+});
+
+test('a need fully covered by a by-product shows no shortage node', async () => {
+  const p = basePlan();
+  p.targets = [{ item: 'item_copper_bright_cube', rate: 30, mode: 'eq' }];
+  p.inputs = [{ item: 'item_copper_nugget', mode: 'le' }, { item: 'item_xiranite_powder', mode: 'le' }];
+  const r = await solvePlan(db, p);
+  expect(Object.keys(r.shortage)).toEqual([]);
+  const nodes = all(buildTree(r, ['item_copper_bright_cube'], ['item_copper_nugget', 'item_xiranite_powder']));
+  expect(nodes.filter((n) => n.kind === 'missing')).toEqual([]);
+  expect(nodes.some((n) => n.item === 'item_gas_copper_bright_turbid' && n.kind === 'byproduct')).toBe(true);
+});

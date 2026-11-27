@@ -16,6 +16,10 @@ export interface TreeNode {
   loc?: string;
   /** Anteilige Maschinenzahl für diesen Ast. */
   machines?: number;
+  /** Davon in einen Kreislauf zurück (pro Minute). */
+  cycle?: number;
+  /** Davon Überschuss (pro Minute), der nicht verbraucht wird. */
+  surplus?: number;
   /** Anteil an der Maschinengruppe (0..1), für anteilige Logistik und Aktivierung. */
   fraction?: number;
   kind: 'produced' | 'raw' | 'input' | 'cycle' | 'missing' | 'byproduct';
@@ -36,10 +40,13 @@ export function buildTree(result: Result, targets: string[], declaredInputs: str
   const inputs = new Map<string, LinkResult[]>();
   const inflows = new Map<string, LinkResult[]>();
   const locRate = new Map<string, number>();
+  /** Bedarf aus Kreisläufen (Rückkanten) je liefernder Produktion. */
+  const cycleDemand = new Map<string, number>();
   for (const l of result.links) {
     if (l.kind === 'input' || l.kind === 'cycle') (inputs.get(l.consumer) ?? inputs.set(l.consumer, []).get(l.consumer)!).push(l);
     if (l.kind === 'byproduct') (inflows.get(l.consumer) ?? inflows.set(l.consumer, []).get(l.consumer)!).push(l);
     if (l.loc) locRate.set(l.loc, (locRate.get(l.loc) ?? 0) + l.rate);
+    if (l.kind === 'cycle') cycleDemand.set(l.supplier, (cycleDemand.get(l.supplier) ?? 0) + l.rate);
   }
 
   const expand = (loc: string | undefined, pk: string, item: string, rate: number, path: Set<string>): TreeNode[] => {
@@ -48,7 +55,12 @@ export function buildTree(result: Result, targets: string[], declaredInputs: str
     if (!P) return [{ ...base, kind: 'missing', children: [] }];
     if (path.has(pk)) return [{ ...base, kind: 'cycle', children: [] }];
     const supply = P.produced + P.imported + P.inflow + P.fromPool + P.shortage;
-    const part = (v: number) => (supply > EPS ? (rate * v) / supply : 0);
+    // Überschuss der Produktion zeigt die erste Stelle mit, damit alle laufenden Maschinen sichtbar sind.
+    const first = !P.boundary && loc === P.locations[0];
+    const surplus = first ? P.surplus : 0;
+    // Kreislauf-Rückfluss (z. B. Pflanzen für die eigenen Samen) zählt ebenfalls an der ersten Stelle.
+    const cycle = first ? (cycleDemand.get(pk) ?? 0) : 0;
+    const part = (v: number) => (supply > EPS ? ((rate + surplus + cycle) * v) / supply : 0);
     const next = new Set(path).add(pk);
     const nodes: TreeNode[] = [];
     if (P.boundary) {
@@ -64,9 +76,22 @@ export function buildTree(result: Result, targets: string[], declaredInputs: str
       const children = (inputs.get(pk) ?? [])
         .filter((l) => (u.flow[l.item] ?? 0) < -EPS)
         .flatMap((l) => expand(l.loc, l.supplier, l.item, -u.flow[l.item] * scale, next));
-      nodes.push({ ...base, rate: share, recipe: u.recipe, unit: uk, machines: u.exact * scale, fraction: scale, kind: 'produced', children });
+      const extra = supply > EPS ? (surplus * out) / supply : 0;
+      const loop = supply > EPS ? (cycle * out) / supply : 0;
+      nodes.push({
+        ...base,
+        rate: share,
+        ...(extra > EPS ? { surplus: extra } : {}),
+        ...(loop > EPS ? { cycle: loop } : {}),
+        recipe: u.recipe,
+        unit: uk,
+        machines: u.exact * scale,
+        fraction: scale,
+        kind: 'produced',
+        children,
+      });
     }
-    if (!P.boundary && P.units.length === 0 && P.shortage <= EPS) nodes.push({ ...base, kind: 'missing', children: [] });
+    if (!P.boundary && P.units.length === 0 && supply <= EPS) nodes.push({ ...base, kind: 'missing', children: [] });
     for (const l of inflows.get(pk) ?? []) {
       const v = part(l.rate);
       if (v > EPS) nodes.push({ ...base, rate: v, kind: 'byproduct', source: l.supplier, children: [] });

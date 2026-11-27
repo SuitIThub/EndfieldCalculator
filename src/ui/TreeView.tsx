@@ -141,6 +141,16 @@ function NodeView({ n, depth, ctx }: { n: TreeNode; depth: number; ctx: Ctx }) {
         <Icon db={db} id={n.item} size={26} />
         <span className="node-name">{itemName(db, n.item)}</span>
         <span className="rate-val">{fmt(n.rate)}/min</span>
+        {(n.cycle ?? 0) > 1e-6 && (
+          <span className="badge badge-cycle" title="Dieser Anteil fließt im Kreislauf zurück (z. B. Pflanzen für die eigenen Samen)">
+            davon {fmt(n.cycle)}/min im Kreislauf
+          </span>
+        )}
+        {(n.surplus ?? 0) > 1e-6 && (
+          <span className="badge badge-surplus" title="Wird mehr hergestellt als gebraucht (ganze Maschinen oder Nebenprodukt-Rezept)">
+            davon {fmt(n.surplus)}/min Überschuss
+          </span>
+        )}
         {n.group !== undefined && (
           <span className="badge group-badge" style={groupStyle(n.group)} title={`Gemeinsame Produktion mit: ${sharedWith(ctx, n).join('; ') || '–'}`}>
             ⛓ Gruppe {n.group + 1}

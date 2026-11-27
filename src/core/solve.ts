@@ -460,7 +460,9 @@ function buildNetLp(db: GameDb, plan: Plan, net: Net, tMode: 'max' | 'default'):
     const p = net.prods.get(u.prod)!;
     const x = `x${ui}`;
     vars.x.push(x);
-    lp.addObj(x, 1 + (db.recipePenalty?.[r.building] ?? 0));
+    // Ein Rezept läuft bevorzugt in der Produktion seines Hauptprodukts, nicht „für sein Nebenprodukt“ anderswo.
+    const offMain = r.outputs[0]?.item !== p.item ? 0.001 : 0;
+    lp.addObj(x, 1 + (db.recipePenalty?.[r.building] ?? 0) + offMain);
     const y = r.env ? vars.env.get(r.env) : undefined;
     if (y) lp.addRow(`envlink${ui}`, new Map([[x, 1], [y, -ENV_BIG]]), '<=', 0);
     const fixed = fixedFor(plan, u);

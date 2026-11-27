@@ -632,3 +632,6 @@ details.collapsible[open] > summary::before {
   flex-basis: 100%;
   margin: -2px 0 2px 28px;
 }
+.badge-surplus {
+  color: var(--warn);
+}
