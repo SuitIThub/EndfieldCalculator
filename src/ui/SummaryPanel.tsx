@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { groupLogistics } from '../core/logistics';
+import { locationPath } from '../core/tree';
 import type { GameDb, Result } from '../core/types';
 import { ItemLabel } from './ItemSearch';
 import { buildingName, fmt, itemName } from './format';
@@ -150,7 +151,7 @@ export function SummaryPanel({ db, result }: Props) {
             <h3>Controller</h3>
             <ul>
               {controllers.map((c) => (
-                <li key={c.item}>
+                <li key={c.item + c.target}>
                   {itemName(db, c.item)}: Abzweig auf {fmt(c.target)}/min begrenzen → {c.settings.map((s) => `${s}/min`).join(' + ')}
                   {c.deviation > 0 && <span className="warn"> (+{fmt(c.deviation)}/min Abweichung)</span>}
                 </li>
@@ -173,10 +174,12 @@ export function SummaryPanel({ db, result }: Props) {
           <tbody>
             {logistics.flatMap((g) =>
               g.lanes.map((l, i) => (
-                <tr key={g.recipe + l.item + l.dir}>
-                  <td>{i === 0 ? `${g.machines}× ${result.recipes[g.recipe].kind === 'forge-field' ? 'Feld' : buildingName(db, result.recipes[g.recipe].building)}` : ''}</td>
+                <tr key={g.unit + l.item + l.dir}>
+                  <td title={result.productions[g.prod]?.locations.map((loc) => locationPath(loc, (it) => itemName(db, it))).join(' | ')}>
+                    {i === 0 ? `${g.machines}× ${result.recipes[g.recipe].kind === 'forge-field' ? 'Feld' : buildingName(db, result.recipes[g.recipe].building)}` : ''}
+                  </td>
                   <td>
-                    {l.dir === 'in' ? '⇢ ' : l.dir === 'out' ? '⇠ ' : '↻ '}
+                    {l.dir === 'in' ? 'rein: ' : l.dir === 'out' ? 'raus: ' : '↻ '}
                     {itemName(db, l.item)}
                   </td>
                   <td className="num">{fmt(l.rate)}</td>

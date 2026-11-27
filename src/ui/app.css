@@ -535,3 +535,91 @@ details.collapsible[open] > summary::before {
   border-top: 1px solid var(--line);
   padding: 6px 0;
 }
+
+/* Abschnitte im Baum */
+.tree-sep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 6px;
+  color: #c49bff;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.tree-sep::before,
+.tree-sep::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.tree-sep::before {
+  flex: 0 0 12px;
+}
+
+/* Bänder/Rohre je Knoten */
+.lane-chip {
+  display: inline-flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lanes {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.lanes-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+.lanes-in .lanes-label {
+  color: #6bb8ff;
+}
+.lanes-out .lanes-label {
+  color: var(--good);
+}
+.lanes-return .lanes-label {
+  color: var(--warn);
+}
+.lane {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 6px 0 3px;
+  font-size: 12px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.lane small {
+  color: var(--muted);
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+.act-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent);
+}
+.hint.act {
+  color: var(--accent);
+}
+.group-badge {
+  color: var(--g);
+  border: 1px solid var(--g);
+  background: transparent;
+}
+.badge-byproduct {
+  color: var(--good);
+}
+.check-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  margin: 2px 0;
+}
