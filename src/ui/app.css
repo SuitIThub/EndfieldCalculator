@@ -235,35 +235,109 @@ input.rate {
   position: relative;
   margin-top: 6px;
 }
-.search input {
+.picker-open {
   width: 100%;
+  text-align: left;
+  color: var(--muted);
 }
-.search-list {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 100%;
-  z-index: 10;
-  max-height: 320px;
-  overflow: auto;
-  list-style: none;
-  margin: 2px 0 0;
-  padding: 0;
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-}
-.search-list li {
+.picker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.6);
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 6px;
-  cursor: pointer;
+  justify-content: center;
+  padding: 24px;
 }
-.search-list li:hover {
+.picker {
+  width: min(960px, 100%);
+  height: min(720px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+.picker-head {
+  display: flex;
+  gap: 8px;
+  padding: 12px 12px 8px;
+}
+.picker-head input {
+  flex: 1;
+  font-size: 15px;
+  padding: 6px 8px;
+}
+.picker-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 12px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.picker-tabs button small {
+  color: var(--muted);
+}
+.picker-tabs button.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.picker-grid {
+  flex: 1;
+  overflow: auto;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-auto-rows: min-content;
+  gap: 8px;
+}
+.picker-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 4px 6px;
+  border-radius: 6px;
+}
+.picker-tile:hover {
   background: var(--line);
 }
-.search-list img,
+.picker-tile.tile-liquid {
+  border-color: #6bb8ff;
+}
+.picker-tile.tile-gas {
+  border-color: #c49bff;
+}
+.picker-tile:hover,
+.picker-tile:focus-visible {
+  border-color: var(--accent);
+}
+.picker-tile img,
+.picker-letter {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.picker-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--muted);
+  background: var(--panel-2);
+  border-radius: 4px;
+}
+.picker-name {
+  font-size: 11px;
+  line-height: 1.25;
+  text-align: center;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
 .item-label img {
   width: 22px;
   height: 22px;
